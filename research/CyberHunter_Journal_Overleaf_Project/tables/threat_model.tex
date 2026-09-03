@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Threat model, required controls, and current claim boundary}
+\label{tab:threat_model}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Threat} & \textbf{Failure mode} & \textbf{Required control} & \textbf{Current boundary} \\
+\midrule
+Telemetry or CTI poisoning & False, replayed, copied, or stale support & Source and parser versions, digest, quarantine, dependency grouping, expiry, sensitivity analysis & Partly represented; adversarial evaluation pending \\
+Insider or service misuse & Cross-case disclosure or evidence mutation & Least privilege, case scoping, append-only versions, audit, separation of duties, signed export & Interface foundations only \\
+Graph or workload exhaustion & Unbounded expansion, storage, or context & Input quotas, traversal and candidate budgets, timeouts, back-pressure, per-tenant limits & Workload testing pending \\
+Assistant prompt injection & Untrusted evidence controls retrieval, tools, or prose & Treat retrieved text as data, isolate tools, resolve citations, enforce role and case scope, retain prompts and outputs & No robustness claim \\
+Model evasion and false flags & Forced actor label or misleading reconstruction & Counterevidence, explicit unknown, calibration, temporal holdout, adversarial scenarios & Proposed and unevaluated \\
+Unsafe response action & Score triggers containment or public attribution & Human approval, authorization gate, recorded disposition, no autonomous public attribution & Design constraint \\
+\bottomrule
+\end{tabularx}
+\end{table*}

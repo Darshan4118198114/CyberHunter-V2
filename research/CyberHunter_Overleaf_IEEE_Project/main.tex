@@ -1,0 +1,41 @@
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\title{CyberHunter: An Auditable Cyber-Evidence Fusion Framework for AI-Assisted Threat Hunting and Uncertainty-Aware Attack Attribution}
+\author{Darshan Raut and Jayshri Dhande%
+\thanks{The authors are with the Department of Artificial Intelligence and Data Science, Faculty of Engineering and Technology, Datta Meghe Institute of Higher Education \& Research (DU), Sawangi (Meghe), Wardha 442001, Maharashtra, India. Corresponding author: Darshan Raut (e-mail: daraut4118@gmail.com).}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Security investigations combine alerts, telemetry, threat intelligence, case notes, and analyst hypotheses whose provenance and dependence are often lost across tools. This paper presents CyberHunter, an auditable architecture for preserving those relationships from ingestion to analyst disposition. Its design comprises a versioned canonical evidence contract, dependency-aware support groups, a typed evidence graph, ranked attack reconstruction, selective attribution support with an explicit unknown outcome, and approval-gated decision support. Every derived edge, score, and explanation must resolve to versioned evidence. Repository inspection and a recorded 16-test run verify selected ingestion, evidence-versioning, detection-linking, graph-projection, retrieval, and audit interfaces. They do not establish detection accuracy, causal reconstruction, calibrated attribution, scalability, or analyst benefit. We therefore contribute an architecture and a falsifiable evaluation protocol rather than an efficacy claim. The protocol specifies threat assumptions, datasets, leakage-resistant splits, baselines, ablations, calibration and selective-risk measures, workload tests, and a counterbalanced analyst study. CyberHunter's proposed novelty is the cross-layer evidentiary contract and its claim-to-evidence discipline, not a new fusion theory or graph-learning algorithm. The remaining fusion, ranking, calibration, adversarial, and human-subject experiments must be completed before operational-performance claims are supportable.
+\end{abstract}
+\begin{IEEEkeywords}
+cyber evidence fusion, AI-assisted threat hunting, cyber threat intelligence, data provenance, knowledge graphs, attack reconstruction, selective prediction, human-in-the-loop security
+\end{IEEEkeywords}
+\input{sections/01_introduction.tex}
+\input{sections/02_related_work.tex}
+\input{sections/03_research_gap.tex}
+\input{sections/04_proposed_framework.tex}
+\input{sections/05_architecture.tex}
+\input{sections/05a_threat_model.tex}
+\input{sections/06_mathematical_formalization.tex}
+\input{sections/07_methodology.tex}
+\input{sections/08_experimental_design.tex}
+\input{sections/09_results_framework.tex}
+\input{sections/10_discussion.tex}
+\input{sections/11_limitations.tex}
+\input{sections/12_future_work.tex}
+\input{sections/13_conclusion.tex}
+\appendices
+\input{appendix/claims_and_limitations.tex}
+\input{appendix/evaluation_protocol.tex}
+\input{appendix/implementation_evidence.tex}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

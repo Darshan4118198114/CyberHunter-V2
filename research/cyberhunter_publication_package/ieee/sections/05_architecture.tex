@@ -1,0 +1,51 @@
+\section{CyberHunter Architecture}
+
+\subsection{Evidence plane}
+
+The evidence plane receives records through source-specific plugins. Validation checks schema conformance, required identifiers, payload size, time parseability, and integrity metadata before canonicalization. A rejected record is retained in a quarantine path with parser diagnostics; it does not silently disappear. Accepted items receive immutable identifiers and versions. PostgreSQL is used as the prototype evidence ledger because transactional constraints and normalized metadata suit version and case records; raw payloads may be stored externally so long as their content hash and retrieval reference remain stable.
+
+Normalization converts source fields into UTC event time, time-quality information, typed observables, entities, action/outcome semantics, and extensions. It does not infer causality. For example, a network record may establish that a sensor observed a connection tuple, not that a particular process caused the connection unless host evidence supports that relation. This distinction constrains later graph edge types and prevents semantic overreach.
+
+\subsection{Intelligence and enrichment plane}
+
+The CTI plane accepts structured STIX/TAXII data and controlled extraction from narrative reports. It validates producer markings and timestamps, maps behaviour to ATT\&CK where justified, and creates lifecycle-managed indicator objects. IOC generation records source report, extraction method, confidence, validity interval, and revocation or supersession state. Enrichment never mutates the observed record; it adds contextual objects and edges. This supports later re-evaluation when an indicator expires or a report is corrected.
+
+Context enrichment joins evidence with asset criticality, identity context, vulnerability state, geolocation where policy permits, and case scope. Each enrichment feature has a time basis. A present-day asset label cannot be retroactively applied to an old event without recording the effective-time assumption. These temporal semantics are necessary for reproducible risk estimation.
+
+\subsection{Analytics plane}
+
+Candidate correlation is deliberately separated from confidence assignment. Fast indexes generate candidates using shared observables, entities, temporal windows, and case constraints. Deterministic rules, graph motifs, and probabilistic factors then evaluate each candidate. A stored relationship names its type, rule or model version, supporting and contradicting evidence, time window, score, and explanation. Neo4j is the prototype graph projection; Elasticsearch supports retrieval; Redis supports caching and durable background-job coordination in the containerized development architecture.
+
+The evidence graph distinguishes entities, activities, evidence events, CTI, investigations, cases, and provenance qualifiers. Observed edges are created directly from parsed evidence; derived edges identify the transformation; hypothesis edges remain defeasible and visually distinct. Reconstruction queries can therefore exclude hypotheses when testing causal paths or include them when exploring alternatives. Graph snapshots or deterministic re-projection from versioned evidence are required for case reproducibility.
+
+\subsection{Assistant and governance plane}
+
+The assistant retrieves only evidence available to the requesting case and role, composes a bounded context, and produces an answer with evidence citations. It may summarize a ranked reconstruction, identify conflicts, or propose a next query. It may not assert unsupported facts, conceal missing inputs, or directly invoke containment. Prompt, retrieval set, model version, parameters, response, and analyst disposition are retained subject to data-governance policy and risk-management controls \cite{tabassi2023airmf}.
+
+The prototype deployment separates web, API, worker, and storage services behind a container network and environment-driven credentials. Production deployment still requires organization-specific identity integration, secret management, encryption, backup, tenant isolation, retention, monitoring, and threat modelling. The architecture diagram is therefore a repository-grounded deployment view, not a production accreditation claim.
+
+\subsection{Implementation boundary}
+
+Repository inspection confirms implemented foundations for plugin ingestion, immutable evidence versioning, evidence relationships, evidence-linked detection, graph synchronization, IOC extraction, ATT\&CK mapping, case-aware retrieval, evidence-cited assistant endpoints, background jobs, RBAC, revocable sessions, rate limiting, report generation, search fallback, and audit events. The project exposes these capabilities through versioned FastAPI endpoints and a React analyst console. A fresh invocation of the backend Pytest suite from its declared test directory completed 17 tests successfully in 32.45\,s on 24 July 2026. This evidence supports a limited statement that the exercised interfaces behaved as encoded in the local test environment. It does not validate robustness under adversarial inputs, scalability, graph-reconstruction accuracy, probability calibration, analyst benefit, or deployment security. Those remain evaluation targets.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig05_correlation_pipeline.pdf}
+\caption{Evidence-correlation pipeline. Candidate generation by keys, time, and scope is distinct from rule, motif, and probability-based relationship scoring.}
+\label{fig:fig05_correlation_pipeline}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig06_knowledge_graph_model.pdf}
+\caption{Knowledge-graph model. Evidence, operational entities, threat intelligence, investigations, cases, and provenance qualifiers use typed relations; dashed relations are defeasible hypotheses.}
+\label{fig:fig06_knowledge_graph_model}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig09_deployment_architecture.pdf}
+\caption{Prototype deployment architecture. The service topology reflects the inspected repository; production security hardening remains organization-specific.}
+\label{fig:fig09_deployment_architecture}
+\end{figure*}
+

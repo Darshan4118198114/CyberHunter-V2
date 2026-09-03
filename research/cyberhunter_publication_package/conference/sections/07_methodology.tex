@@ -1,0 +1,16 @@
+\section{Methodology}
+
+The research follows a design-science sequence: problem characterization, requirements derivation, artefact design, prototype implementation, functional verification, controlled analytical evaluation, and analyst-centred assessment. Requirements are grounded in incident-response, evidence-handling, CTI, graph-analysis, uncertainty, and human--AI literature rather than inferred from one product workflow. Each requirement maps to a module, an observable acceptance criterion, and at least one research question.
+
+The first evaluation stage is contract testing. It verifies immutable versions, parser failure behavior, raw-reference preservation, access control, deterministic re-projection, citation completeness, and audit events. Property-based and adversarial tests should cover malformed times, repeated records, parser ambiguity, cyclic lineage attempts, expired CTI, conflicting labels, missing graph nodes, and retrieval across case boundaries. The existing 16-test run is a starting point, not the planned verification campaign.
+
+The second stage evaluates analytical validity using public datasets and controlled scenarios. Dataset artefacts are hashed and described in manifests; transformations are scripted; and train, validation, and test partitions are split by scenario or time to reduce event leakage. Ground truth is represented as event and relation labels with provenance to scenario documentation. Because public datasets vary in realism and labeling granularity, conclusions are reported per dataset before any pooled estimate.
+
+The third stage evaluates the end-to-end system under workload. It measures ingestion throughput, evidence commit latency, graph projection lag, query latency, storage growth, recovery from worker failure, and reproducibility of case outputs. Load is defined by record size, source mixture, entity cardinality, graph density, and concurrent analyst queries, not events per second alone. Resource limits and software versions are frozen in the experiment manifest.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig10_experimental_workflow.pdf}
+\caption{Reproducible experimental workflow. Frozen artefacts, scenario-based splits, baselines, ablations, calibration assessment, analyst study, and failure logs precede result publication.}
+\label{fig:fig10_experimental_workflow}
+\end{figure*}

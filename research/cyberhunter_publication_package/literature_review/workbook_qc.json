@@ -1,0 +1,15 @@
+{
+  "sheets": [
+    "Overview",
+    "Literature Database",
+    "Research Questions",
+    "Claims Traceability",
+    "Experiments",
+    "Metrics",
+    "Dataset Matrix",
+    "Figures",
+    "Citation Audit"
+  ],
+  "summary": "{\"kind\":\"sheet\",\"id\":\"ws/zcr6i8\",\"name\":\"Overview\",\"index\":0,\"range\":\"A1:D15\",\"address\":\"A1:D15\",\"formulas\":6}\n{\"kind\":\"formula\",\"sheet\":\"Overview\",\"address\":\"B7\",\"formula\":\"=COUNTA('Literature Database'!A5:A44)\"}\n{\"kind\":\"formula\",\"sheet\":\"Overview\",\"address\":\"B8\",\"formula\":\"=COUNTIF('Citation Audit'!C5:C44,\\\"Yes\\\")\"}\n{\"kind\":\"formula\",\"sheet\":\"Overview\",\"address\":\"B9\",\"formula\":\"=COUNTA(Figures!A5:A16)\"}\n{\"kind\":\"formula\",\"sheet\":\"Overview\",\"address\":\"B10\",\"formula\":\"=COUNTA('Claims Traceability'!A5:A12)\"}\n{\"kind\":\"formula\",\"sheet\":\"Overview\",\"address\":\"B11\",\"formula\":\"=COUNTA(Experiments!A5:A9)\"}\n{\"kind\":\"formula\",\"sheet\":\"Overview\",\"address\":\"B12\",\"formula\":\"=0\"}\n{\"kind\":\"sheet\",\"id\":\"ws/py8qu0\",\"name\":\"Literature Database\",\"index\":1,\"range\":\"A1:N44\",\"address\":\"A1:N44\"}\n{\"kind\":\"sheet\",\"id\":\"ws/7vsmhk\",\"name\":\"Research Questions\",\"index\":2,\"range\":\"A1:E9\",\"address\":\"A1:E9\"}\n{\"kind\":\"sheet\",\"id\":\"ws/g7yj2n\",\"name\":\"Claims Traceability\",\"index\":3,\"range\":\"A1:F12\",\"address\":\"A1:F12\"}\n{\"kind\":\"sheet\",\"id\":\"ws/ybw7tg\",\"name\":\"Experiments\",\"index\":4,\"range\":\"A1:F9\",\"address\":\"A1:F9\"}\n{\"kind\":\"sheet\",\"id\":\"ws/8m1ase\",\"name\":\"Metrics\",\"index\":5,\"range\":\"A1:D10\",\"address\":\"A1:D10\"}\n{\"kind\":\"sheet\",\"id\":\"ws/sy506c\",\"name\":\"Dataset Matrix\",\"index\":6,\"range\":\"A1:D8\",\"address\":\"A1:D8\"}\n{\"kind\":\"sheet\",\"id\":\"ws/jvqjls\",\"name\":\"Figures\",\"index\":7,\"range\":\"A1:E16\",\"address\":\"A1:E16\"}\n{\"kind\":\"sheet\",\"id\":\"ws/jc2sgw\",\"name\":\"Citation Audit\",\"index\":8,\"range\":\"A1:E44\",\"address\":\"A1:E44\"}",
+  "formulaErrors": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+}

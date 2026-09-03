@@ -1,0 +1,35 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\title{CyberHunter: A Cyber Evidence Fusion Framework for AI-Assisted Threat Hunting and Probabilistic Attack Attribution}
+\author{\IEEEauthorblockN{Anonymous author(s)}\IEEEauthorblockA{Identity and affiliation withheld for double-anonymous review}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Security investigations are usually conducted across alert queues, telemetry indexes, threat-intelligence repositories, case notes, and manually assembled timelines. The resulting fragmentation makes evidential lineage, contradictory observations, and analyst assumptions difficult to preserve. This paper specifies CyberHunter, a unified operational framework that integrates heterogeneous cyber evidence, structured cyber threat intelligence, graph reasoning, uncertainty-aware fusion, and analyst-centred decision support. The framework defines an immutable canonical evidence contract, dependency-aware evidence grouping, a typed evidence graph, ranked attack reconstruction, and probabilistic attribution support with an explicit unknown outcome. Its central design rule is that every analytic relationship and generated explanation remains traceable to versioned evidence. A working repository implements the ingestion, evidence-versioning, detection, graph-projection, retrieval, and audit foundations; the fusion, calibration, and controlled analyst evaluation described here remain research components to be completed and empirically validated. The paper provides mathematical definitions, a reproducible experimental protocol, baseline and ablation plans, dataset-selection criteria, and result-reporting templates that prevent unexecuted experiments from being presented as findings. CyberHunter does not claim that evidence fusion is new. Its contribution is an integrated, reviewable architecture and research method for turning otherwise disconnected security observations into falsifiable, evidence-cited investigation hypotheses. The package is intended to support subsequent implementation, independent replication, and venue-specific empirical reporting.
+\end{abstract}
+\begin{IEEEkeywords}
+cyber evidence fusion, threat hunting, cyber threat intelligence, knowledge graphs, attack reconstruction, probabilistic attribution
+\end{IEEEkeywords}
+\input{sections/01_introduction.tex}
+\input{sections/02_related_work.tex}
+\input{sections/03_research_gap.tex}
+\input{sections/04_proposed_framework.tex}
+\input{sections/05_architecture.tex}
+\input{sections/06_mathematical_formalization.tex}
+\input{sections/07_methodology.tex}
+\input{sections/08_experimental_design.tex}
+\input{sections/09_results_framework.tex}
+\input{sections/10_discussion.tex}
+\input{sections/11_limitations.tex}
+\input{sections/12_future_work.tex}
+\input{sections/13_conclusion.tex}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

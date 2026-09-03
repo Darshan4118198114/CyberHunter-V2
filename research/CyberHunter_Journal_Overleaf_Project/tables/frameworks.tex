@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Framework-level comparison of representative system families; individual implementations may differ}
+\label{tab:frameworks}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Capability} & \textbf{CTI platforms} & \textbf{Provenance systems} & \textbf{SIEM/search} & \textbf{CyberHunter design} \\
+\midrule
+Immutable raw lineage & Implementation-dependent & Strong for system events & Implementation-dependent & Required across all sources \\
+Dependency-aware fusion & Implementation-dependent & Encoded in selected graph relations & Usually rule-specific & Explicit evidence groups \\
+Alternative reconstruction & Not primary & System-dependent & Manual pivots & Ranked, retained subgraphs \\
+Unknown-class attribution & Not primary & Not primary & Not primary & Required abstention outcome \\
+Analyst decision audit & Platform-specific & System-dependent & Often present & Bound to evidence versions \\
+\bottomrule
+\end{tabularx}
+\end{table*}

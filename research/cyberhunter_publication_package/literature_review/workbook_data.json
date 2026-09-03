@@ -1,0 +1,1307 @@
+{
+  "overview": {
+    "title": "CyberHunter: A Cyber Evidence Fusion Framework for AI-Assisted Threat Hunting and Probabilistic Attack Attribution",
+    "status": "Architecture/prototype package; efficacy evaluation pending",
+    "generated": "2026-07-14"
+  },
+  "literature": {
+    "headers": [
+      "Ref #",
+      "BibTeX key",
+      "Year",
+      "Type",
+      "Title",
+      "Author / editor",
+      "Venue / institution",
+      "Theme",
+      "Primary contribution",
+      "Limitation",
+      "CyberHunter relevance",
+      "DOI",
+      "URL",
+      "Verification"
+    ],
+    "rows": [
+      [
+        1,
+        "nelson2025incident",
+        2025,
+        "techreport",
+        "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile",
+        "Alexander Nelson; Sanjay Rekhi; Murugiah Souppaya; Karen Scarfone",
+        "National Institute of Standards and Technology",
+        "Incident response",
+        "Aligns incident response with CSF 2.0 risk management",
+        "Guidance, not an analytical fusion implementation",
+        "Case lifecycle and improvement controls",
+        "10.6028/NIST.SP.800-61r3",
+        "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+        "Metadata verified"
+      ],
+      [
+        2,
+        "johnson2016sharing",
+        2016,
+        "techreport",
+        "Guide to Cyber Threat Information Sharing",
+        "Christopher S. Johnson; Mark L. Badger; David A. Waltermire; Julie Snyder; Clem Skorupka",
+        "National Institute of Standards and Technology",
+        "CTI sharing",
+        "Defines sharing goals, sources, and organizational considerations",
+        "Predates current STIX/TAXII revisions",
+        "CTI governance and source handling",
+        "10.6028/NIST.SP.800-150",
+        "https://www.nist.gov/publications/guide-cyber-threat-information-sharing",
+        "Metadata verified"
+      ],
+      [
+        3,
+        "kent2006logs",
+        2006,
+        "techreport",
+        "Guide to Computer Security Log Management",
+        "Karen Kent; Murugiah Souppaya",
+        "National Institute of Standards and Technology",
+        "Evidence operations",
+        "Specifies log-management infrastructure and processes",
+        "Does not unify CTI or graph reasoning",
+        "Collection, time, retention, and integrity requirements",
+        "10.6028/NIST.SP.800-92",
+        "https://csrc.nist.gov/pubs/sp/800/92/final",
+        "Metadata verified"
+      ],
+      [
+        4,
+        "scarfone2007idps",
+        2007,
+        "techreport",
+        "Guide to Intrusion Detection and Prevention Systems (IDPS)",
+        "Karen Scarfone; Peter Mell",
+        "National Institute of Standards and Technology",
+        "Detection",
+        "Surveys IDPS technologies and deployment guidance",
+        "Alert-focused and pre-modern cloud telemetry",
+        "Detection-source taxonomy and non-goals",
+        "10.6028/NIST.SP.800-94",
+        "https://csrc.nist.gov/pubs/sp/800/94/final",
+        "Metadata verified"
+      ],
+      [
+        5,
+        "tabassi2023airmf",
+        2023,
+        "techreport",
+        "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+        "Elham Tabassi",
+        "National Institute of Standards and Technology",
+        "AI governance",
+        "Defines voluntary AI risk-management functions and profiles",
+        "Domain-general rather than SOC-specific",
+        "Assistant risk and governance controls",
+        "10.6028/NIST.AI.100-1",
+        "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+        "Metadata verified"
+      ],
+      [
+        6,
+        "kent2006forensics",
+        2006,
+        "techreport",
+        "Guide to Integrating Forensic Techniques into Incident Response",
+        "Karen Kent; Suzanne Chevalier; Tim Grance; Hung Dang",
+        "National Institute of Standards and Technology",
+        "Digital forensics",
+        "Integrates forensic techniques with incident response",
+        "Limited treatment of modern graph analytics",
+        "Raw evidence preservation and auditability",
+        "10.6028/NIST.SP.800-86",
+        "https://csrc.nist.gov/pubs/sp/800/86/final",
+        "Metadata verified"
+      ],
+      [
+        7,
+        "jordan2021stix",
+        2021,
+        "OASIS Standard",
+        "STIX Version 2.1",
+        "Bret Jordan; Rich Piazza; Trey Darley",
+        "OASIS Open",
+        "CTI standards",
+        "Defines STIX 2.1 objects, relationships, and markings",
+        "Representation does not prove local causal relations",
+        "Structured contextual intelligence",
+        "",
+        "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html",
+        "Metadata verified"
+      ],
+      [
+        8,
+        "jordan2021taxii",
+        2021,
+        "OASIS Standard",
+        "TAXII Version 2.1",
+        "Bret Jordan; Drew Varner",
+        "OASIS Open",
+        "CTI standards",
+        "Defines TAXII 2.1 exchange services",
+        "Transport does not establish content quality",
+        "Audited collection exchange",
+        "",
+        "https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.html",
+        "Metadata verified"
+      ],
+      [
+        9,
+        "strom2020attack",
+        2020,
+        "techreport",
+        "MITRE ATT&CK: Design and Philosophy",
+        "Blake E. Strom; Andy Applebaum; Douglas P. Miller; Kathryn C. Nickels; Adam G. Pennington; Cody B. Thomas",
+        "The MITRE Corporation",
+        "Adversary behavior",
+        "Explains ATT&CK design and behavioral knowledge model",
+        "Technique mapping is not actor proof",
+        "Behavior vocabulary and graph alignment",
+        "",
+        "https://www.mitre.org/news-insights/publication/mitre-attck-design-and-philosophy",
+        "Metadata verified"
+      ],
+      [
+        10,
+        "westerlund2023ioc",
+        2023,
+        "techreport",
+        "Indicators of Compromise (IoCs) and Their Role in Attack Defence",
+        "Magnus Westerlund; Roman Danyliw; Wei Pan",
+        "Internet Engineering Task Force",
+        "Indicators",
+        "Analyzes IOC properties and operational lifecycle",
+        "IOC usefulness remains context dependent",
+        "Freshness, expiry, and revocation",
+        "10.17487/RFC9424",
+        "https://www.rfc-editor.org/rfc/rfc9424.html",
+        "Metadata verified"
+      ],
+      [
+        11,
+        "caltagirone2013diamond",
+        2013,
+        "techreport",
+        "The Diamond Model of Intrusion Analysis",
+        "Sergio Caltagirone; Andrew Pendergast; Christopher Betz",
+        "Center for Cyber Intelligence Analysis and Threat Research",
+        "Intrusion analysis",
+        "Relates adversary, capability, infrastructure, and victim",
+        "Conceptual model lacks end-to-end evidence implementation",
+        "Attribution feature organization",
+        "",
+        "https://apps.dtic.mil/sti/pdfs/ADA586960.pdf",
+        "Metadata verified"
+      ],
+      [
+        12,
+        "tounsi2018survey",
+        2018,
+        "article",
+        "A Survey on Technical Threat Intelligence in the Age of Sophisticated Cyber Attacks",
+        "Wiem Tounsi; Helmi Rais",
+        "Computers \\& Security",
+        "CTI survey",
+        "Synthesizes CTI definitions, platforms, sharing, and research issues",
+        "Survey scope precedes recent AI-assisted workflows",
+        "Problem framing and gap analysis",
+        "10.1016/j.cose.2017.09.001",
+        "https://doi.org/10.1016/j.cose.2017.09.001",
+        "Metadata verified"
+      ],
+      [
+        13,
+        "mavroeidis2017model",
+        2017,
+        "inproceedings",
+        "Cyber Threat Intelligence Model: An Evaluation of Taxonomies, Sharing Standards, and Ontologies within Cyber Threat Intelligence",
+        "Vasileios Mavroeidis; Siri Bromander",
+        "2017 European Intelligence and Security Informatics Conference (EISIC)",
+        "CTI models",
+        "Compares CTI models and proposes a sharing model",
+        "Evaluation is not an operational SOC study",
+        "Interoperable CTI representation",
+        "10.1109/EISIC.2017.20",
+        "https://doi.org/10.1109/EISIC.2017.20",
+        "Metadata verified"
+      ],
+      [
+        14,
+        "ramsdale2020comparative",
+        2020,
+        "article",
+        "A Comparative Analysis of Cyber-Threat Intelligence Sources, Formats and Languages",
+        "Andrew Ramsdale; Stavros Shiaeles; Nicholas Kolokotronis",
+        "Electronics",
+        "CTI survey",
+        "Compares threat-intelligence sources and formats",
+        "Broad comparison rather than causal evaluation",
+        "Technology and standards comparison",
+        "10.3390/electronics9050824",
+        "https://doi.org/10.3390/electronics9050824",
+        "Metadata verified"
+      ],
+      [
+        15,
+        "wagner2016misp",
+        2016,
+        "inproceedings",
+        "MISP: The Design and Implementation of a Collaborative Threat Intelligence Sharing Platform",
+        "Cynthia Wagner; Alexandre Dulaunoy; Gerard Wagener; Andras Iklody",
+        "Proceedings of the 2016 ACM Workshop on Information Sharing and Collaborative Security",
+        "CTI platform",
+        "Presents distributed threat sharing with MISP",
+        "Platform semantics differ from immutable local evidence",
+        "Community CTI ingestion and sharing context",
+        "10.1145/2994539.2994542",
+        "https://doi.org/10.1145/2994539.2994542",
+        "Metadata verified"
+      ],
+      [
+        16,
+        "husari2017ttpdrill",
+        2017,
+        "inproceedings",
+        "TTPDrill: Automatic and Accurate Extraction of Threat Actions from Unstructured Text of CTI Sources",
+        "Ghaith Husari; Ehab Al-Shaer; Mohiuddin Ahmed; Bill Chu; Xi Niu",
+        "Proceedings of the 33rd Annual Computer Security Applications Conference",
+        "CTI extraction",
+        "Extracts threat actions from narrative reports",
+        "Extraction errors and report dependence remain",
+        "TTP enrichment with lineage",
+        "10.1145/3134600.3134646",
+        "https://doi.org/10.1145/3134600.3134646",
+        "Metadata verified"
+      ],
+      [
+        17,
+        "satvat2021extractor",
+        2021,
+        "inproceedings",
+        "EXTRACTOR: Extracting Attack Behavior from Threat Reports",
+        "Kiavash Satvat; Rigel Gjomemo; V. N. Venkatakrishnan",
+        "2021 IEEE European Symposium on Security and Privacy (EuroS\\&P)",
+        "CTI extraction",
+        "Extracts cyber entities and relations from reports",
+        "Derived objects depend on source text and model",
+        "Entity/relationship enrichment with provenance",
+        "10.1109/EuroSP51992.2021.00046",
+        "https://doi.org/10.1109/EuroSP51992.2021.00046",
+        "Metadata verified"
+      ],
+      [
+        18,
+        "milajerdi2019holmes",
+        2019,
+        "inproceedings",
+        "HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows",
+        "Sadegh M. Milajerdi; Rigel Gjomemo; Birhanu Eshete; R. Sekar; V. N. Venkatakrishnan",
+        "2019 IEEE Symposium on Security and Privacy",
+        "Provenance analytics",
+        "Correlates suspicious flows into high-level scenarios",
+        "Focuses on host provenance rather than cross-source cases",
+        "Graph reconstruction baseline and design input",
+        "10.1109/SP.2019.00026",
+        "https://doi.org/10.1109/SP.2019.00026",
+        "Metadata verified"
+      ],
+      [
+        19,
+        "milajerdi2019poirot",
+        2019,
+        "inproceedings",
+        "POIROT: Aligning Attack Behavior with Kernel Audit Records for Cyber Threat Hunting",
+        "Sadegh M. Milajerdi; Birhanu Eshete; Rigel Gjomemo; V. N. Venkatakrishnan",
+        "Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security",
+        "Provenance analytics",
+        "Aligns query graphs with system provenance",
+        "Requires query/scenario formulation",
+        "Graph matching and reconstruction baseline",
+        "10.1145/3319535.3363217",
+        "https://doi.org/10.1145/3319535.3363217",
+        "Metadata verified"
+      ],
+      [
+        20,
+        "hassan2019nodoze",
+        2019,
+        "inproceedings",
+        "NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage",
+        "Wajih Ul Hassan; Shengjian Guo; Ding Li; Zhengzhang Chen; Kangkook Jee; Zhichun Li; Adam Bates",
+        "Network and Distributed System Security Symposium",
+        "Provenance analytics",
+        "Reduces provenance alerts using contextual analysis",
+        "Host provenance scope limits CTI integration",
+        "Contextual reduction baseline",
+        "10.14722/ndss.2019.23349",
+        "https://www.ndss-symposium.org/ndss-paper/nodoze-combatting-threat-alert-fatigue-with-automated-provenance-triage/",
+        "Metadata verified"
+      ],
+      [
+        21,
+        "han2020unicorn",
+        2020,
+        "inproceedings",
+        "UNICORN: Runtime Provenance-Based Detector for Advanced Persistent Threats",
+        "Xueyuan Han; Thomas Pasquier; Adam Bates; James Mickens; Margo Seltzer",
+        "Network and Distributed System Security Symposium",
+        "Provenance analytics",
+        "Models long-running provenance evolution",
+        "Specialized provenance representation and workload",
+        "Temporal graph comparison",
+        "10.14722/ndss.2020.24046",
+        "https://www.ndss-symposium.org/ndss-paper/unicorn-runtime-provenance-based-detector-for-advanced-persistent-threats/",
+        "Metadata verified"
+      ],
+      [
+        22,
+        "gao2018aiql",
+        2018,
+        "inproceedings",
+        "AIQL: Enabling Efficient Attack Investigation from System Monitoring Data",
+        "Peng Gao; Xusheng Xiao; Zhichun Li; Fengyuan Xu; Sanjeev R. Kulkarni; Prateek Mittal",
+        "2018 USENIX Annual Technical Conference",
+        "Security query",
+        "Supports efficient multi-event historical attack queries",
+        "Query output still requires case-level evidence governance",
+        "Historical hunt query layer",
+        "",
+        "https://www.usenix.org/conference/atc18/presentation/gao",
+        "Metadata verified"
+      ],
+      [
+        23,
+        "gao2018saql",
+        2018,
+        "inproceedings",
+        "SAQL: A Stream-Based Query System for Real-Time Abnormal System Behavior Detection",
+        "Peng Gao; Xusheng Xiao; Ding Li; Zhichun Li; Kangkook Jee; Zhenyu Wu; Chung Hwan Kim; Sanjeev R. Kulkarni; Prateek Mittal",
+        "27th USENIX Security Symposium",
+        "Security query",
+        "Supports real-time behavioral query evaluation",
+        "Streaming language is not an evidence-fusion model",
+        "Real-time hunt query layer",
+        "",
+        "https://www.usenix.org/conference/usenixsecurity18/presentation/gao-peng",
+        "Metadata verified"
+      ],
+      [
+        24,
+        "king2003backtracking",
+        2003,
+        "inproceedings",
+        "Backtracking Intrusions",
+        "Samuel T. King; Peter M. Chen",
+        "Proceedings of the Nineteenth ACM Symposium on Operating Systems Principles",
+        "Provenance foundations",
+        "Backtracks operating-system dependencies after intrusion",
+        "Early OS-specific design",
+        "Causal reconstruction foundation",
+        "10.1145/945445.945467",
+        "https://doi.org/10.1145/945445.945467",
+        "Metadata verified"
+      ],
+      [
+        25,
+        "bates2015provenance",
+        2015,
+        "inproceedings",
+        "Trustworthy Whole-System Provenance for the Linux Kernel",
+        "Adam Bates; Dave Jing Tian; Kevin R. B. Butler; Thomas Moyer",
+        "24th USENIX Security Symposium",
+        "Provenance foundations",
+        "Demonstrates provenance-aware whole-system analysis",
+        "Deployment and storage costs can be substantial",
+        "Evidence graph assurance principles",
+        "",
+        "https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/bates",
+        "Metadata verified"
+      ],
+      [
+        26,
+        "lallie2020attackgraphs",
+        2020,
+        "article",
+        "A Review of Attack Graph and Attack Tree Visual Syntax in Cyber Security",
+        "Harjinder Singh Lallie; Kurt Debattista; Jay Bal",
+        "Computer Science Review",
+        "Attack graphs",
+        "Systematically surveys attack-graph generation and analysis",
+        "Heterogeneous assumptions complicate comparison",
+        "Baseline taxonomy and validity threats",
+        "10.1016/j.cosrev.2019.100219",
+        "https://doi.org/10.1016/j.cosrev.2019.100219",
+        "Metadata verified"
+      ],
+      [
+        27,
+        "ou2006attackgraph",
+        2006,
+        "inproceedings",
+        "A Scalable Approach to Attack Graph Generation",
+        "Xinming Ou; Wayne F. Boyer; Miles A. McQueen",
+        "Proceedings of the 13th ACM Conference on Computer and Communications Security",
+        "Attack graphs",
+        "Builds scalable logical attack graphs",
+        "Configuration/vulnerability focus differs from observed evidence",
+        "Logical path baseline",
+        "10.1145/1180405.1180446",
+        "https://doi.org/10.1145/1180405.1180446",
+        "Metadata verified"
+      ],
+      [
+        28,
+        "poolsappasit2012bayesian",
+        2012,
+        "article",
+        "Dynamic Security Risk Management Using Bayesian Attack Graphs",
+        "Nayot Poolsappasit; Rinku Dewri; Indrajit Ray",
+        "IEEE Transactions on Dependable and Secure Computing",
+        "Uncertainty",
+        "Uses Bayesian attack graphs for security risk management",
+        "Probabilities depend on model and prior assumptions",
+        "Risk and uncertainty formalization",
+        "10.1109/TDSC.2011.34",
+        "https://doi.org/10.1109/TDSC.2011.34",
+        "Metadata verified"
+      ],
+      [
+        29,
+        "husak2019projection",
+        2019,
+        "article",
+        "Survey of Attack Projection, Prediction, and Forecasting in Cyber Security",
+        "Martin Husak; Jana Komarkova; Elias Bou-Harb; Pavel Celeda",
+        "IEEE Communications Surveys \\& Tutorials",
+        "Situation projection",
+        "Surveys prediction and projection of network security state",
+        "Projection performance is environment dependent",
+        "Future-state reasoning context",
+        "10.1109/COMST.2018.2871866",
+        "https://doi.org/10.1109/COMST.2018.2871866",
+        "Metadata verified"
+      ],
+      [
+        30,
+        "undercoffer2003ontology",
+        2003,
+        "inproceedings",
+        "Modeling Computer Attacks: An Ontology for Intrusion Detection",
+        "Jeffrey Undercoffer; Anupam Joshi; John Pinkston",
+        "Recent Advances in Intrusion Detection",
+        "Security ontology",
+        "Applies ontologies to intrusion-detection modeling",
+        "Ontology coverage and maintenance remain challenges",
+        "Typed semantic relations",
+        "10.1007/978-3-540-45248-5_7",
+        "https://doi.org/10.1007/978-3-540-45248-5_7",
+        "Metadata verified"
+      ],
+      [
+        31,
+        "dempster1967probabilities",
+        1967,
+        "article",
+        "Upper and Lower Probabilities Induced by a Multivalued Mapping",
+        "Arthur P. Dempster",
+        "The Annals of Mathematical Statistics",
+        "Evidence theory",
+        "Introduces upper/lower probabilities and combination foundations",
+        "Independence and conflict assumptions require care",
+        "Belief and conflict formalization",
+        "10.1214/aoms/1177698950",
+        "https://doi.org/10.1214/aoms/1177698950",
+        "Metadata verified"
+      ],
+      [
+        32,
+        "shafer1976evidence",
+        1976,
+        "book",
+        "A Mathematical Theory of Evidence",
+        "Glenn Shafer",
+        "Princeton University Press",
+        "Evidence theory",
+        "Develops mathematical theory of evidence",
+        "Operational source dependence is not solved automatically",
+        "Fusion vocabulary and sensitivity analysis",
+        "",
+        "https://press.princeton.edu/books/hardcover/9780691100425/a-mathematical-theory-of-evidence",
+        "Metadata verified"
+      ],
+      [
+        33,
+        "endsley1995situation",
+        1995,
+        "article",
+        "Toward a Theory of Situation Awareness in Dynamic Systems",
+        "Mica R. Endsley",
+        "Human Factors",
+        "Human factors",
+        "Formalizes situation awareness across perception and projection",
+        "Domain-general model",
+        "Analyst outcome constructs",
+        "10.1518/001872095779049543",
+        "https://doi.org/10.1518/001872095779049543",
+        "Metadata verified"
+      ],
+      [
+        34,
+        "amershi2019humanai",
+        2019,
+        "inproceedings",
+        "Guidelines for Human-AI Interaction",
+        "Saleema Amershi; Dan Weld; Mihaela Vorvoreanu; Adam Fourney; Besmira Nushi; Penny Collisson; Jina Suh; Shamsi Iqbal; Paul N. Bennett; Kori Inkpen; Jaime Teevan; Ruth Kikin-Gil; Eric Horvitz",
+        "Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems",
+        "Human–AI interaction",
+        "Provides practical guidelines for human–AI systems",
+        "Not specific to security evidence or SOC risk",
+        "Correction, feedback, and capability disclosure",
+        "10.1145/3290605.3300233",
+        "https://doi.org/10.1145/3290605.3300233",
+        "Metadata verified"
+      ],
+      [
+        35,
+        "brier1950verification",
+        1950,
+        "article",
+        "Verification of Forecasts Expressed in Terms of Probability",
+        "Glenn W. Brier",
+        "Monthly Weather Review",
+        "Calibration",
+        "Defines a proper score for probabilistic forecasts",
+        "A single score does not diagnose all calibration errors",
+        "Attribution calibration metric",
+        "10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+        "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2",
+        "Metadata verified"
+      ],
+      [
+        36,
+        "fawcett2006roc",
+        2006,
+        "article",
+        "An Introduction to ROC Analysis",
+        "Tom Fawcett",
+        "Pattern Recognition Letters",
+        "Evaluation",
+        "Explains ROC analysis and interpretation",
+        "ROC can be optimistic under rare positives",
+        "Supplementary detection metric",
+        "10.1016/j.patrec.2005.10.010",
+        "https://doi.org/10.1016/j.patrec.2005.10.010",
+        "Metadata verified"
+      ],
+      [
+        37,
+        "saito2015precision",
+        2015,
+        "article",
+        "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+        "Takaya Saito; Marc Rehmsmeier",
+        "PLOS ONE",
+        "Evaluation",
+        "Shows advantages of precision–recall plots for imbalance",
+        "Curve summaries still depend on prevalence",
+        "Primary rare-event evaluation guidance",
+        "10.1371/journal.pone.0118432",
+        "https://doi.org/10.1371/journal.pone.0118432",
+        "Metadata verified"
+      ],
+      [
+        38,
+        "sharafaldin2018cicids",
+        2018,
+        "inproceedings",
+        "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization",
+        "Iman Sharafaldin; Arash Habibi Lashkari; Ali A. Ghorbani",
+        "Proceedings of the 4th International Conference on Information Systems Security and Privacy",
+        "Dataset",
+        "Introduces labeled CICIDS2017 traffic and attacks",
+        "Controlled generation and limited host causality",
+        "Network detection/correlation evaluation",
+        "10.5220/0006639801080116",
+        "https://doi.org/10.5220/0006639801080116",
+        "Metadata verified"
+      ],
+      [
+        39,
+        "moustafa2015unsw",
+        2015,
+        "inproceedings",
+        "UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems",
+        "Nour Moustafa; Jill Slay",
+        "2015 Military Communications and Information Systems Conference",
+        "Dataset",
+        "Introduces UNSW-NB15 feature and label construction",
+        "Synthetic environment and dated traffic mix",
+        "Cross-dataset network validation",
+        "10.1109/MilCIS.2015.7348942",
+        "https://doi.org/10.1109/MilCIS.2015.7348942",
+        "Metadata verified"
+      ],
+      [
+        40,
+        "darpa2019transparent",
+        2019,
+        "misc",
+        "Transparent Computing Program and Engagement Data",
+        "{Defense Advanced Research Projects Agency}",
+        "",
+        "Dataset",
+        "Provides provenance-rich red-team engagement data",
+        "Large, complex, and engagement specific",
+        "Attack reconstruction evaluation",
+        "",
+        "https://www.darpa.mil/research/programs/transparent-computing",
+        "Metadata verified"
+      ]
+    ]
+  },
+  "research_questions": {
+    "headers": [
+      "RQ",
+      "Question",
+      "Sections",
+      "Claims",
+      "Planned experiment"
+    ],
+    "rows": [
+      [
+        "RQ1",
+        "How can heterogeneous cyber evidence be represented within a unified analytical model?",
+        "Proposed Framework; Architecture; Formalization",
+        "C1; C3",
+        "E1 contract and schema evaluation"
+      ],
+      [
+        "RQ2",
+        "How can cyber evidence be systematically fused to improve contextual understanding?",
+        "Proposed Framework; Formalization; Experimental Design",
+        "C2",
+        "E2 fusion and conflict evaluation"
+      ],
+      [
+        "RQ3",
+        "How can graph reasoning support attack reconstruction?",
+        "Architecture; Experimental Design",
+        "C3; C4",
+        "E3 graph reconstruction evaluation"
+      ],
+      [
+        "RQ4",
+        "How can probabilistic reasoning assist attack attribution?",
+        "Formalization; Experimental Design",
+        "C5",
+        "E4 calibration and abstention evaluation"
+      ],
+      [
+        "RQ5",
+        "How can Security Operations Centers operationalize evidence-centric investigations?",
+        "Methodology; Discussion",
+        "C6; C7",
+        "E5 counterbalanced analyst study"
+      ]
+    ]
+  },
+  "claims": {
+    "headers": [
+      "Claim ID",
+      "Claim",
+      "Research question",
+      "Manuscript location",
+      "Required evidence",
+      "Current status"
+    ],
+    "rows": [
+      [
+        "C1",
+        "A canonical immutable evidence contract can preserve cross-source identity and auditability.",
+        "RQ1",
+        "Proposed Framework; Architecture",
+        "Contract, parser, and schema-loss tests",
+        "Partially implemented; not empirically evaluated"
+      ],
+      [
+        "C2",
+        "Dependency grouping can prevent duplicate or derived observations from inflating support.",
+        "RQ2",
+        "Proposed Framework; Formalization",
+        "Conflict scenarios and fusion ablation",
+        "Specified; evaluation pending"
+      ],
+      [
+        "C3",
+        "Typed evidence graphs can retain observed, derived, and hypothesized relations distinctly.",
+        "RQ1; RQ3",
+        "Architecture; Formalization",
+        "Graph invariants and relation-label tests",
+        "Projection foundation implemented"
+      ],
+      [
+        "C4",
+        "Ranked alternative subgraphs can support attack reconstruction.",
+        "RQ3",
+        "Proposed Framework; Experimental Design",
+        "Path coverage, MRR, unsupported-edge rate",
+        "Evaluation pending"
+      ],
+      [
+        "C5",
+        "Calibrated attribution with an unknown outcome can reduce forced actor labels.",
+        "RQ4",
+        "Formalization; Experimental Design",
+        "Brier, selective risk, unknown recall",
+        "Evaluation pending"
+      ],
+      [
+        "C6",
+        "Evidence-cited explanations and approval gates can improve defensible analyst decisions.",
+        "RQ5",
+        "Architecture; Methodology",
+        "Counterbalanced analyst study",
+        "Evaluation pending"
+      ],
+      [
+        "C7",
+        "The inspected prototype exposes the stated service and data boundaries.",
+        "RQ1; RQ5",
+        "Architecture",
+        "Repository inspection and 16-test run",
+        "Functionally verified in local environment"
+      ],
+      [
+        "C8",
+        "CyberHunter improves operational outcomes.",
+        "RQ1–RQ5",
+        "Results Framework",
+        "Full protocol execution",
+        "Not claimed; no efficacy results"
+      ]
+    ]
+  },
+  "experiments": {
+    "headers": [
+      "ID",
+      "Claim family",
+      "Data / task",
+      "Baseline",
+      "Primary metrics",
+      "Status"
+    ],
+    "rows": [
+      [
+        "E1",
+        "Representation and contract",
+        "Plugin fixtures; controlled malformed inputs",
+        "Source-specific parsing without canonical contract",
+        "Schema loss; lineage completeness; rejection correctness",
+        "Protocol defined; extended execution pending"
+      ],
+      [
+        "E2",
+        "Evidence fusion",
+        "Controlled duplication/conflict cases",
+        "Max score; naive independent aggregation",
+        "Calibration; conflict handling; sensitivity",
+        "Not executed"
+      ],
+      [
+        "E3",
+        "Attack reconstruction",
+        "DARPA Transparent Computing; controlled cases",
+        "Chronology; k-hop; published provenance method",
+        "Path coverage; edge F1; MRR; unsupported-edge rate",
+        "Not executed"
+      ],
+      [
+        "E4",
+        "Attribution support",
+        "Controlled closed/open-set cases",
+        "Uncalibrated and closed-set rankings",
+        "Brier; log loss; selective risk; unknown recall",
+        "Not executed"
+      ],
+      [
+        "E5",
+        "Analyst utility",
+        "Matched investigation tasks",
+        "Baseline evidence/search view",
+        "Supported correctness; time; citation error; workload",
+        "Requires technical stability and ethics approval"
+      ]
+    ]
+  },
+  "metrics": {
+    "headers": [
+      "Claim family",
+      "Primary metrics",
+      "Guardrail metric",
+      "Unit"
+    ],
+    "rows": [
+      [
+        "Detection/correlation",
+        "Precision, recall, F1, PR-AUC",
+        "False positives per time",
+        "Alert or event"
+      ],
+      [
+        "Reconstruction",
+        "Edge/node F1, path coverage, MRR",
+        "Unsupported-edge rate",
+        "Scenario"
+      ],
+      [
+        "Provenance",
+        "Resolvable lineage completeness",
+        "Broken-link count",
+        "Derived claim"
+      ],
+      [
+        "Attribution support",
+        "Brier, log loss, calibration error",
+        "Selective risk and unknown recall",
+        "Case"
+      ],
+      [
+        "System",
+        "p50/p95/p99 latency, throughput",
+        "Failure recovery and loss",
+        "Run"
+      ],
+      [
+        "Analyst utility",
+        "Supported correctness and time",
+        "Citation error/workload",
+        "Participant-task"
+      ]
+    ]
+  },
+  "datasets": {
+    "headers": [
+      "Dataset",
+      "Primary role",
+      "Useful labels",
+      "Principal limitation"
+    ],
+    "rows": [
+      [
+        "CICIDS2017",
+        "Network detection/correlation",
+        "Benign and attack traffic/flows",
+        "Controlled environment; limited host causality"
+      ],
+      [
+        "UNSW-NB15",
+        "Cross-dataset network validation",
+        "Flow classes and attack categories",
+        "Synthetic generation and schema differences"
+      ],
+      [
+        "DARPA Transparent Computing",
+        "Provenance reconstruction",
+        "Red-team scenario traces",
+        "Large, complex, engagement-specific data"
+      ],
+      [
+        "Controlled CyberHunter cases",
+        "CTI lineage, conflict, decisions",
+        "Known derivations and alternatives",
+        "Synthetic; must be reported separately"
+      ]
+    ]
+  },
+  "figures": {
+    "headers": [
+      "Figure",
+      "Slug",
+      "Caption",
+      "Formats",
+      "Provenance"
+    ],
+    "rows": [
+      [
+        1,
+        "fig01_overall_architecture",
+        "Overall CyberHunter architecture. The evidence ledger remains authoritative while graphs, retrieval indexes, fusion, hunting, and attribution operate as versioned analytical projections under analyst governance.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        2,
+        "fig02_evidence_fusion_workflow",
+        "Evidence-fusion workflow. Validation, normalization, enrichment, and dependency grouping precede belief combination; malformed evidence and unresolved conflict follow explicit review paths.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        3,
+        "fig03_threat_intelligence_pipeline",
+        "Threat-intelligence and IOC pipeline. Structured feeds and reports are validated, extracted, mapped, scored, versioned, and governed through expiry, revocation, or supersession.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        4,
+        "fig04_normalization_workflow",
+        "Evidence-normalization workflow. Source plugins populate a canonical contract while retaining raw payload references and parser diagnostics.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        5,
+        "fig05_correlation_pipeline",
+        "Evidence-correlation pipeline. Candidate generation by keys, time, and scope is distinct from rule, motif, and probability-based relationship scoring.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        6,
+        "fig06_knowledge_graph_model",
+        "Knowledge-graph model. Evidence, operational entities, threat intelligence, investigations, cases, and provenance qualifiers use typed relations; dashed relations are defeasible hypotheses.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        7,
+        "fig07_attack_reconstruction",
+        "Attack-reconstruction workflow. Temporal and causal pruning, semantic alignment, and alternative retention yield ranked, evidence-cited explanations plus uncertainty views.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        8,
+        "fig08_hunting_lifecycle",
+        "Evidence-centric hunting lifecycle. Falsifiable hypotheses lead to evidence acquisition, analysis, analyst decision, authorized action or rejection, and recorded learning.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        9,
+        "fig09_deployment_architecture",
+        "Prototype deployment architecture. The service topology reflects the inspected repository; production security hardening remains organization-specific.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        10,
+        "fig10_experimental_workflow",
+        "Reproducible experimental workflow. Frozen artefacts, scenario-based splits, baselines, ablations, calibration assessment, analyst study, and failure logs precede result publication.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        11,
+        "fig11_attribution_workflow",
+        "Probabilistic attribution support. Evidence quality, dependence, conflict, and missingness condition a calibrated model that can return a named hypothesis or insufficient evidence.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ],
+      [
+        12,
+        "fig12_execution_pipeline",
+        "Execution and decision pipeline. Every recommendation remains linked to evidence and audit records; defensive execution requires authorized analyst approval.",
+        "SVG; vector PDF; 300-DPI PNG",
+        "Original"
+      ]
+    ]
+  },
+  "citation_audit": {
+    "headers": [
+      "Ref #",
+      "BibTeX key",
+      "Cited",
+      "Persistent identifier",
+      "Audit note"
+    ],
+    "rows": [
+      [
+        1,
+        "nelson2025incident",
+        "Yes",
+        "10.6028/NIST.SP.800-61r3",
+        "No orphan reference"
+      ],
+      [
+        2,
+        "johnson2016sharing",
+        "Yes",
+        "10.6028/NIST.SP.800-150",
+        "No orphan reference"
+      ],
+      [
+        3,
+        "kent2006logs",
+        "Yes",
+        "10.6028/NIST.SP.800-92",
+        "No orphan reference"
+      ],
+      [
+        4,
+        "scarfone2007idps",
+        "Yes",
+        "10.6028/NIST.SP.800-94",
+        "No orphan reference"
+      ],
+      [
+        5,
+        "tabassi2023airmf",
+        "Yes",
+        "10.6028/NIST.AI.100-1",
+        "No orphan reference"
+      ],
+      [
+        6,
+        "kent2006forensics",
+        "Yes",
+        "10.6028/NIST.SP.800-86",
+        "No orphan reference"
+      ],
+      [
+        7,
+        "jordan2021stix",
+        "Yes",
+        "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html",
+        "No orphan reference"
+      ],
+      [
+        8,
+        "jordan2021taxii",
+        "Yes",
+        "https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.html",
+        "No orphan reference"
+      ],
+      [
+        9,
+        "strom2020attack",
+        "Yes",
+        "https://www.mitre.org/news-insights/publication/mitre-attck-design-and-philosophy",
+        "No orphan reference"
+      ],
+      [
+        10,
+        "westerlund2023ioc",
+        "Yes",
+        "10.17487/RFC9424",
+        "No orphan reference"
+      ],
+      [
+        11,
+        "caltagirone2013diamond",
+        "Yes",
+        "https://apps.dtic.mil/sti/pdfs/ADA586960.pdf",
+        "No orphan reference"
+      ],
+      [
+        12,
+        "tounsi2018survey",
+        "Yes",
+        "10.1016/j.cose.2017.09.001",
+        "No orphan reference"
+      ],
+      [
+        13,
+        "mavroeidis2017model",
+        "Yes",
+        "10.1109/EISIC.2017.20",
+        "No orphan reference"
+      ],
+      [
+        14,
+        "ramsdale2020comparative",
+        "Yes",
+        "10.3390/electronics9050824",
+        "No orphan reference"
+      ],
+      [
+        15,
+        "wagner2016misp",
+        "Yes",
+        "10.1145/2994539.2994542",
+        "No orphan reference"
+      ],
+      [
+        16,
+        "husari2017ttpdrill",
+        "Yes",
+        "10.1145/3134600.3134646",
+        "No orphan reference"
+      ],
+      [
+        17,
+        "satvat2021extractor",
+        "Yes",
+        "10.1109/EuroSP51992.2021.00046",
+        "No orphan reference"
+      ],
+      [
+        18,
+        "milajerdi2019holmes",
+        "Yes",
+        "10.1109/SP.2019.00026",
+        "No orphan reference"
+      ],
+      [
+        19,
+        "milajerdi2019poirot",
+        "Yes",
+        "10.1145/3319535.3363217",
+        "No orphan reference"
+      ],
+      [
+        20,
+        "hassan2019nodoze",
+        "Yes",
+        "10.14722/ndss.2019.23349",
+        "No orphan reference"
+      ],
+      [
+        21,
+        "han2020unicorn",
+        "Yes",
+        "10.14722/ndss.2020.24046",
+        "No orphan reference"
+      ],
+      [
+        22,
+        "gao2018aiql",
+        "Yes",
+        "https://www.usenix.org/conference/atc18/presentation/gao",
+        "No orphan reference"
+      ],
+      [
+        23,
+        "gao2018saql",
+        "Yes",
+        "https://www.usenix.org/conference/usenixsecurity18/presentation/gao-peng",
+        "No orphan reference"
+      ],
+      [
+        24,
+        "king2003backtracking",
+        "Yes",
+        "10.1145/945445.945467",
+        "No orphan reference"
+      ],
+      [
+        25,
+        "bates2015provenance",
+        "Yes",
+        "https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/bates",
+        "No orphan reference"
+      ],
+      [
+        26,
+        "lallie2020attackgraphs",
+        "Yes",
+        "10.1016/j.cosrev.2019.100219",
+        "No orphan reference"
+      ],
+      [
+        27,
+        "ou2006attackgraph",
+        "Yes",
+        "10.1145/1180405.1180446",
+        "No orphan reference"
+      ],
+      [
+        28,
+        "poolsappasit2012bayesian",
+        "Yes",
+        "10.1109/TDSC.2011.34",
+        "No orphan reference"
+      ],
+      [
+        29,
+        "husak2019projection",
+        "Yes",
+        "10.1109/COMST.2018.2871866",
+        "No orphan reference"
+      ],
+      [
+        30,
+        "undercoffer2003ontology",
+        "Yes",
+        "10.1007/978-3-540-45248-5_7",
+        "No orphan reference"
+      ],
+      [
+        31,
+        "dempster1967probabilities",
+        "Yes",
+        "10.1214/aoms/1177698950",
+        "No orphan reference"
+      ],
+      [
+        32,
+        "shafer1976evidence",
+        "Yes",
+        "https://press.princeton.edu/books/hardcover/9780691100425/a-mathematical-theory-of-evidence",
+        "No orphan reference"
+      ],
+      [
+        33,
+        "endsley1995situation",
+        "Yes",
+        "10.1518/001872095779049543",
+        "No orphan reference"
+      ],
+      [
+        34,
+        "amershi2019humanai",
+        "Yes",
+        "10.1145/3290605.3300233",
+        "No orphan reference"
+      ],
+      [
+        35,
+        "brier1950verification",
+        "Yes",
+        "10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+        "No orphan reference"
+      ],
+      [
+        36,
+        "fawcett2006roc",
+        "Yes",
+        "10.1016/j.patrec.2005.10.010",
+        "No orphan reference"
+      ],
+      [
+        37,
+        "saito2015precision",
+        "Yes",
+        "10.1371/journal.pone.0118432",
+        "No orphan reference"
+      ],
+      [
+        38,
+        "sharafaldin2018cicids",
+        "Yes",
+        "10.5220/0006639801080116",
+        "No orphan reference"
+      ],
+      [
+        39,
+        "moustafa2015unsw",
+        "Yes",
+        "10.1109/MilCIS.2015.7348942",
+        "No orphan reference"
+      ],
+      [
+        40,
+        "darpa2019transparent",
+        "Yes",
+        "https://www.darpa.mil/research/programs/transparent-computing",
+        "No orphan reference"
+      ]
+    ]
+  }
+}

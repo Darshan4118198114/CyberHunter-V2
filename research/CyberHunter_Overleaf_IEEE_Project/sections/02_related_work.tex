@@ -1,0 +1,32 @@
+\section{Related Work}
+
+\subsection{Threat-intelligence representation and exchange}
+
+CTI research distinguishes strategic, operational, tactical, and technical intelligence, and repeatedly identifies interoperability, quality, sharing incentives, and actionability as unresolved concerns \cite{tounsi2018survey,ramsdale2020comparative}. STIX and TAXII provide widely used representation and transport specifications, while MISP demonstrates a community-oriented platform for creating and sharing structured threat events \cite{jordan2021stix,jordan2021taxii,wagner2016misp}. Mavroeidis and Bromander compare CTI models and motivate interoperable descriptions across levels of abstraction \cite{mavroeidis2017model}. These works enable exchange, but their central unit is intelligence content rather than a locally observed, integrity-qualified evidence item. CyberHunter consequently imports CTI as versioned contextual evidence rather than accepting it as ground truth.
+
+Automated extraction narrows the gap between narrative reporting and behavioural analysis. TTPDrill extracts threat actions from reports, whereas EXTRACTOR identifies cyber entities and relationships for structured CTI \cite{husari2017ttpdrill,satvat2021extractor}. Their outputs are valuable enrichment inputs, but extraction errors, report copying, and ambiguous language require lineage and confidence controls. CyberHunter groups derived items with their source report, records extraction provenance, and prevents a report plus its extracted indicators from being counted as independent confirmation.
+
+\subsection{Provenance, attack graphs, and behavioural querying}
+
+System provenance supplies causal context that isolated events do not. Early backtracking work reconstructed intrusion paths from operating-system dependencies, and subsequent provenance-aware systems improved whole-system visibility \cite{king2003backtracking,bates2015provenance}. HOLMES correlates suspicious information flows into high-level scenarios; POIROT aligns a query graph with provenance; NoDoze applies contextual reduction; and UNICORN models long-running provenance evolution \cite{milajerdi2019holmes,milajerdi2019poirot,hassan2019nodoze,han2020unicorn}. CyberHunter adopts their general insight that attack understanding is graph-structured, but broadens the graph to include collection quality, CTI objects, cases, hypotheses, analyst decisions, and defeasible relationships.
+
+Recent systems substantially raise the comparison bar. KAIROS and FLASH learn from evolving provenance graphs and produce attack-oriented outputs; R-CAID embeds root-cause information to resist mimicry and improve process-level decisions \cite{cheng2024kairos,rehman2024flash,goyal2024rcaid}. ORTHRUS focuses explicitly on the analyst effort required to interpret provenance-based detections, while a 2025 cross-system evaluation reports that inconsistent preprocessing, coarse labels, instability, weak baselines, and excessive model complexity can make apparently strong results operationally misleading \cite{jiang2025orthrus,bilot2025simpler}. These findings weaken any novelty claim based solely on graph reconstruction or analyst-oriented output. CyberHunter's narrower claim is a cross-source evidence and governance contract; it must still be compared with these systems on reconstruction quality, inspection burden, stability, and runtime.
+
+Attack graphs represent possible exploit or dependency paths and have been surveyed as a mature but heterogeneous family of models \cite{lallie2020attackgraphs}. Logical attack graphs support scalable vulnerability analysis, while Bayesian attack graphs associate path structure with uncertainty \cite{ou2006attackgraph,poolsappasit2012bayesian}. Network-security situation projection similarly uses multi-stage reasoning to estimate future states \cite{husak2019projection}. CyberHunter does not replace these models. It uses a typed evidence graph for investigation-time reconstruction, where observed events, inferred relationships, missing prerequisites, and alternative explanations must remain separable.
+
+Query languages address a complementary operational need. AIQL supports historical multi-event attack investigation, and SAQL supports real-time behavioural queries over system monitoring streams \cite{gao2018aiql,gao2018saql}. CyberHunter positions such query capabilities beneath a case-oriented layer: query outputs become cited evidence selections, graph expansions, or falsification checks rather than unaudited prose inputs.
+
+\subsection{Evidence fusion, ontologies, and analyst interaction}
+
+Dempster--Shafer theory provides a formal vocabulary for belief, plausibility, and uncommitted mass, while Bayesian methods encode conditional hypotheses and priors \cite{dempster1967probabilities,shafer1976evidence}. Neither family automatically solves source dependence, model calibration, or semantic mismatch. Undercoffer and colleagues demonstrate how ontologies can specify intrusion-detection concepts, emphasizing the value of explicit semantic relations \cite{undercoffer2003ontology}. CyberHunter combines a compact canonical schema with typed graph relations and makes the selected fusion rule conditional on the dependency and conflict diagnostics available for a case.
+
+Evaluation must also match operational decision costs. ROC analysis is useful but can conceal performance under severe class imbalance; precision--recall analysis is often more informative when positive events are rare \cite{fawcett2006roc,saito2015precision}. Probabilistic outputs require calibration assessment, for which the Brier score is a foundational proper scoring rule \cite{brier1950verification}. Analyst-facing evaluation additionally needs time, correctness, confidence, workload, and explanation-use measures. The framework therefore separates technical validity from human utility and avoids treating an interface preference survey as proof of improved detection.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig02_evidence_fusion_workflow.pdf}
+\caption{Evidence-fusion workflow. Validation, normalization, enrichment, and dependency grouping precede belief combination; malformed evidence and unresolved conflict follow explicit review paths.}
+\label{fig:fig02_evidence_fusion_workflow}
+\end{figure*}
+
+\input{tables/literature.tex}

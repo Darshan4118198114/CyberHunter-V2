@@ -1,0 +1,22 @@
+\section{Methodology}
+
+The research follows a design-science sequence: problem characterization, requirements derivation, artefact design, prototype implementation, functional verification, controlled analytical evaluation, and analyst-centred assessment. Requirements are grounded in incident-response, evidence-handling, CTI, graph-analysis, uncertainty, and human--AI literature rather than inferred from one product workflow. Each requirement maps to a module, an observable acceptance criterion, and at least one research question.
+
+Four directional hypotheses make the proposed benefits falsifiable. H1 predicts that dependency grouping reduces confidence inflation under duplicated or derived evidence relative to naive independent aggregation. H2 predicts that typed temporal reconstruction improves supported-edge F1 at a fixed candidate budget relative to chronological lists and unconstrained \(k\)-hop expansion. H3 predicts that calibrated unknown-class abstention reduces selective risk on open-set attribution scenarios relative to forced closed-set ranking. H4 predicts that evidence citations and alternative paths reduce unsupported analyst conclusions relative to the same interface without those features. A failure to reject any null hypothesis is reportable and limits the corresponding contribution.
+
+The first evaluation stage is contract testing. It verifies immutable versions, parser behavior, access control, evidence-linked outputs, interface contracts, and selected failure fallbacks. The current 17-test suite covers the functional groups reported in Table~\ref{tab:functional_verification}. It is a starting point rather than a complete security-verification campaign. Property-based and adversarial extensions must cover malformed times, repeated records, parser ambiguity, cyclic lineage attempts, expired or poisoned CTI, conflicting labels, missing graph nodes, prompt injection in retrieved evidence, and retrieval across case or tenant boundaries.
+
+The second stage evaluates analytical validity using public datasets and controlled scenarios. Dataset artefacts are hashed and described in manifests; transformations are scripted; and train, validation, and test partitions are split by scenario or time to reduce event leakage. Ground truth is represented as event and relation labels with provenance to scenario documentation. Because public datasets vary in realism and labeling granularity, conclusions are reported per dataset before any pooled estimate.
+
+The third stage evaluates the end-to-end system under workload. It measures ingestion throughput, evidence commit latency, graph projection lag, query latency, storage growth, recovery from worker failure, and reproducibility of case outputs. Load is defined by record size, source mixture, entity cardinality, graph density, and concurrent analyst queries, not events per second alone. Resource limits and software versions are frozen in the experiment manifest.
+
+The fourth stage is a counterbalanced analyst study. Participants solve matched investigation tasks with a baseline tool view and with CyberHunter evidence citations, graph alternatives, and uncertainty displays. Condition order is randomized; task difficulty is balanced; and analysts receive identical source data. Primary outcomes are correct supported conclusions and time to defensible disposition. Secondary outcomes include unnecessary pivots, missed counterevidence, calibrated self-confidence, workload, explanation use, and override quality. Institutional ethics approval and informed consent are prerequisites when required.
+
+All stages preserve seeds, configurations, code revision, container images, dataset licenses, exclusion decisions, failed runs, and analysis scripts. Hypotheses, primary metrics, and stopping rules should be preregistered or frozen before holdout execution. Confidence intervals and effect sizes accompany point estimates; null and adverse results remain reportable. This procedure makes the research package auditable even when expected benefits are not observed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig10_experimental_workflow.pdf}
+\caption{Reproducible experimental workflow. Frozen artefacts, scenario-based splits, baselines, ablations, calibration assessment, analyst study, and failure logs precede result publication.}
+\label{fig:fig10_experimental_workflow}
+\end{figure*}

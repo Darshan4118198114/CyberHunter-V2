@@ -1,0 +1,19 @@
+\section{Threat Model and Evidentiary Boundaries}
+
+\subsection{Assets, adversaries, and trust assumptions}
+
+The protected assets are raw evidence, evidence versions, lineage, case scope, graph projections, model and rule versions, analyst decisions, credentials, and audit records. CyberHunter considers five adversarial capabilities: an external intruder who can generate or suppress observable activity; a compromised or faulty sensor that can inject, replay, omit, or mis-time records; a malicious or copied CTI source that can poison contextual evidence; an insider who can misuse legitimate case access; and untrusted content that attempts to manipulate an assistant through prompt injection. A compromised database administrator, operating-system administrator, signing authority, or hardware root of trust is outside the prototype's protection boundary. Those actors require independent organizational and platform controls.
+
+The design does not assume that telemetry, CTI, clocks, labels, or model outputs are truthful. It assumes only that authenticated services can create append-only evidence versions, that authorization policy is enforced at each service boundary, and that cryptographic primitives and protected keys are not compromised. Source authenticity and content integrity are separate properties: an authenticated sensor can still emit false data. Similarly, an ATT\&CK mapping or CTI assertion is contextual evidence, not proof of actor identity.
+
+\subsection{Threats and required controls}
+
+\input{tables/threat_model.tex}
+
+Poisoning and evasion tests must vary source compromise, duplicate lineage, clock skew, missing sensors, false-flag features, and adversarial report text. Denial-of-service tests must bound parser work, candidate expansion, graph traversal, retrieval size, and assistant context. Case and tenant isolation must be tested at the API, search, graph, export, and background-job layers rather than inferred from interface-level role checks. Controls listed as required in Table~\ref{tab:threat_model} are design obligations; they are not production accreditations.
+
+\subsection{Chain of custody and forensic scope}
+
+For each acquired object, a defensible export requires a stable evidence identifier and version, source and acquisition context, event and collection times with clock-quality metadata, raw-object reference, content digest, parser and transformation versions, lineage, access history, and an export manifest. Corrections must create a superseding version rather than overwrite the earlier record. Content-addressed storage, protected signing keys, trusted time, retention enforcement, and independent verification are deployment requirements where legal or disciplinary use is contemplated.
+
+These mechanisms improve traceability but do not by themselves establish legal admissibility, sensor truth, or forensic soundness. The current prototype demonstrates selected versioning and audit interfaces; it has not been evaluated as a forensic acquisition tool. CyberHunter must therefore describe outputs as investigation support unless a separately validated collection and custody process establishes stronger claims.

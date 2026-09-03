@@ -1,0 +1,1 @@
+{"timestamp":"2026-07-11T09:16:05Z","event_type":"alert","src_ip":"10.10.5.23","dest_ip":"203.0.113.10","proto":"TCP","alert":{"signature":"ET MALWARE Possible Command and Control","category":"Malware Command and Control","severity":1},"dns":{"rrname":"malware.example"}}

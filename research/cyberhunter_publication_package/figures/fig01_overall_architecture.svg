@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4F6D85"/></marker></defs>
+<rect width="1200" height="700" fill="#F7FAFC"/>
+<text x="50" y="52" font-family="Arial" font-size="26" font-weight="700" fill="#16324F">CyberHunter evidence-centric architecture</text>
+<text x="50" y="79" font-family="Arial" font-size="14" fill="#52677B">Control flow, data stores, reasoning services, and analyst governance</text>
+<line x1="210" y1="186.0" x2="260" y2="186.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="197.0" y="166.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="235.0" y="179.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">parse</text>
+<line x1="415" y1="186.0" x2="465" y2="186.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="402.0" y="166.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="440.0" y="179.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">normalize</text>
+<line x1="645" y1="186.0" x2="700" y2="166.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="634.5" y="156.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="672.5" y="169.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">project</text>
+<line x1="875" y1="166.0" x2="925" y2="166.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="862.0" y="146.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="900.0" y="159.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">reason</text>
+<line x1="645" y1="186.0" x2="700" y2="301.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="634.5" y="223.5" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="672.5" y="236.5" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">context</text>
+<line x1="787.5" y1="212" x2="787.5" y2="255" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="749.5" y="213.5" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="787.5" y="226.5" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">structure</text>
+<line x1="875" y1="301.0" x2="925" y2="301.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="862.0" y="281.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="900.0" y="294.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">calibrate</text>
+<line x1="1020.0" y1="212" x2="907.5" y2="430" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="925.75" y="301.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="963.75" y="314.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">explain</text>
+<line x1="1020.0" y1="347" x2="907.5" y2="430" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="925.75" y="368.5" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="963.75" y="381.5" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">rank</text>
+<line x1="555.0" y1="242" x2="452.5" y2="430" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="465.75" y="316.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="503.75" y="329.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">persist</text>
+<line x1="645" y1="475.0" x2="700" y2="475.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<rect x="634.5" y="455.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="672.5" y="468.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">retrieve</text>
+<rect x="55" y="145" width="155" height="82" rx="13" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="132.5" y="182.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Telemetry and CTI</text>
+<text x="132.5" y="200.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">sources</text>
+<rect x="260" y="145" width="155" height="82" rx="13" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="337.5" y="173.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Validated</text>
+<text x="337.5" y="191.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">ingestion and</text>
+<text x="337.5" y="209.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">normalization</text>
+<rect x="465" y="130" width="180" height="112" rx="13" fill="#E2F2E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="555.0" y="173.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Immutable evidence</text>
+<text x="555.0" y="191.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">ledger and case</text>
+<text x="555.0" y="209.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">context</text>
+<rect x="700" y="120" width="175" height="92" rx="13" fill="#ECE5FA" stroke="#244E70" stroke-width="1.6"/>
+<text x="787.5" y="162.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Typed evidence</text>
+<text x="787.5" y="180.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">graph</text>
+<rect x="700" y="255" width="175" height="92" rx="13" fill="#FFF1D6" stroke="#244E70" stroke-width="1.6"/>
+<text x="787.5" y="297.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Evidence fusion and</text>
+<text x="787.5" y="315.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">uncertainty</text>
+<rect x="925" y="120" width="190" height="92" rx="13" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="1020.0" y="162.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Threat hunting and</text>
+<text x="1020.0" y="180.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">reconstruction</text>
+<rect x="925" y="255" width="190" height="92" rx="13" fill="#F9E3E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="1020.0" y="297.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Probabilistic</text>
+<text x="1020.0" y="315.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">attribution support</text>
+<rect x="700" y="430" width="415" height="90" rx="30" fill="#D9E2EC" stroke="#244E70" stroke-width="1.6"/>
+<text x="907.5" y="480.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Analyst review, approval, audit, and feedback</text>
+<rect x="260" y="430" width="385" height="90" rx="30" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="452.5" y="480.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">PostgreSQL | Neo4j | Elasticsearch | Redis</text>
+<text x="50" y="675" font-family="Arial" font-size="11" fill="#52677B">Solid arrows denote the proposed operational path; dashed arrows denote retrieval or feedback.</text>
+</svg>

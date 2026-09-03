@@ -1,0 +1,65 @@
+{
+  "status": "pass",
+  "bibliography": {
+    "entries": 40,
+    "unique_keys": 40,
+    "master_cited_keys": 40,
+    "orphan_keys": [],
+    "unknown_keys": []
+  },
+  "figures": {
+    "expected": 12,
+    "counts": {
+      "svg": 12,
+      "pdf": 12,
+      "png": 12
+    }
+  },
+  "tables": {
+    "expected": 9
+  },
+  "docx": {
+    "zip_integrity": true,
+    "paragraphs": 210,
+    "tables": 9,
+    "inline_shapes": 12,
+    "embedded_media": 12,
+    "references": 40,
+    "equations": 7,
+    "title_present": true,
+    "required_headings_present": true,
+    "expected_equations_present": true
+  },
+  "workbook": {
+    "zip_integrity": true,
+    "visual_pdf_sheets": 9,
+    "visual_png_pages": 10,
+    "formula_error_tokens_found": false
+  },
+  "ieee": {
+    "tex_files": 30,
+    "main_exists": true,
+    "missing_inputs": [],
+    "missing_figures": [],
+    "unknown_citations": [],
+    "unbalanced_brace_files": [],
+    "environment_mismatch_files": []
+  },
+  "conference": {
+    "tex_files": 18,
+    "main_exists": true,
+    "missing_inputs": [],
+    "missing_figures": [],
+    "unknown_citations": [],
+    "unbalanced_brace_files": [],
+    "environment_mismatch_files": []
+  },
+  "preview": {
+    "fallback_pdf_exists": true,
+    "fallback_pdf_pages": 18,
+    "native_word_render": "not completed; Word headless export stalled and LibreOffice is unavailable"
+  },
+  "tex_engine": null,
+  "forbidden_placeholders": [],
+  "failures": []
+}

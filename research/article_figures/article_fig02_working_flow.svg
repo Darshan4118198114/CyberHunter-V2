@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4F6D85"/></marker></defs>
+<rect width="1200" height="700" fill="#F7FAFC"/>
+<text x="50" y="52" font-family="Arial" font-size="26" font-weight="700" fill="#16324F">CyberHunter end-to-end working flow</text>
+<text x="50" y="79" font-family="Arial" font-size="14" fill="#52677B">The implemented path from telemetry upload to an auditable, analyst-controlled investigation outcome</text>
+<line x1="170" y1="207.0" x2="200" y2="207.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="147.0" y="187.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="185.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">job</text>
+<line x1="325" y1="207.0" x2="355" y2="207.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="302.0" y="187.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="340.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">accepted</text>
+<line x1="480" y1="207.0" x2="510" y2="207.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="457.0" y="187.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="495.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">version</text>
+<line x1="635" y1="207.0" x2="665" y2="207.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="612.0" y="187.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="650.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">signals</text>
+<line x1="790" y1="207.0" x2="820" y2="207.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="767.0" y="187.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="805.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">context</text>
+<line x1="945" y1="207.0" x2="975" y2="207.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="922.0" y="187.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="960.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">findings</text>
+<line x1="1057.5" y1="244" x2="980.0" y2="360" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="980.75" y="282.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="1018.75" y="295.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">recommend</text>
+<line x1="820" y1="399.0" x2="755" y2="399.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="749.5" y="379.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="787.5" y="392.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">decision</text>
+<line x1="262.5" y1="244" x2="167.5" y2="360" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<rect x="177.0" y="282.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="215.0" y="295.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">invalid</text>
+<line x1="555.0" y1="360" x2="572.5" y2="244" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<rect x="525.75" y="282.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="563.75" y="295.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">new evidence</text>
+<rect x="45" y="170" width="125" height="74" rx="13" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="107.5" y="203.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">1  Upload</text>
+<text x="107.5" y="221.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">telemetry</text>
+<rect x="200" y="170" width="125" height="74" rx="13" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="262.5" y="203.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">2  Validate</text>
+<text x="262.5" y="221.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and parse</text>
+<rect x="355" y="170" width="125" height="74" rx="13" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="417.5" y="203.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">3  Normalize</text>
+<text x="417.5" y="221.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">record</text>
+<rect x="510" y="170" width="125" height="74" rx="13" fill="#E2F2E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="572.5" y="194.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">4  Create</text>
+<text x="572.5" y="212.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">immutable</text>
+<text x="572.5" y="230.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">evidence</text>
+<rect x="665" y="170" width="125" height="74" rx="13" fill="#FFF1D6" stroke="#244E70" stroke-width="1.6"/>
+<text x="727.5" y="203.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">5  Detect and</text>
+<text x="727.5" y="221.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">correlate</text>
+<rect x="820" y="170" width="125" height="74" rx="13" fill="#ECE5FA" stroke="#244E70" stroke-width="1.6"/>
+<text x="882.5" y="203.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">6  Graph hunt</text>
+<text x="882.5" y="221.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and enrich</text>
+<rect x="975" y="170" width="165" height="74" rx="13" fill="#D9E2EC" stroke="#244E70" stroke-width="1.6"/>
+<text x="1057.5" y="203.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">7  Explain with</text>
+<text x="1057.5" y="221.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">evidence citations</text>
+<rect x="820" y="360" width="320" height="78" rx="30" fill="#F9E3E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="980.0" y="395.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">8  Analyst accepts, rejects, edits,</text>
+<text x="980.0" y="413.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">or defers</text>
+<rect x="355" y="360" width="400" height="78" rx="30" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="555.0" y="395.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">9  Record decision, audit event, and</text>
+<text x="555.0" y="413.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">reusable learning</text>
+<rect x="45" y="360" width="245" height="78" rx="13" fill="#F9E3E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="167.5" y="395.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Invalid input: quarantine</text>
+<text x="167.5" y="413.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">with parser diagnostics</text>
+<text x="50" y="675" font-family="Arial" font-size="11" fill="#52677B">No autonomous containment or hack-back is performed; defensive action remains behind authorization controls.</text>
+</svg>

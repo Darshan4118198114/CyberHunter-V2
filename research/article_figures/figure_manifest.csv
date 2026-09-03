@@ -1,0 +1,11 @@
+slug,title,paper_role,formats
+article_fig01_system_framework,CyberHunter system framework,Framework / architecture,PNG; SVG; PDF
+article_fig02_working_flow,CyberHunter end-to-end working flow,Working flow,PNG; SVG; PDF
+article_fig03_implemented_functionality,Implemented CyberHunter functionality,Functionality,PNG; SVG; PDF
+article_fig04_functional_verification_results,Functional verification results,Executed results,PNG; SVG; PDF
+article_fig05_telemetry_ingestion_pipeline,Telemetry ingestion and integrity pipeline,Ingestion functionality,PNG; SVG; PDF
+article_fig06_detection_investigation_flow,Detection-to-investigation functionality,Detection workflow,PNG; SVG; PDF
+article_fig07_threat_hunting_graph,Threat-hunting knowledge graph,Graph framework,PNG; SVG; PDF
+article_fig08_evidence_lifecycle,Immutable evidence lifecycle and chain of custody,Evidence lifecycle,PNG; SVG; PDF
+article_fig09_assistant_governance,Evidence-cited AI assistant governance,Assistant governance,PNG; SVG; PDF
+article_fig10_deployment_architecture,CyberHunter prototype deployment architecture,Deployment framework,PNG; SVG; PDF

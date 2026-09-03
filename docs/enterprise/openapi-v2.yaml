@@ -1,0 +1,1104 @@
+openapi: 3.1.0
+info:
+  title: CyberHunter Enterprise Control API
+  version: 2.0.0-draft
+  description: >
+    Target control-plane contract. Telemetry event contracts are defined separately
+    in AsyncAPI and the pinned OCSF profile. This is an architecture skeleton, not
+    a generated implementation contract.
+servers:
+  - url: https://cyberhunter.example/api/v2
+security:
+  - browserSession: []
+tags:
+  - name: Session
+  - name: Tenants
+  - name: Sources
+  - name: Assets
+  - name: Cases
+  - name: Evidence
+  - name: Detection
+  - name: Intelligence
+  - name: Search
+  - name: Copilot
+  - name: Response
+  - name: Audit
+paths:
+  /session:
+    get:
+      tags: [Session]
+      operationId: getSession
+      responses:
+        "200":
+          description: Current server-side session and permitted memberships
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        default:
+          $ref: "#/components/responses/Problem"
+  /session/logout:
+    post:
+      tags: [Session]
+      operationId: logout
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Session revoked
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}:
+    get:
+      tags: [Tenants]
+      operationId: getTenant
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+      responses:
+        "200":
+          description: Tenant
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        default:
+          $ref: "#/components/responses/Problem"
+    patch:
+      tags: [Tenants]
+      operationId: updateTenant
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IfMatch"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                name: {type: string, minLength: 1, maxLength: 200}
+                status: {type: string, enum: [active, suspended, offboarding]}
+      responses:
+        "200":
+          description: Updated tenant
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tenant"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/sources:
+    get:
+      tags: [Sources]
+      operationId: listSources
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Sources
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourcePage"
+        default:
+          $ref: "#/components/responses/Problem"
+    post:
+      tags: [Sources]
+      operationId: createSource
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSource"
+      responses:
+        "201":
+          description: Source created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Source"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/sources/{sourceId}/replay-jobs:
+    post:
+      tags: [Sources]
+      operationId: createReplayJob
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/SourceId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [from, to, reason]
+              properties:
+                from: {type: string, format: date-time}
+                to: {type: string, format: date-time}
+                reason: {type: string, minLength: 10, maxLength: 500}
+                parserVersion: {type: string}
+      responses:
+        "202":
+          description: Replay accepted
+          headers:
+            Location:
+              description: Job resource
+              schema: {type: string, format: uri-reference}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/coverage:
+    get:
+      tags: [Sources]
+      operationId: getCoverage
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - name: siteId
+          in: query
+          schema: {type: string, format: uuid}
+      responses:
+        "200":
+          description: Source coverage and health
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [asOf, sources]
+                properties:
+                  asOf: {type: string, format: date-time}
+                  sources:
+                    type: array
+                    items: {$ref: "#/components/schemas/SourceCoverage"}
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/assets:
+    get:
+      tags: [Assets]
+      operationId: listAssets
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: siteId
+          in: query
+          schema: {type: string, format: uuid}
+        - name: clinicalCriticality
+          in: query
+          schema: {type: string, enum: [unknown, low, medium, high, life_safety]}
+        - name: query
+          in: query
+          schema: {type: string, maxLength: 200}
+      responses:
+        "200":
+          description: Asset page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssetPage"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/assets/{assetId}/clinical-profile:
+    put:
+      tags: [Assets]
+      operationId: putClinicalProfile
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/AssetId"
+        - $ref: "#/components/parameters/IfMatch"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClinicalProfile"
+      responses:
+        "200":
+          description: Updated clinical profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClinicalProfile"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/cases:
+    get:
+      tags: [Cases]
+      operationId: listCases
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: status
+          in: query
+          schema: {type: string, enum: [open, contained, monitoring, closed, archived]}
+        - name: severity
+          in: query
+          schema: {type: string, enum: [informational, low, medium, high, critical]}
+      responses:
+        "200":
+          description: Case page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CasePage"
+        default:
+          $ref: "#/components/responses/Problem"
+    post:
+      tags: [Cases]
+      operationId: createCase
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCase"
+      responses:
+        "201":
+          description: Case created
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Case"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/cases/{caseId}:
+    get:
+      tags: [Cases]
+      operationId: getCase
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+      responses:
+        "200":
+          description: Case
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Case"
+        default:
+          $ref: "#/components/responses/Problem"
+    patch:
+      tags: [Cases]
+      operationId: updateCase
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+        - $ref: "#/components/parameters/IfMatch"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                title: {type: string, minLength: 1, maxLength: 200}
+                description: {type: string, maxLength: 10000}
+                status: {type: string, enum: [open, contained, monitoring, closed, archived]}
+                severity: {type: string, enum: [informational, low, medium, high, critical]}
+                ownerSubjectId: {type: [string, "null"], format: uuid}
+      responses:
+        "200":
+          description: Updated case
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Case"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/cases/{caseId}/timeline:
+    get:
+      tags: [Cases]
+      operationId: getCaseTimeline
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Timeline with event-time uncertainty and gaps
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TimelineItem"
+                  nextCursor: {type: [string, "null"]}
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/cases/{caseId}/evidence:
+    get:
+      tags: [Evidence]
+      operationId: listCaseEvidence
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Evidence page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvidencePage"
+        default:
+          $ref: "#/components/responses/Problem"
+    post:
+      tags: [Evidence]
+      operationId: createEvidence
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEvidenceReference"
+      responses:
+        "201":
+          description: Evidence catalog record created after custody verification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Evidence"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/evidence/{evidenceId}/verify:
+    post:
+      tags: [Evidence]
+      operationId: verifyEvidence
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/EvidenceId"
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "200":
+          description: Current independent integrity verification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Verification"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/evidence/{evidenceId}/holds:
+    post:
+      tags: [Evidence]
+      operationId: placeLegalHold
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/EvidenceId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason, authorityReference]
+              properties:
+                reason: {type: string, minLength: 10, maxLength: 2000}
+                authorityReference: {type: string, minLength: 1, maxLength: 500}
+      responses:
+        "201":
+          description: Hold placed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LegalHold"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/cases/{caseId}/export-jobs:
+    post:
+      tags: [Evidence]
+      operationId: createCaseExport
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [format, reason]
+              properties:
+                format: {type: string, enum: [signed-json, signed-zip, pdf]}
+                reason: {type: string, minLength: 10, maxLength: 500}
+                includeRawEvidence: {type: boolean, default: false}
+      responses:
+        "202":
+          description: Export accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/findings:
+    get:
+      tags: [Detection]
+      operationId: listFindings
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: status
+          in: query
+          schema: {type: string, enum: [open, triaged, benign, confirmed, closed]}
+        - name: priority
+          in: query
+          schema: {type: string, enum: [informational, low, medium, high, critical]}
+      responses:
+        "200":
+          description: Finding page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FindingPage"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/detection-rules/{ruleId}/simulation-jobs:
+    post:
+      tags: [Detection]
+      operationId: simulateDetectionRule
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/RuleId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ruleVersion, corpusRef]
+              properties:
+                ruleVersion: {type: string}
+                corpusRef: {type: string}
+                from: {type: string, format: date-time}
+                to: {type: string, format: date-time}
+      responses:
+        "202":
+          description: Simulation accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/intel/objects:
+    get:
+      tags: [Intelligence]
+      operationId: listIntelObjects
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: activeAt
+          in: query
+          schema: {type: string, format: date-time}
+        - name: marking
+          in: query
+          schema: {type: string}
+      responses:
+        "200":
+          description: Threat intelligence page filtered by markings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntelPage"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/events/search:
+    post:
+      tags: [Search]
+      operationId: searchEvents
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [timeRange, query]
+              properties:
+                timeRange:
+                  type: object
+                  required: [from, to]
+                  properties:
+                    from: {type: string, format: date-time}
+                    to: {type: string, format: date-time}
+                query: {type: string, minLength: 1, maxLength: 5000}
+                caseId: {type: string, format: uuid}
+                dataClasses:
+                  type: array
+                  items: {type: string}
+                cursor: {type: string}
+                limit: {type: integer, minimum: 1, maximum: 500, default: 100}
+      responses:
+        "200":
+          description: Tenant-authorized search results and freshness status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResult"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/cases/{caseId}/copilot/runs:
+    post:
+      tags: [Copilot]
+      operationId: createCopilotRun
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/CaseId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [useCase, question]
+              properties:
+                useCase: {type: string, enum: [case-summary, query-draft, report-draft, next-questions, rule-explanation]}
+                question: {type: string, minLength: 1, maxLength: 5000}
+                evidenceIds:
+                  type: array
+                  maxItems: 100
+                  items: {type: string, format: uuid}
+      responses:
+        "202":
+          description: Copilot run accepted after policy check
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/response-requests:
+    post:
+      tags: [Response]
+      operationId: createResponseRequest
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateResponseRequest"
+      responses:
+        "201":
+          description: Draft response request; execution is never implied
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResponseRequest"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/response-requests/{responseRequestId}/approvals:
+    post:
+      tags: [Response]
+      operationId: decideResponseRequest
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/ResponseRequestId"
+        - $ref: "#/components/parameters/IfMatch"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [decision, reason, parametersSha256]
+              properties:
+                decision: {type: string, enum: [approved, denied]}
+                reason: {type: string, minLength: 10, maxLength: 2000}
+                parametersSha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+      responses:
+        "201":
+          description: Approval decision recorded; policy still determines executability
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResponseApproval"
+        default:
+          $ref: "#/components/responses/Problem"
+  /tenants/{tenantId}/audit-events:
+    get:
+      tags: [Audit]
+      operationId: listAuditEvents
+      parameters:
+        - $ref: "#/components/parameters/TenantId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: action
+          in: query
+          schema: {type: string}
+        - name: resourceId
+          in: query
+          schema: {type: string}
+        - name: from
+          in: query
+          schema: {type: string, format: date-time}
+        - name: to
+          in: query
+          schema: {type: string, format: date-time}
+      responses:
+        "200":
+          description: Audited query of the tenant audit projection
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditPage"
+        default:
+          $ref: "#/components/responses/Problem"
+components:
+  securitySchemes:
+    browserSession:
+      type: apiKey
+      in: cookie
+      name: __Host-cyberhunter_session
+      description: Secure HttpOnly SameSite server-side session cookie
+  headers:
+    ETag:
+      description: Optimistic concurrency token
+      schema: {type: string}
+  parameters:
+    TenantId:
+      name: tenantId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    SourceId:
+      name: sourceId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    AssetId:
+      name: assetId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    CaseId:
+      name: caseId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    EvidenceId:
+      name: evidenceId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    RuleId:
+      name: ruleId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    ResponseRequestId:
+      name: responseRequestId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    Cursor:
+      name: cursor
+      in: query
+      schema: {type: string}
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 500, default: 100}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, minLength: 16, maxLength: 200}
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema: {type: string}
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema: {type: string, minLength: 16}
+  responses:
+    Problem:
+      description: Problem details
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+  schemas:
+    Problem:
+      type: object
+      additionalProperties: false
+      required: [type, title, status, code, requestId]
+      properties:
+        type: {type: string, format: uri-reference}
+        title: {type: string}
+        status: {type: integer, minimum: 400, maximum: 599}
+        detail: {type: string}
+        code: {type: string}
+        requestId: {type: string}
+    Session:
+      type: object
+      required: [subjectId, displayName, memberships, expiresAt]
+      properties:
+        subjectId: {type: string, format: uuid}
+        displayName: {type: string}
+        memberships:
+          type: array
+          items:
+            type: object
+            required: [tenantId, roles]
+            properties:
+              tenantId: {type: string, format: uuid}
+              roles: {type: array, items: {type: string}}
+        expiresAt: {type: string, format: date-time}
+    Tenant:
+      type: object
+      required: [id, name, slug, status, dataRegion, rowVersion]
+      properties:
+        id: {type: string, format: uuid}
+        name: {type: string}
+        slug: {type: string}
+        status: {type: string, enum: [active, suspended, offboarding]}
+        dataRegion: {type: string}
+        rowVersion: {type: integer}
+    CreateSource:
+      type: object
+      additionalProperties: false
+      required: [siteId, sourceType, name, trustTier, expectedHeartbeatSeconds]
+      properties:
+        siteId: {type: string, format: uuid}
+        sourceType: {type: string}
+        name: {type: string, minLength: 1, maxLength: 200}
+        trustTier: {type: string, enum: [untrusted, standard, trusted, verified]}
+        expectedHeartbeatSeconds: {type: integer, minimum: 5, maximum: 86400}
+        requiredForCoverage: {type: boolean, default: false}
+    Source:
+      allOf:
+        - $ref: "#/components/schemas/CreateSource"
+        - type: object
+          required: [id, status, createdAt]
+          properties:
+            id: {type: string, format: uuid}
+            status: {type: string, enum: [enabled, disabled, degraded]}
+            createdAt: {type: string, format: date-time}
+    SourceCoverage:
+      type: object
+      required: [sourceId, status, lastEventAt, coverageState]
+      properties:
+        sourceId: {type: string, format: uuid}
+        status: {type: string}
+        lastEventAt: {type: [string, "null"], format: date-time}
+        coverageState: {type: string, enum: [healthy, late, missing, disabled, unknown]}
+        reason: {type: [string, "null"]}
+    ClinicalProfile:
+      type: object
+      additionalProperties: false
+      required: [clinicalCriticality, phiExposure, activeCollectionPermitted]
+      properties:
+        clinicalCriticality: {type: string, enum: [unknown, low, medium, high, life_safety]}
+        manufacturer: {type: [string, "null"]}
+        model: {type: [string, "null"]}
+        firmwareVersion: {type: [string, "null"]}
+        modality: {type: [string, "null"]}
+        clinicalService: {type: [string, "null"]}
+        patchConstraints: {type: [string, "null"]}
+        maintenanceWindow: {type: [string, "null"]}
+        patientSafetyNotes: {type: [string, "null"]}
+        phiExposure: {type: string, enum: [unknown, none, metadata, clinical_payload]}
+        activeCollectionPermitted:
+          type: boolean
+          default: false
+          description: >
+            Must remain false unless a separate manufacturer, biomed, privacy,
+            clinical-safety, and change-control approval permits active collection.
+        approvalReference: {type: [string, "null"]}
+    Asset:
+      type: object
+      required: [id, canonicalName, assetType, clinicalCriticality, status]
+      properties:
+        id: {type: string, format: uuid}
+        canonicalName: {type: string}
+        assetType: {type: string}
+        siteId: {type: [string, "null"], format: uuid}
+        zone: {type: [string, "null"]}
+        clinicalCriticality: {type: string, enum: [unknown, low, medium, high, life_safety]}
+        status: {type: string}
+        lastSeenAt: {type: [string, "null"], format: date-time}
+    CreateCase:
+      type: object
+      additionalProperties: false
+      required: [title, description, severity]
+      properties:
+        siteId: {type: [string, "null"], format: uuid}
+        title: {type: string, minLength: 1, maxLength: 200}
+        description: {type: string, maxLength: 10000}
+        severity: {type: string, enum: [informational, low, medium, high, critical]}
+        ownerSubjectId: {type: [string, "null"], format: uuid}
+    Case:
+      allOf:
+        - $ref: "#/components/schemas/CreateCase"
+        - type: object
+          required: [id, caseNumber, status, rowVersion, createdAt, updatedAt]
+          properties:
+            id: {type: string, format: uuid}
+            caseNumber: {type: string}
+            status: {type: string, enum: [open, contained, monitoring, closed, archived]}
+            rowVersion: {type: integer}
+            createdAt: {type: string, format: date-time}
+            updatedAt: {type: string, format: date-time}
+    TimelineItem:
+      type: object
+      required: [id, type, earliestAt, latestAt, title, provenance]
+      properties:
+        id: {type: string}
+        type: {type: string}
+        earliestAt: {type: string, format: date-time}
+        latestAt: {type: string, format: date-time}
+        uncertaintyMs: {type: [integer, "null"]}
+        title: {type: string}
+        evidenceIds: {type: array, items: {type: string, format: uuid}}
+        provenance: {type: object}
+    CreateEvidenceReference:
+      type: object
+      additionalProperties: false
+      required: [kind, objectUri, objectVersion, sha256, byteCount, mediaType, manifestId]
+      properties:
+        kind: {type: string}
+        objectUri: {type: string}
+        objectVersion: {type: string}
+        sha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+        byteCount: {type: integer, minimum: 0}
+        mediaType: {type: string}
+        manifestId: {type: string, format: uuid}
+        observedAt: {type: [string, "null"], format: date-time}
+    Evidence:
+      allOf:
+        - $ref: "#/components/schemas/CreateEvidenceReference"
+        - type: object
+          required: [id, evidenceNumber, status, currentVersion, verified]
+          properties:
+            id: {type: string, format: uuid}
+            evidenceNumber: {type: string}
+            status: {type: string, enum: [active, superseded, held, expired]}
+            currentVersion: {type: integer}
+            verified: {type: boolean}
+    Verification:
+      type: object
+      required: [evidenceId, verifiedAt, objectHashValid, manifestValid, signatureValid, ledgerAnchored]
+      properties:
+        evidenceId: {type: string, format: uuid}
+        verifiedAt: {type: string, format: date-time}
+        objectHashValid: {type: boolean}
+        manifestValid: {type: boolean}
+        signatureValid: {type: boolean}
+        ledgerAnchored: {type: boolean}
+        failures: {type: array, items: {type: string}}
+    LegalHold:
+      type: object
+      required: [id, status, reason, authorityReference, placedAt]
+      properties:
+        id: {type: string, format: uuid}
+        status: {type: string, enum: [active, released]}
+        reason: {type: string}
+        authorityReference: {type: string}
+        placedAt: {type: string, format: date-time}
+    Finding:
+      type: object
+      required: [id, status, priority, title, assessment, provenance]
+      properties:
+        id: {type: string, format: uuid}
+        status: {type: string, enum: [open, triaged, benign, confirmed, closed]}
+        priority: {type: string, enum: [informational, low, medium, high, critical]}
+        title: {type: string}
+        assessment:
+          type: object
+          required: [evidenceConfidence, businessImpact, explanation]
+          properties:
+            evidenceConfidence: {type: number, minimum: 0, maximum: 1}
+            threatLikelihood: {type: [number, "null"], minimum: 0, maximum: 1}
+            businessImpact: {type: number, minimum: 0, maximum: 1}
+            explanation: {type: array, items: {type: object}}
+        provenance: {type: object}
+    IntelObject:
+      type: object
+      required: [id, objectType, marking, revoked, contentSha256]
+      properties:
+        id: {type: string, format: uuid}
+        objectType: {type: string}
+        canonicalValue: {type: [string, "null"]}
+        confidence: {type: [number, "null"], minimum: 0, maximum: 1}
+        marking: {type: object}
+        validUntil: {type: [string, "null"], format: date-time}
+        revoked: {type: boolean}
+        contentSha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+    CreateResponseRequest:
+      type: object
+      additionalProperties: false
+      required: [caseId, actionType, adapterKey, targetAssetId, requestedParameters, reason]
+      properties:
+        caseId: {type: string, format: uuid}
+        actionType: {type: string}
+        adapterKey: {type: string}
+        targetAssetId: {type: string, format: uuid}
+        requestedParameters: {type: object}
+        reason: {type: string, minLength: 10, maxLength: 2000}
+    ResponseRequest:
+      allOf:
+        - $ref: "#/components/schemas/CreateResponseRequest"
+        - type: object
+          required: [id, status, clinicalTarget, policyVersion, expiresAt, rowVersion]
+          properties:
+            id: {type: string, format: uuid}
+            status: {type: string}
+            clinicalTarget: {type: boolean}
+            policyVersion: {type: string}
+            expiresAt: {type: string, format: date-time}
+            rowVersion: {type: integer}
+    ResponseApproval:
+      type: object
+      required: [id, responseRequestId, approverId, decision, parametersSha256, decidedAt]
+      properties:
+        id: {type: string, format: uuid}
+        responseRequestId: {type: string, format: uuid}
+        approverId: {type: string, format: uuid}
+        decision: {type: string, enum: [approved, denied]}
+        parametersSha256: {type: string, pattern: "^[0-9a-f]{64}$"}
+        decidedAt: {type: string, format: date-time}
+    Job:
+      type: object
+      required: [id, type, status, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        type: {type: string}
+        status: {type: string, enum: [queued, running, completed, failed, cancelled]}
+        createdAt: {type: string, format: date-time}
+        completedAt: {type: [string, "null"], format: date-time}
+        resultRef: {type: [string, "null"]}
+    SearchResult:
+      type: object
+      required: [asOf, projectionStatus, items]
+      properties:
+        asOf: {type: string, format: date-time}
+        projectionStatus: {type: string, enum: [fresh, stale, rebuilding, unavailable]}
+        items: {type: array, items: {type: object}}
+        nextCursor: {type: [string, "null"]}
+    AuditEvent:
+      type: object
+      required: [id, sequenceNo, occurredAt, actorType, action, resourceType, eventHash]
+      properties:
+        id: {type: string, format: uuid}
+        sequenceNo: {type: integer}
+        occurredAt: {type: string, format: date-time}
+        actorId: {type: [string, "null"], format: uuid}
+        actorType: {type: string}
+        action: {type: string}
+        resourceType: {type: string}
+        resourceId: {type: [string, "null"]}
+        decision: {type: [string, "null"]}
+        eventHash: {type: string, pattern: "^[0-9a-f]{64}$"}
+        ledgerSequence: {type: [string, "null"]}
+    SourcePage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/Source"}}
+        nextCursor: {type: [string, "null"]}
+    AssetPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/Asset"}}
+        nextCursor: {type: [string, "null"]}
+    CasePage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/Case"}}
+        nextCursor: {type: [string, "null"]}
+    EvidencePage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/Evidence"}}
+        nextCursor: {type: [string, "null"]}
+    FindingPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/Finding"}}
+        nextCursor: {type: [string, "null"]}
+    IntelPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/IntelObject"}}
+        nextCursor: {type: [string, "null"]}
+    AuditPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: "#/components/schemas/AuditEvent"}}
+        nextCursor: {type: [string, "null"]}

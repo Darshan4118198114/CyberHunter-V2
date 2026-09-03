@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{CyberHunter modules, inputs, outputs, and assurance checks}
+\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{Inputs} & \textbf{Outputs} & \textbf{Key assurance check} \\
+\midrule
+Ingestion & Source records & Validated or quarantined record & Parser and integrity diagnostics \\
+Normalization & Validated record & Canonical evidence version & Raw reference retained \\
+Enrichment & Evidence and context & Versioned context edges & Effective time recorded \\
+Fusion & Dependency groups & Support, conflict, uncertainty & No duplicated independent support \\
+Graph reasoning & Typed graph and seed & Ranked reconstruction & Alternatives and citations retained \\
+Attribution & Feature groups and quality & Calibrated ranking or unknown & Abstention and counterevidence \\
+Analyst control & Recommendations and evidence & Disposition and audit & No autonomous action \\
+\bottomrule
+\end{tabularx}
+\end{table*}

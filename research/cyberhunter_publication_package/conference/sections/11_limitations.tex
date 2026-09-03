@@ -1,0 +1,7 @@
+\section{Limitations}
+
+The present work is an architecture and evaluation-ready prototype package, not a completed efficacy study. The repository has functional tests, but the planned public-dataset, workload, calibration, ablation, and analyst experiments have not been executed. Consequently, the manuscript makes no claim that CyberHunter improves precision, reduces investigation time, reconstructs attacks more accurately, attributes actors correctly, or scales to production volumes.
+
+Canonicalization cannot remove semantic ambiguity. Sensors observe different layers, clocks drift, source schemas evolve, payloads may be incomplete, and adversaries can manipulate telemetry. A raw reference and quality fields make these limitations visible but do not correct them. Dependency grouping may miss covert copying or incorrectly merge independent observations. Fusion outputs must therefore include sensitivity to grouping decisions.
+
+Graph reconstruction is bounded by collection coverage and modelled edge types. An absent edge can mean no activity, no sensor, a parser failure, or aggressive pruning. ATT\&CK alignment provides a useful behavioural vocabulary but does not prove that a specific adversary performed an action. Similarly, CTI can be stale, circular, politically contested, or intentionally deceptive. The framework records these conditions but cannot guarantee intelligence truth.

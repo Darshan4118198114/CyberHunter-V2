@@ -1,0 +1,1 @@
+{"EventID":1,"UtcTime":"2026-07-11T09:15:00Z","Computer":"workstation-01","Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell -enc SQBFAFgA","User":"ACME\\jane.analyst","ParentImage":"C:\\Windows\\explorer.exe"}

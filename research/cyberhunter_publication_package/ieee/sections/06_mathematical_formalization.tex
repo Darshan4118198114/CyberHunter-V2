@@ -1,0 +1,83 @@
+\section{Mathematical Formalization}
+
+Let the immutable evidence universe be \(E=\{e_1,\ldots,e_n\}\). An evidence item records identity, version, source, event and collection time, typed content, quality attributes, raw reference, and lineage:
+\begin{equation}
+e_i=(id_i,v_i,s_i,t_i^{event},t_i^{collect},x_i,q_i,\rho_i,\ell_i).
+\label{eq:evidence}
+\end{equation}
+The acyclic relation \(e_i\prec e_j\) states that \(e_j\) was derived from or supersedes \(e_i\). Evidence items are auditable records, not probability variables; analytical variables are computed from recorded versions.
+
+The analytical graph is
+\begin{equation}
+G=(V,A,\tau_V,\tau_A,\pi),\quad
+\pi:A_{\mathrm{derived}}\rightarrow 2^E ,
+\label{eq:graph}
+\end{equation}
+where \(V\) contains evidence, entity, activity, CTI, investigation, and hypothesis nodes; \(A\) contains directed edges; \(\tau_V\) and \(\tau_A\) assign types; and \(\pi\) resolves every derived edge to its evidence set. Observed, derived, and hypothesized relations occupy disjoint edge types. A reconstruction \(R\) is a connected, temporally admissible subgraph together with citations, alternatives, and missing prerequisites.
+
+Dependence is not assumed to form a clean partition. Define an undirected dependence graph \(H_D=(E,L_D)\), where an edge in \(L_D\) records a plausible shared raw object, derivation path, producer, sensor, or near-duplicate. A conservative grouping map \(g:E\rightarrow\mathcal{D}\) assigns connected components to groups \(D_j\). Hidden dependence may remain, so groups are treated as independent only when an explicit diagnostic supports that decision.
+
+For hypothesis \(h\), let \(r_j,q_j,i_j,f_j\in[0,1]\) denote group relevance, source reliability, integrity, and freshness. Let \(s_j\) and \(c_j\) be normalized support and counter-support with \(s_j+c_j\leq1\). The discount and mass assignment are
+\begin{equation}
+\begin{aligned}
+\alpha_j&=\operatorname{clip}(r_jq_ji_jf_j,0,1),\\
+m_j(\{h\})&=\alpha_js_j,\quad
+m_j(\{\neg h\})=\alpha_jc_j,\\
+m_j(\Theta_h)&=1-\alpha_j(s_j+c_j),
+\end{aligned}
+\label{eq:mass}
+\end{equation}
+where \(\Theta_h=\{h,\neg h\}\) retains uncommitted mass. Combination is written
+\begin{equation}
+M_h=\mathcal{F}\!\left(\{m_j\}_{D_j\in\mathcal{D}_{ind}}\right),
+\label{eq:fusion}
+\end{equation}
+with \(\mathcal{D}_{ind}\) limited to groups judged sufficiently independent. The selected rule, conflict \(K\), grouping diagnostics, and leave-one-group-out sensitivity are reported. High conflict is not normalized away automatically; it produces an abstention or analyst-review outcome \cite{dempster1967probabilities,shafer1976evidence}.
+
+Context enrichment is time indexed:
+\begin{equation}
+C:E\times T\rightarrow X.
+\label{eq:context}
+\end{equation}
+For evidence \(e\) and investigation time \(t\), \(C(e,t)\) returns only features whose effective intervals and sources are recorded. This prevents future knowledge from leaking into historical evaluation. For hypothesis space \(\mathcal{H}\) and impact-outcome space \(\mathcal{I}\), the conditional risk of action \(a\) is the expected loss
+\begin{equation}
+\operatorname{Risk}(a\mid E)=
+\sum_{h\in\mathcal{H}}P(h\mid E)
+\sum_{i\in\mathcal{I}}P(i\mid a,h,E)L(a,h,i),
+\label{eq:risk}
+\end{equation}
+and is meaningful only with defined hypotheses, impact outcomes, loss scale \(L\), calibration evidence, and a decision policy.
+
+For candidate actors \(\mathcal{A}\) plus unknown \(u\), an attribution model estimates
+\begin{equation}
+p(a\mid X,Q,D,M),\quad a\in\mathcal{A}\cup\{u\},
+\label{eq:attribution}
+\end{equation}
+where \(Q,D,M\) encode quality, dependence, and missingness. The selective decision rule is
+\begin{equation}
+\hat a=
+\begin{cases}
+\arg\max_{a\in\mathcal{A}}p(a\mid\cdot),&
+p_{\max}\geq\tau\ \land\ \widehat{err}(p_{\max})\leq\epsilon,\\
+u,&\text{otherwise}.
+\end{cases}
+\label{eq:selective}
+\end{equation}
+Threshold \(\tau\) and error tolerance \(\epsilon\) are frozen on validation data. Feature contribution is explanatory, not causal proof, and the model output cannot establish public attribution.
+
+Reconstruction ranking balances evidence coverage, temporal validity, causal consistency, behavioural alignment, complexity, and conflict:
+\begin{equation}
+\begin{aligned}
+S(R_k)={}&w_1\mathrm{Cov}+w_2\mathrm{Temp}+w_3\mathrm{Cause}\\
+         &+w_4\mathrm{Beh}-w_5\mathrm{Complex}-w_6\mathrm{Conflict}.
+\end{aligned}
+\label{eq:reconstruction}
+\end{equation}
+All component terms are normalized to \([0,1]\); \(w_i\geq0\) and \(\sum_iw_i=1\). Weights and pruning budgets are selected on training scenarios and frozen before holdout evaluation. Reporting each term prevents a scalar rank from being mistaken for an observed fact.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig11_attribution_workflow.pdf}
+\caption{Selective attribution support. Evidence quality, dependence, conflict, and missingness condition a calibrated model that may return a named hypothesis or insufficient evidence.}
+\label{fig:fig11_attribution_workflow}
+\end{figure*}

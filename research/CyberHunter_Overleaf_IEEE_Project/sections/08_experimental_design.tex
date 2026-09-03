@@ -1,0 +1,37 @@
+\section{Experimental Design}
+
+\subsection{Datasets and scenarios}
+
+CICIDS2017 provides labeled benign and attack traffic generated in a controlled environment and can support network-flow detection and correlation tests \cite{sharafaldin2018cicids}. UNSW-NB15 supplies a different mixture of normal and synthetic attack traffic with labeled flows \cite{moustafa2015unsw}. Both are aging, synthetic or controlled, and insufficient for host-level causal reconstruction. DARPA Transparent Computing engagement data provides system-level provenance traces and red-team scenarios \cite{darpa2019transparent}. None is treated as a complete SOC surrogate. Network datasets test cross-source normalization and correlation; Transparent Computing tests provenance reconstruction; controlled CyberHunter cases are required for CTI lineage, conflicting evidence, assistant robustness, and analyst decisions.
+
+A dataset manifest records source URL, license, checksum, retrieval date, original schema, transformations, excluded records, label mapping, and known limitations. Scenario/time splits prevent near-duplicate flows from appearing across partitions. Any synthetic augmentation is labeled and evaluated separately. The study does not infer attribution ground truth from malware family or IP ownership; attribution scenarios require documented, controlled candidate features and an explicit unknown class.
+
+\subsection{Baselines and ablations}
+
+Detection baselines comprise source-rule output, a correlation baseline using shared indicators and time windows, and a simple learned classifier appropriate to the selected feature set. Provenance experiments must include implementable contemporary baselines such as KAIROS, FLASH, or R-CAID when their artefacts and data conditions permit, plus a chronological event list and unconstrained \(k\)-hop expansion \cite{cheng2024kairos,rehman2024flash,goyal2024rcaid}. ORTHRUS motivates node-level inspection burden as an additional operational comparator \cite{jiang2025orthrus}. Fusion baselines include maximum source score, naive independent aggregation, and dependency-aware combination. Attribution baselines include uncalibrated multinomial ranking, calibrated ranking, and calibrated ranking with unknown-class abstention.
+
+Ablations remove one design property at a time: raw-lineage links, dependency grouping, freshness, conflict penalties, typed edges, temporal constraints, alternative-path retention, unknown-class abstention, evidence citations, and analyst feedback capture. The full system and ablations use identical splits and candidate-generation budgets. This isolates whether a claimed benefit follows from integration or merely from more retrieved data.
+
+\subsection{Metrics and statistical analysis}
+
+Detection is reported with precision, recall, F1, area under the precision--recall curve, and false positives per unit time; ROC-AUC is supplementary because rare positives can make it optimistic \cite{fawcett2006roc,saito2015precision}. Reconstruction is evaluated with edge and node precision/recall, path coverage, temporal-order accuracy, mean reciprocal rank of the documented scenario, unsupported-edge rate, and the number of nodes and edges an analyst must inspect at a fixed attack-node recall. Provenance completeness measures the fraction of derived claims whose complete source chain can be resolved. Repeated identical runs report instability, since recent cross-system analysis shows that preprocessing, labeling, thresholding, and variance can dominate claimed gains \cite{bilot2025simpler}.
+
+Attribution evaluation uses top-k accuracy only when a supported closed-set label exists, together with log loss, Brier score, expected calibration error, reliability diagrams, selective risk, and coverage at abstention thresholds \cite{brier1950verification}. Unknown-class cases measure whether the model appropriately declines a named actor. System metrics include latency percentiles, throughput, projection lag, storage growth, and recovery time. Analyst outcomes include correctness, time, workload, self-confidence calibration, and evidence-citation error.
+
+Paired analyst outcomes are analysed with a paired parametric or rank-based test selected after distribution checks, plus confidence intervals and an effect size. Mixed-effects models may account for participant and scenario when sample size supports them. Multiple secondary comparisons use a declared correction. Technical experiments are repeated across seeds or workload replicates; bootstrap intervals are used where analytic assumptions are weak. Simple and complexity-matched baselines receive comparable tuning budgets. The analysis plan, preprocessing, labels, thresholds, and exclusions are frozen before holdout testing.
+
+\subsection{Procedure and reproducibility}
+
+The executable sequence is: freeze code and images; verify checksums; provision isolated services; seed reference data; run contract tests; ingest each training partition; fit or select parameters; freeze thresholds; execute holdout scenarios; export immutable result records; run ablations; conduct workload tests; and, after technical stability, run the analyst study. Every run receives an identifier tied to code revision, configuration, dataset manifest, seeds, host resources, start/end time, and failure log.
+
+An independent checker should recompute a sample of evidence hashes, trace derived relationships to source versions, rerun metric scripts, and verify that manuscript tables are generated from the exported result records. Cells without an executed and checked run remain marked not reported. This prevents manual transcription and distinguishes absence of evidence from a zero-valued measurement.
+
+\subsection{Threats to validity}
+
+Internal validity may be threatened by label errors, scenario leakage, implementation asymmetry between baselines, and analyst learning effects. Mitigations include manifest audits, scenario/time splits, shared candidate budgets, counterbalancing, and blinded scoring where feasible. Construct validity is threatened if event similarity is treated as causal reconstruction or if closed-set attribution accuracy is treated as real-world attribution. Separate metric families and unknown-class cases address these risks.
+
+External validity is limited by public-dataset age, synthetic traffic, organizational telemetry differences, and participant background. Results must be bounded to the evaluated sources, workloads, and tasks. Conclusion validity is threatened by small analyst samples, multiple metrics, and unstable rare-event estimates; effect sizes, intervals, preregistered primary outcomes, and transparent null results reduce overclaiming. Reproducibility is threatened by dataset access and evolving dependencies; checksums, container tags, lock files, and archived transformations are required.
+
+\input{tables/datasets.tex}
+
+\input{tables/metrics.tex}

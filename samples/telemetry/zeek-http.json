@@ -1,0 +1,12 @@
+[
+  {
+    "ts": "2026-07-11T09:16:07Z",
+    "uid": "CHRC0001",
+    "id.orig_h": "10.10.5.23",
+    "id.resp_h": "203.0.113.10",
+    "host": "malware.example",
+    "uri": "/stage/update.bin",
+    "method": "GET",
+    "status_code": 200
+  }
+]

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4F6D85"/></marker></defs>
+<rect width="1200" height="700" fill="#F7FAFC"/>
+<text x="50" y="52" font-family="Arial" font-size="26" font-weight="700" fill="#16324F">Implemented CyberHunter functionality</text>
+<text x="50" y="79" font-family="Arial" font-size="14" fill="#52677B">Repository-grounded capabilities exposed through the analyst console and versioned API</text>
+<line x1="275" y1="144.0" x2="465" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332.0" y="202.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="370.0" y="215.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">control</text>
+<line x1="275" y1="274.0" x2="465" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332.0" y="267.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="370.0" y="280.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">organize</text>
+<line x1="275" y1="404.0" x2="465" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332.0" y="332.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="370.0" y="345.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">preserve</text>
+<line x1="540" y1="144.0" x2="465" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="464.5" y="202.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="502.5" y="215.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">supply</text>
+<line x1="660" y1="144.0" x2="735" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="659.5" y="202.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="697.5" y="215.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">analyze</text>
+<line x1="925" y1="144.0" x2="735" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="792.0" y="202.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="830.0" y="215.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">relate</text>
+<line x1="925" y1="274.0" x2="735" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="792.0" y="267.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="830.0" y="280.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">enrich</text>
+<line x1="925" y1="404.0" x2="735" y2="300.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="792.0" y="332.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="830.0" y="345.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">explain</text>
+<line x1="765.0" y1="495" x2="600.0" y2="355" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="644.5" y="405.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="682.5" y="418.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">operate</text>
+<line x1="435.0" y1="495" x2="600.0" y2="355" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="479.5" y="405.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="517.5" y="418.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">retrieve</text>
+<rect x="465" y="245" width="270" height="110" rx="30" fill="#D9E2EC" stroke="#244E70" stroke-width="1.6"/>
+<text x="600.0" y="296.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Evidence-centric investigation</text>
+<text x="600.0" y="314.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">platform</text>
+<rect x="65" y="105" width="210" height="78" rx="13" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="170.0" y="131.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Authentication,</text>
+<text x="170.0" y="149.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">sessions, RBAC, and</text>
+<text x="170.0" y="167.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">lockout</text>
+<rect x="65" y="235" width="210" height="78" rx="13" fill="#E2F2E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="170.0" y="261.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Case lifecycle,</text>
+<text x="170.0" y="279.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">timeline, observations,</text>
+<text x="170.0" y="297.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and investigations</text>
+<rect x="65" y="365" width="210" height="78" rx="13" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="170.0" y="391.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Immutable evidence,</text>
+<text x="170.0" y="409.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">versioning, search, and</text>
+<text x="170.0" y="427.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">relationships</text>
+<rect x="330" y="105" width="210" height="78" rx="13" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="435.0" y="140.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Plugin-based telemetry</text>
+<text x="435.0" y="158.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">ingestion</text>
+<rect x="660" y="105" width="210" height="78" rx="13" fill="#FFF1D6" stroke="#244E70" stroke-width="1.6"/>
+<text x="765.0" y="131.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Behavior, rule, risk,</text>
+<text x="765.0" y="149.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and correlation</text>
+<text x="765.0" y="167.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">detection</text>
+<rect x="925" y="105" width="210" height="78" rx="13" fill="#ECE5FA" stroke="#244E70" stroke-width="1.6"/>
+<text x="1030.0" y="131.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Graph synchronization,</text>
+<text x="1030.0" y="149.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">exploration, and</text>
+<text x="1030.0" y="167.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">campaigns</text>
+<rect x="925" y="235" width="210" height="78" rx="13" fill="#FFF1D6" stroke="#244E70" stroke-width="1.6"/>
+<text x="1030.0" y="270.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">IOC extraction and</text>
+<text x="1030.0" y="288.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">ATT&amp;CK mapping</text>
+<rect x="925" y="365" width="210" height="78" rx="13" fill="#F9E3E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="1030.0" y="391.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Summaries,</text>
+<text x="1030.0" y="409.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">explanations, reports,</text>
+<text x="1030.0" y="427.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and Attack DNA</text>
+<rect x="660" y="495" width="210" height="78" rx="13" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="765.0" y="521.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Dashboards, plugins,</text>
+<text x="765.0" y="539.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">audit, metrics, and</text>
+<text x="765.0" y="557.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">reporting</text>
+<rect x="330" y="495" width="210" height="78" rx="13" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="435.0" y="530.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Advanced search with</text>
+<text x="435.0" y="548.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">database fallback</text>
+<text x="50" y="675" font-family="Arial" font-size="11" fill="#52677B">Capability labels are based on implemented routers, services, tests, and frontend workspaces in the inspected repository.</text>
+</svg>

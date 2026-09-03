@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Technology roles and non-goals in the prototype}
+\label{tab:technology}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Technology} & \textbf{Assigned role} & \textbf{Why suitable} & \textbf{Not claimed} \\
+\midrule
+PostgreSQL & Evidence, versions, cases, audits & Transactions and relational constraints & Unlimited event-scale analytics \\
+Neo4j & Typed analytical graph & Relationship traversal and explicit properties & Causal truth from connectivity \\
+Elasticsearch & Evidence and CTI retrieval & Fielded search and text retrieval & Authoritative evidence storage \\
+Redis & Cache and background jobs & Low-latency coordination & Durable evidence ledger \\
+FastAPI & Versioned service boundary & Typed API and testable contracts & Production security accreditation \\
+\bottomrule
+\end{tabularx}
+\end{table*}

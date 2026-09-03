@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4F6D85"/></marker></defs>
+<rect width="1200" height="700" fill="#F7FAFC"/>
+<text x="50" y="52" font-family="Arial" font-size="26" font-weight="700" fill="#16324F">CyberHunter knowledge graph model</text>
+<text x="50" y="79" font-family="Arial" font-size="14" fill="#52677B">Entity, activity, evidence, investigation, and CTI layers remain distinguishable</text>
+<line x1="195" y1="176.0" x2="260" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="189.5" y="156.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="227.5" y="169.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">executes</text>
+<line x1="195" y1="286.0" x2="260" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="189.5" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="227.5" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">launches</text>
+<line x1="330.0" y1="207" x2="330.0" y2="255" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="292.0" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="330.0" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">reads/writes</text>
+<line x1="400" y1="176.0" x2="455" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="389.5" y="156.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="427.5" y="169.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">connects</text>
+<line x1="455" y1="286.0" x2="400" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="389.5" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="427.5" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">observes</text>
+<line x1="530.0" y1="255" x2="530.0" y2="207" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="492.0" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="530.0" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">observes</text>
+<line x1="605" y1="286.0" x2="680" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="604.5" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="642.5" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">indicates</text>
+<line x1="760.0" y1="207" x2="760.0" y2="255" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<rect x="722.0" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="760.0" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">supports</text>
+<line x1="605" y1="286.0" x2="920" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="724.5" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="762.5" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">supports</text>
+<line x1="1002.5" y1="207" x2="1002.5" y2="255" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="964.5" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="1002.5" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">belongs to</text>
+<line x1="530.0" y1="317" x2="600.0" y2="420" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="527.0" y="348.5" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="565.0" y="361.5" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">qualified by</text>
+<line x1="840" y1="286.0" x2="920" y2="176.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<rect x="842.0" y="211.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="880.0" y="224.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">hypothesis</text>
+<rect x="65" y="145" width="130" height="62" rx="30" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="130.0" y="181.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Host</text>
+<rect x="65" y="255" width="130" height="62" rx="30" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="130.0" y="291.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">User</text>
+<rect x="260" y="145" width="140" height="62" rx="30" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="330.0" y="181.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Process</text>
+<rect x="260" y="255" width="140" height="62" rx="30" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="330.0" y="291.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">File / hash</text>
+<rect x="455" y="145" width="150" height="62" rx="30" fill="#ECE5FA" stroke="#244E70" stroke-width="1.6"/>
+<text x="530.0" y="181.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">IP / domain</text>
+<rect x="455" y="255" width="150" height="62" rx="30" fill="#E2F2E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="530.0" y="291.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Evidence event</text>
+<rect x="680" y="145" width="160" height="62" rx="30" fill="#FFF1D6" stroke="#244E70" stroke-width="1.6"/>
+<text x="760.0" y="181.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">ATT&amp;CK technique</text>
+<rect x="680" y="255" width="160" height="62" rx="30" fill="#F9E3E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="760.0" y="282.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Threat actor</text>
+<text x="760.0" y="300.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">hypothesis</text>
+<rect x="920" y="145" width="165" height="62" rx="30" fill="#D9E2EC" stroke="#244E70" stroke-width="1.6"/>
+<text x="1002.5" y="181.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Investigation</text>
+<rect x="920" y="255" width="165" height="62" rx="30" fill="#D9E2EC" stroke="#244E70" stroke-width="1.6"/>
+<text x="1002.5" y="291.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Case</text>
+<rect x="350" y="420" width="500" height="74" rx="30" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="600.0" y="453.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Version, source, collection time, integrity,</text>
+<text x="600.0" y="471.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">reliability, and lineage</text>
+<text x="50" y="675" font-family="Arial" font-size="11" fill="#52677B">Dashed edges represent defeasible analytical hypotheses rather than asserted ground truth.</text>
+</svg>

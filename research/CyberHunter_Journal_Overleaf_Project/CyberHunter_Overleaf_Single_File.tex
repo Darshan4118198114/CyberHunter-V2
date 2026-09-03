@@ -1,0 +1,1064 @@
+% CyberHunter single-file Overleaf source.
+% Paste this entire file into main.tex in a blank Overleaf project.
+% Optional: upload the original figures/ folder to replace the built-in placeholders.
+\begin{filecontents*}[overwrite]{references.bib}
+@techreport{nelson2025incident,
+  author      = {Alexander Nelson and Sanjay Rekhi and Murugiah Souppaya and Karen Scarfone},
+  title       = {Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-61 Rev. 3},
+  year        = {2025},
+  doi         = {10.6028/NIST.SP.800-61r3},
+  url         = {https://csrc.nist.gov/pubs/sp/800/61/r3/final}
+}
+
+@techreport{johnson2016sharing,
+  author      = {Christopher S. Johnson and Mark L. Badger and David A. Waltermire and Julie Snyder and Clem Skorupka},
+  title       = {Guide to Cyber Threat Information Sharing},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-150},
+  year        = {2016},
+  doi         = {10.6028/NIST.SP.800-150},
+  url         = {https://www.nist.gov/publications/guide-cyber-threat-information-sharing}
+}
+
+@techreport{kent2006logs,
+  author      = {Karen Kent and Murugiah Souppaya},
+  title       = {Guide to Computer Security Log Management},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-92},
+  year        = {2006},
+  doi         = {10.6028/NIST.SP.800-92},
+  url         = {https://csrc.nist.gov/pubs/sp/800/92/final}
+}
+
+@techreport{scarfone2007idps,
+  author      = {Karen Scarfone and Peter Mell},
+  title       = {Guide to Intrusion Detection and Prevention Systems (IDPS)},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-94},
+  year        = {2007},
+  doi         = {10.6028/NIST.SP.800-94},
+  url         = {https://csrc.nist.gov/pubs/sp/800/94/final}
+}
+
+@techreport{tabassi2023airmf,
+  author      = {Elham Tabassi},
+  title       = {Artificial Intelligence Risk Management Framework (AI RMF 1.0)},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST AI 100-1},
+  year        = {2023},
+  doi         = {10.6028/NIST.AI.100-1},
+  url         = {https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10}
+}
+
+@techreport{kent2006forensics,
+  author      = {Karen Kent and Suzanne Chevalier and Tim Grance and Hung Dang},
+  title       = {Guide to Integrating Forensic Techniques into Incident Response},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST SP 800-86},
+  year        = {2006},
+  doi         = {10.6028/NIST.SP.800-86},
+  url         = {https://csrc.nist.gov/pubs/sp/800/86/final}
+}
+
+@techreport{jordan2021stix,
+  author      = {{OASIS Open}},
+  editor      = {Bret Jordan and Rich Piazza and Trey Darley},
+  title       = {STIX Version 2.1},
+  institution = {OASIS Open},
+  type        = {OASIS Standard},
+  year        = {2021},
+  url         = {https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html}
+}
+
+@techreport{jordan2021taxii,
+  author      = {{OASIS Open}},
+  editor      = {Bret Jordan and Drew Varner},
+  title       = {TAXII Version 2.1},
+  institution = {OASIS Open},
+  type        = {OASIS Standard},
+  year        = {2021},
+  url         = {https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.html}
+}
+
+@techreport{strom2020attack,
+  author      = {Blake E. Strom and Andy Applebaum and Douglas P. Miller and Kathryn C. Nickels and Adam G. Pennington and Cody B. Thomas},
+  title       = {MITRE ATT\&CK: Design and Philosophy},
+  institution = {The MITRE Corporation},
+  year        = {2020},
+  url         = {https://www.mitre.org/news-insights/publication/mitre-attck-design-and-philosophy}
+}
+
+@techreport{westerlund2023ioc,
+  author      = {Magnus Westerlund and Roman Danyliw and Wei Pan},
+  title       = {Indicators of Compromise (IoCs) and Their Role in Attack Defence},
+  institution = {Internet Engineering Task Force},
+  number      = {RFC 9424},
+  year        = {2023},
+  doi         = {10.17487/RFC9424},
+  url         = {https://www.rfc-editor.org/rfc/rfc9424.html}
+}
+
+@techreport{caltagirone2013diamond,
+  author      = {Sergio Caltagirone and Andrew Pendergast and Christopher Betz},
+  title       = {The Diamond Model of Intrusion Analysis},
+  institution = {Center for Cyber Intelligence Analysis and Threat Research},
+  number      = {Technical Report ADA586960},
+  year        = {2013},
+  url         = {https://apps.dtic.mil/sti/pdfs/ADA586960.pdf}
+}
+
+@article{tounsi2018survey,
+  author  = {Wiem Tounsi and Helmi Rais},
+  title   = {A Survey on Technical Threat Intelligence in the Age of Sophisticated Cyber Attacks},
+  journal = {Computers \& Security},
+  volume  = {72},
+  pages   = {212--233},
+  year    = {2018},
+  doi     = {10.1016/j.cose.2017.09.001},
+  url     = {https://doi.org/10.1016/j.cose.2017.09.001}
+}
+
+@inproceedings{mavroeidis2017model,
+  author    = {Vasileios Mavroeidis and Siri Bromander},
+  title     = {Cyber Threat Intelligence Model: An Evaluation of Taxonomies, Sharing Standards, and Ontologies within Cyber Threat Intelligence},
+  booktitle = {2017 European Intelligence and Security Informatics Conference (EISIC)},
+  pages     = {91--98},
+  year      = {2017},
+  doi       = {10.1109/EISIC.2017.20},
+  url       = {https://doi.org/10.1109/EISIC.2017.20}
+}
+
+@article{ramsdale2020comparative,
+  author  = {Andrew Ramsdale and Stavros Shiaeles and Nicholas Kolokotronis},
+  title   = {A Comparative Analysis of Cyber-Threat Intelligence Sources, Formats and Languages},
+  journal = {Electronics},
+  volume  = {9},
+  number  = {5},
+  pages   = {824},
+  year    = {2020},
+  doi     = {10.3390/electronics9050824},
+  url     = {https://doi.org/10.3390/electronics9050824}
+}
+
+@inproceedings{wagner2016misp,
+  author    = {Cynthia Wagner and Alexandre Dulaunoy and Gerard Wagener and Andras Iklody},
+  title     = {MISP: The Design and Implementation of a Collaborative Threat Intelligence Sharing Platform},
+  booktitle = {Proceedings of the 2016 ACM Workshop on Information Sharing and Collaborative Security},
+  pages     = {49--56},
+  year      = {2016},
+  doi       = {10.1145/2994539.2994542},
+  url       = {https://doi.org/10.1145/2994539.2994542}
+}
+
+@inproceedings{husari2017ttpdrill,
+  author    = {Ghaith Husari and Ehab Al-Shaer and Mohiuddin Ahmed and Bill Chu and Xi Niu},
+  title     = {TTPDrill: Automatic and Accurate Extraction of Threat Actions from Unstructured Text of CTI Sources},
+  booktitle = {Proceedings of the 33rd Annual Computer Security Applications Conference},
+  pages     = {103--115},
+  year      = {2017},
+  doi       = {10.1145/3134600.3134646},
+  url       = {https://doi.org/10.1145/3134600.3134646}
+}
+
+@inproceedings{satvat2021extractor,
+  author    = {Kiavash Satvat and Rigel Gjomemo and V. N. Venkatakrishnan},
+  title     = {EXTRACTOR: Extracting Attack Behavior from Threat Reports},
+  booktitle = {2021 IEEE European Symposium on Security and Privacy (EuroS\&P)},
+  pages     = {598--615},
+  year      = {2021},
+  doi       = {10.1109/EuroSP51992.2021.00046},
+  url       = {https://doi.org/10.1109/EuroSP51992.2021.00046}
+}
+
+@inproceedings{milajerdi2019holmes,
+  author    = {Sadegh M. Milajerdi and Rigel Gjomemo and Birhanu Eshete and R. Sekar and V. N. Venkatakrishnan},
+  title     = {HOLMES: Real-Time APT Detection through Correlation of Suspicious Information Flows},
+  booktitle = {2019 IEEE Symposium on Security and Privacy},
+  pages     = {1137--1152},
+  year      = {2019},
+  doi       = {10.1109/SP.2019.00026},
+  url       = {https://doi.org/10.1109/SP.2019.00026}
+}
+
+@inproceedings{milajerdi2019poirot,
+  author    = {Sadegh M. Milajerdi and Birhanu Eshete and Rigel Gjomemo and V. N. Venkatakrishnan},
+  title     = {POIROT: Aligning Attack Behavior with Kernel Audit Records for Cyber Threat Hunting},
+  booktitle = {Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security},
+  pages     = {1795--1812},
+  year      = {2019},
+  doi       = {10.1145/3319535.3363217},
+  url       = {https://doi.org/10.1145/3319535.3363217}
+}
+
+@inproceedings{hassan2019nodoze,
+  author    = {Wajih Ul Hassan and Shengjian Guo and Ding Li and Zhengzhang Chen and Kangkook Jee and Zhichun Li and Adam Bates},
+  title     = {NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage},
+  booktitle = {Network and Distributed System Security Symposium},
+  year      = {2019},
+  doi       = {10.14722/ndss.2019.23349}
+}
+
+@inproceedings{han2020unicorn,
+  author    = {Xueyuan Han and Thomas Pasquier and Adam Bates and James Mickens and Margo Seltzer},
+  title     = {UNICORN: Runtime Provenance-Based Detector for Advanced Persistent Threats},
+  booktitle = {Network and Distributed System Security Symposium},
+  year      = {2020},
+  doi       = {10.14722/ndss.2020.24046}
+}
+
+@inproceedings{gao2018aiql,
+  author    = {Peng Gao and Xusheng Xiao and Zhichun Li and Fengyuan Xu and Sanjeev R. Kulkarni and Prateek Mittal},
+  title     = {AIQL: Enabling Efficient Attack Investigation from System Monitoring Data},
+  booktitle = {2018 USENIX Annual Technical Conference},
+  pages     = {113--126},
+  year      = {2018},
+  url       = {https://www.usenix.org/conference/atc18/presentation/gao}
+}
+
+@inproceedings{gao2018saql,
+  author    = {Peng Gao and Xusheng Xiao and Ding Li and Zhichun Li and Kangkook Jee and Zhenyu Wu and Chung Hwan Kim and Sanjeev R. Kulkarni and Prateek Mittal},
+  title     = {SAQL: A Stream-Based Query System for Real-Time Abnormal System Behavior Detection},
+  booktitle = {27th USENIX Security Symposium},
+  pages     = {639--656},
+  year      = {2018},
+  url       = {https://www.usenix.org/conference/usenixsecurity18/presentation/gao-peng}
+}
+
+@inproceedings{king2003backtracking,
+  author    = {Samuel T. King and Peter M. Chen},
+  title     = {Backtracking Intrusions},
+  booktitle = {Proceedings of the Nineteenth ACM Symposium on Operating Systems Principles},
+  pages     = {223--236},
+  year      = {2003},
+  doi       = {10.1145/945445.945467},
+  url       = {https://doi.org/10.1145/945445.945467}
+}
+
+@inproceedings{bates2015provenance,
+  author    = {Adam Bates and Dave Jing Tian and Kevin R. B. Butler and Thomas Moyer},
+  title     = {Trustworthy Whole-System Provenance for the Linux Kernel},
+  booktitle = {24th USENIX Security Symposium},
+  pages     = {319--334},
+  year      = {2015},
+  url       = {https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/bates}
+}
+
+@article{lallie2020attackgraphs,
+  author  = {Harjinder Singh Lallie and Kurt Debattista and Jay Bal},
+  title   = {A Review of Attack Graph and Attack Tree Visual Syntax in Cyber Security},
+  journal = {Computer Science Review},
+  volume  = {35},
+  pages   = {100219},
+  year    = {2020},
+  doi     = {10.1016/j.cosrev.2019.100219},
+  url     = {https://doi.org/10.1016/j.cosrev.2019.100219}
+}
+
+@inproceedings{ou2006attackgraph,
+  author    = {Xinming Ou and Wayne F. Boyer and Miles A. McQueen},
+  title     = {A Scalable Approach to Attack Graph Generation},
+  booktitle = {Proceedings of the 13th ACM Conference on Computer and Communications Security},
+  pages     = {336--345},
+  year      = {2006},
+  doi       = {10.1145/1180405.1180446},
+  url       = {https://doi.org/10.1145/1180405.1180446}
+}
+
+@article{poolsappasit2012bayesian,
+  author  = {Nayot Poolsappasit and Rinku Dewri and Indrajit Ray},
+  title   = {Dynamic Security Risk Management Using Bayesian Attack Graphs},
+  journal = {IEEE Transactions on Dependable and Secure Computing},
+  volume  = {9},
+  number  = {1},
+  pages   = {61--74},
+  year    = {2012},
+  doi     = {10.1109/TDSC.2011.34},
+  url     = {https://doi.org/10.1109/TDSC.2011.34}
+}
+
+@article{husak2019projection,
+  author  = {Martin Husak and Jana Komarkova and Elias Bou-Harb and Pavel Celeda},
+  title   = {Survey of Attack Projection, Prediction, and Forecasting in Cyber Security},
+  journal = {IEEE Communications Surveys \& Tutorials},
+  volume  = {21},
+  number  = {1},
+  pages   = {640--660},
+  year    = {2019},
+  doi     = {10.1109/COMST.2018.2871866},
+  url     = {https://doi.org/10.1109/COMST.2018.2871866}
+}
+
+@inproceedings{undercoffer2003ontology,
+  author    = {Jeffrey Undercoffer and Anupam Joshi and John Pinkston},
+  title     = {Modeling Computer Attacks: An Ontology for Intrusion Detection},
+  booktitle = {Recent Advances in Intrusion Detection},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {2820},
+  pages     = {113--135},
+  publisher = {Springer},
+  year      = {2003},
+  doi       = {10.1007/978-3-540-45248-5_7},
+  url       = {https://doi.org/10.1007/978-3-540-45248-5_7}
+}
+
+@article{dempster1967probabilities,
+  author  = {Arthur P. Dempster},
+  title   = {Upper and Lower Probabilities Induced by a Multivalued Mapping},
+  journal = {The Annals of Mathematical Statistics},
+  volume  = {38},
+  number  = {2},
+  pages   = {325--339},
+  year    = {1967},
+  doi     = {10.1214/aoms/1177698950},
+  url     = {https://doi.org/10.1214/aoms/1177698950}
+}
+
+@book{shafer1976evidence,
+  author    = {Glenn Shafer},
+  title     = {A Mathematical Theory of Evidence},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ},
+  year      = {1976},
+  isbn      = {9780691100425},
+  url       = {https://press.princeton.edu/books/hardcover/9780691100425/a-mathematical-theory-of-evidence}
+}
+
+@article{endsley1995situation,
+  author  = {Mica R. Endsley},
+  title   = {Toward a Theory of Situation Awareness in Dynamic Systems},
+  journal = {Human Factors},
+  volume  = {37},
+  number  = {1},
+  pages   = {32--64},
+  year    = {1995},
+  doi     = {10.1518/001872095779049543},
+  url     = {https://doi.org/10.1518/001872095779049543}
+}
+
+@inproceedings{amershi2019humanai,
+  author    = {Saleema Amershi and Dan Weld and Mihaela Vorvoreanu and Adam Fourney and Besmira Nushi and Penny Collisson and Jina Suh and Shamsi Iqbal and Paul N. Bennett and Kori Inkpen and Jaime Teevan and Ruth Kikin-Gil and Eric Horvitz},
+  title     = {Guidelines for Human-AI Interaction},
+  booktitle = {Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems},
+  pages     = {1--13},
+  year      = {2019},
+  doi       = {10.1145/3290605.3300233},
+  url       = {https://doi.org/10.1145/3290605.3300233}
+}
+
+@article{brier1950verification,
+  author  = {Glenn W. Brier},
+  title   = {Verification of Forecasts Expressed in Terms of Probability},
+  journal = {Monthly Weather Review},
+  volume  = {78},
+  number  = {1},
+  pages   = {1--3},
+  year    = {1950},
+  doi     = {10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2},
+  url     = {https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2}
+}
+
+@article{fawcett2006roc,
+  author  = {Tom Fawcett},
+  title   = {An Introduction to ROC Analysis},
+  journal = {Pattern Recognition Letters},
+  volume  = {27},
+  number  = {8},
+  pages   = {861--874},
+  year    = {2006},
+  doi     = {10.1016/j.patrec.2005.10.010},
+  url     = {https://doi.org/10.1016/j.patrec.2005.10.010}
+}
+
+@article{saito2015precision,
+  author  = {Takaya Saito and Marc Rehmsmeier},
+  title   = {The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets},
+  journal = {PLOS ONE},
+  volume  = {10},
+  number  = {3},
+  pages   = {e0118432},
+  year    = {2015},
+  doi     = {10.1371/journal.pone.0118432},
+  url     = {https://doi.org/10.1371/journal.pone.0118432}
+}
+
+@inproceedings{sharafaldin2018cicids,
+  author    = {Iman Sharafaldin and Arash Habibi Lashkari and Ali A. Ghorbani},
+  title     = {Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization},
+  booktitle = {Proceedings of the 4th International Conference on Information Systems Security and Privacy},
+  pages     = {108--116},
+  year      = {2018},
+  doi       = {10.5220/0006639801080116},
+  url       = {https://doi.org/10.5220/0006639801080116}
+}
+
+@inproceedings{moustafa2015unsw,
+  author    = {Nour Moustafa and Jill Slay},
+  title     = {UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems},
+  booktitle = {2015 Military Communications and Information Systems Conference},
+  pages     = {1--6},
+  year      = {2015},
+  doi       = {10.1109/MilCIS.2015.7348942},
+  url       = {https://doi.org/10.1109/MilCIS.2015.7348942}
+}
+
+@misc{darpa2019transparent,
+  author       = {{Defense Advanced Research Projects Agency}},
+  title        = {Transparent Computing Program and Engagement Data},
+  year         = {2019},
+  howpublished = {Program and public data release},
+  url          = {https://www.darpa.mil/research/programs/transparent-computing},
+  note         = {Engagement data repository: https://gitlab.com/adaptdata/e3}
+}
+
+@inproceedings{cheng2024kairos,
+  author    = {Zijun Cheng and Qiujian Lv and Jinyuan Liang and Yan Wang and Degang Sun and Thomas Pasquier and Xueyuan Han},
+  title     = {{KAIROS}: Practical Intrusion Detection and Investigation Using Whole-System Provenance},
+  booktitle = {2024 IEEE Symposium on Security and Privacy (SP)},
+  pages     = {3533--3551},
+  year      = {2024},
+  doi       = {10.1109/SP54263.2024.00005},
+  url       = {https://doi.org/10.1109/SP54263.2024.00005}
+}
+
+@inproceedings{rehman2024flash,
+  author    = {Mati Ur Rehman and Hadi Ahmadi and Wajih Ul Hassan},
+  title     = {{FLASH}: A Comprehensive Approach to Intrusion Detection via Provenance Graph Representation Learning},
+  booktitle = {2024 IEEE Symposium on Security and Privacy (SP)},
+  pages     = {3552--3570},
+  year      = {2024},
+  doi       = {10.1109/SP54263.2024.00139},
+  url       = {https://doi.org/10.1109/SP54263.2024.00139}
+}
+
+@inproceedings{goyal2024rcaid,
+  author    = {Akul Goyal and Gang Wang and Adam Bates},
+  title     = {{R-CAID}: Embedding Root Cause Analysis within Provenance-Based Intrusion Detection},
+  booktitle = {2024 IEEE Symposium on Security and Privacy (SP)},
+  pages     = {3515--3532},
+  year      = {2024},
+  doi       = {10.1109/SP54263.2024.00253},
+  url       = {https://doi.org/10.1109/SP54263.2024.00253}
+}
+
+@inproceedings{jiang2025orthrus,
+  author    = {Baoxiang Jiang and Tristan Bilot and Nour El Madhoun and Khaldoun Al Agha and Anis Zouaoui and Shahrear Iqbal and Xueyuan Han and Thomas Pasquier},
+  title     = {{ORTHRUS}: Achieving High Quality of Attribution in Provenance-Based Intrusion Detection Systems},
+  booktitle = {34th USENIX Security Symposium (USENIX Security 25)},
+  pages     = {7173--7192},
+  publisher = {USENIX Association},
+  address   = {Seattle, WA},
+  year      = {2025},
+  url       = {https://www.usenix.org/conference/usenixsecurity25/presentation/jiang-baoxiang}
+}
+
+@inproceedings{bilot2025simpler,
+  author    = {Tristan Bilot and Baoxiang Jiang and Zefeng Li and Nour El Madhoun and Khaldoun Al Agha and Anis Zouaoui and Thomas Pasquier},
+  title     = {Sometimes Simpler is Better: A Comprehensive Analysis of State-of-the-Art Provenance-Based Intrusion Detection Systems},
+  booktitle = {34th USENIX Security Symposium (USENIX Security 25)},
+  pages     = {7193--7212},
+  publisher = {USENIX Association},
+  address   = {Seattle, WA},
+  year      = {2025},
+  url       = {https://www.usenix.org/conference/usenixsecurity25/presentation/bilot}
+}
+\end{filecontents*}
+
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Compile even when the optional PDF figure files have not been uploaded.
+\let\CyberHunterOriginalIncludeGraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{%
+  \IfFileExists{#2}{\CyberHunterOriginalIncludeGraphics[#1]{#2}}{%
+    \fbox{\parbox[c][1.25in][c]{0.90\linewidth}{%
+      \centering\textbf{Figure placeholder}\\[2pt]%
+      \footnotesize Upload \texttt{\detokenize{#2}} to display the original figure.%
+    }}%
+  }%
+}
+\title{CyberHunter: An Auditable Evidence-Centric Platform for AI-Assisted Threat Hunting---Design, Implementation, and Functional Verification}
+\author{Darshan Raut and Jayshri Dhande%
+\thanks{The authors are with the Department of Artificial Intelligence and Data Science, Faculty of Engineering and Technology, Datta Meghe Institute of Higher Education \& Research (DU), Sawangi (Meghe), Wardha 442001, Maharashtra, India. Corresponding author: Darshan Raut (e-mail: daraut4118@gmail.com).}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Security investigations combine telemetry, alerts, threat intelligence, case notes, and analyst hypotheses whose provenance is often fragmented across tools. This paper presents the design, implementation, and functional verification of CyberHunter, an evidence-centric investigation platform built as a FastAPI and React application with PostgreSQL as the authoritative ledger and Redis, Neo4j, and Elasticsearch as operational or derived services. The implemented project provides plugin-based ingestion for Sysmon, Zeek, Suricata, Windows event, and generic JSON/CSV records; immutable evidence versioning; evidence-linked observations and investigations; deterministic triage; graph projection; IOC extraction and ATT\&CK mapping; case-aware retrieval; audit events; and an assistant whose recommendations cite evidence and require human approval. A fresh local verification on 24 July 2026 executed 17 backend tests, all of which passed in 32.45\,s. The tests cover health, authentication and session controls, RBAC, case and evidence APIs, ingestion, evidence-linked detection, graph and intelligence endpoints, assistant citations, enterprise search fallback, parser samples, seed idempotence, and the versioned OpenAPI contract. These results establish functional behavior of the exercised interfaces, not detection accuracy, calibrated attribution, scalability, adversarial robustness, or analyst benefit. The journal contribution is therefore a repository-grounded platform architecture, an auditable claim-to-evidence design, a cybersecurity threat model, and a falsifiable protocol for the remaining analytical and human evaluation.
+\end{abstract}
+\begin{IEEEkeywords}
+security investigation platform, AI-assisted threat hunting, cyber evidence, data provenance, cyber threat intelligence, knowledge graphs, functional verification, human-in-the-loop security
+\end{IEEEkeywords}
+% ---- Begin inlined file: sections/01_introduction.tex ----
+\section{Introduction}
+
+A security investigation rarely begins with a self-contained incident record. It begins with an alert whose meaning depends on process ancestry, identity activity, network observations, host state, external intelligence, collection quality, and the questions an analyst asks next. Operational guidance therefore treats incident response as a set of connected preparation, detection, analysis, containment, recovery, and improvement activities rather than a single classifier invocation \cite{nelson2025incident}. Log-management and forensic guidance likewise emphasize collection context, time, retention, and integrity because an event detached from those properties cannot reliably support later reasoning \cite{kent2006logs,kent2006forensics}. The research problem addressed here is consequently not alert generation alone. It is how to preserve and combine heterogeneous observations so that an investigation can be reconstructed, challenged, and repeated.
+
+Contemporary security operations centres assemble this context from intrusion-detection systems, endpoint and network telemetry, identity logs, search platforms, threat-intelligence feeds, and case-management artefacts. Intrusion-detection guidance distinguishes detection sources and analysis approaches, but does not prescribe a unified evidential model across the resulting tools \cite{scarfone2007idps}. Cyber-threat-intelligence sharing improves access to indicators and adversary descriptions, yet its operational value depends on relevance, timeliness, provenance, and integration with local evidence \cite{johnson2016sharing,tounsi2018survey}. Indicator-centric handling also has known temporal limits: an indicator is useful only while its semantics, confidence, and expected lifetime remain understood \cite{westerlund2023ioc}. Treating every feed item as an independent, durable fact therefore creates duplicate support, stale conclusions, and unexplained confidence inflation.
+
+Structured standards reduce syntactic fragmentation but do not complete the investigation. STIX 2.1 provides a language for cyber-threat and observable objects, while TAXII 2.1 defines application-layer exchange patterns \cite{jordan2021stix,jordan2021taxii}. ATT\&CK supplies a curated behavioural vocabulary and a design philosophy for representing adversary tactics and techniques \cite{strom2020attack}. The Diamond Model offers a complementary way to relate adversary, capability, infrastructure, and victim dimensions \cite{caltagirone2013diamond}. These resources make intelligence interoperable and analysable, but they do not, by themselves, establish whether a locally observed process caused a network connection, whether two sources are dependent, or whether counterevidence should lower an attribution hypothesis.
+
+Research systems have demonstrated important parts of this problem. Provenance-based systems such as HOLMES, POIROT, NoDoze, and UNICORN construct or analyse dependency graphs to reduce alert fragmentation and recover attack structure \cite{milajerdi2019holmes,milajerdi2019poirot,hassan2019nodoze,han2020unicorn}. Query systems including AIQL and SAQL improve access to historical or streaming security behaviour \cite{gao2018aiql,gao2018saql}. CTI extraction systems such as TTPDrill and EXTRACTOR map report language into machine-usable adversary behaviour \cite{husari2017ttpdrill,satvat2021extractor}. These contributions show that structured behaviour, provenance, and graph search are individually valuable. They also expose a systems boundary: operational investigators still need one traceable contract that connects source records, extracted intelligence, graph relationships, confidence updates, generated explanations, and human decisions.
+
+A second boundary concerns uncertainty. Multiple observations are not automatically multiple independent reasons. A SIEM alert may be derived from the same event later indexed as raw telemetry; two feeds may copy one report; and several graph paths may share a single root observation. Classical evidence theory represents belief assigned to sets of hypotheses and explicitly accounts for incomplete support \cite{dempster1967probabilities,shafer1976evidence}. Bayesian attack-graph research shows how conditional dependencies and uncertainty can be made explicit in risk analysis \cite{poolsappasit2012bayesian}. These models are useful only if the architecture preserves source lineage, dependency groups, missingness, and conflicts. Otherwise, numerical precision disguises undocumented assumptions.
+
+A third boundary concerns analyst authority. Situation awareness depends on perception, comprehension, and projection, not merely on presenting more alerts \cite{endsley1995situation}. Human--AI interaction guidance recommends making system capabilities, limitations, timing, correction mechanisms, and feedback legible to users \cite{amershi2019humanai}. In a security investigation this implies that an assistant should cite evidence, expose alternative explanations, permit abstention, and record analyst overrides. It should not silently convert a model score into containment or public attribution. CyberHunter therefore treats AI assistance as an interface to evidence-grounded retrieval, ranking, and explanation---not as an autonomous decision maker.
+
+This paper reports CyberHunter as an implemented project rather than a generic reference architecture. The platform integrates heterogeneous cyber evidence, structured CTI, graph exploration, case management, and analyst-centred assistance through versioned APIs and durable records. The repository implements plugin ingestion, canonical evidence versioning, deterministic evidence-linked detection, typed graph projection, IOC extraction, ATT\&CK mapping, search, audit logging, and approval-gated defensive recommendations. Dependency-aware belief fusion, calibrated selective attribution, and ranked causal reconstruction remain research extensions and are not presented as completed project capabilities. The contribution is therefore: (1) a working evidence-centric platform whose canonical records retain fingerprints, source context, and version links; (2) an operational path from telemetry to evidence, observations, investigations, and cases; (3) graph and intelligence projections that remain resolvable to evidence identifiers; (4) an evidence-cited assistant bounded by human authorization; and (5) a threat model and evaluation protocol that distinguish implemented behavior from unverified analytical claims.
+
+The investigation is organized by five research questions. RQ1 concerns a unified analytical representation; RQ2 concerns systematic evidence fusion and dependence; RQ3 concerns graph-supported attack reconstruction; RQ4 concerns uncertainty-aware attribution assistance; and RQ5 concerns operational adoption in security operations. The current project directly implements and functionally verifies foundations for RQ1, RQ3, and RQ5, while the full fusion and calibrated-attribution mechanisms for RQ2 and RQ4 remain specified extensions. A fresh backend run from the repository's declared test scope completed 17 tests successfully in 32.45\,s on 24 July 2026. This is functional verification of exercised project interfaces, not evidence of detection accuracy, causal validity, attribution quality, scalability, or analyst benefit. Those claims require the controlled evaluation specified in Sections VIII--X.
+
+The remainder of the paper relates the implemented project to CTI, provenance, graph, uncertainty, and human-centred research; states the integration gap; documents the platform and its security boundaries; formalizes evidence, graphs, fusion, risk, and attribution; and presents the functional-verification result. It then specifies datasets, baselines, ablations, metrics, and an analyst study for claims not answered by interface tests. The final sections discuss design trade-offs, delimit limitations, identify implementation and evaluation work, and conclude only with claims supported by the repository and recorded test run.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig01_overall_architecture.pdf}
+\caption{Overall CyberHunter architecture. The evidence ledger remains authoritative while graphs, retrieval indexes, fusion, hunting, and attribution operate as versioned analytical projections under analyst governance.}
+\label{fig:fig01_overall_architecture}
+\end{figure*}
+
+% ---- Begin inlined file: tables/contributions.tex ----
+\begin{table*}[t]
+\centering
+\caption{Research contributions and validation status}
+\label{tab:contributions}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Contribution} & \textbf{Research questions} & \textbf{Current status} & \textbf{Required evidence} \\
+\midrule
+Immutable canonical evidence contract & RQ1, RQ5 & Implemented and API-tested & Property, integrity, and independent reproduction tests \\
+Telemetry-to-case investigation workflow & RQ1, RQ5 & Implemented and functionally tested & Accuracy, workload, and cross-source experiments \\
+Typed graph and CTI projections & RQ3 & Implemented foundations and endpoints tested & Scenario path accuracy and unsupported-edge analysis \\
+Dependency-aware fusion and selective attribution & RQ2, RQ4 & Formally specified; not completed & Conflict, calibration, selective-risk, and open-set tests \\
+Evidence-cited analyst control plane & RQ5 & Implemented endpoints and approval boundary tested & Counterbalanced analyst study \\
+Explicit threat and custody boundaries & RQ1--RQ5 & Required controls specified & Adversarial, isolation, export, and recovery tests \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/contributions.tex ----
+% ---- End inlined file: sections/01_introduction.tex ----
+% ---- Begin inlined file: sections/02_related_work.tex ----
+\section{Related Work}
+
+\subsection{Threat-intelligence representation and exchange}
+
+CTI research distinguishes strategic, operational, tactical, and technical intelligence, and repeatedly identifies interoperability, quality, sharing incentives, and actionability as unresolved concerns \cite{tounsi2018survey,ramsdale2020comparative}. STIX and TAXII provide widely used representation and transport specifications, while MISP demonstrates a community-oriented platform for creating and sharing structured threat events \cite{jordan2021stix,jordan2021taxii,wagner2016misp}. Mavroeidis and Bromander compare CTI models and motivate interoperable descriptions across levels of abstraction \cite{mavroeidis2017model}. These works enable exchange, but their central unit is intelligence content rather than a locally observed, integrity-qualified evidence item. CyberHunter consequently imports CTI as versioned contextual evidence rather than accepting it as ground truth.
+
+Automated extraction narrows the gap between narrative reporting and behavioural analysis. TTPDrill extracts threat actions from reports, whereas EXTRACTOR identifies cyber entities and relationships for structured CTI \cite{husari2017ttpdrill,satvat2021extractor}. Their outputs are valuable enrichment inputs, but extraction errors, report copying, and ambiguous language require lineage and confidence controls. CyberHunter groups derived items with their source report, records extraction provenance, and prevents a report plus its extracted indicators from being counted as independent confirmation.
+
+\subsection{Provenance, attack graphs, and behavioural querying}
+
+System provenance supplies causal context that isolated events do not. Early backtracking work reconstructed intrusion paths from operating-system dependencies, and subsequent provenance-aware systems improved whole-system visibility \cite{king2003backtracking,bates2015provenance}. HOLMES correlates suspicious information flows into high-level scenarios; POIROT aligns a query graph with provenance; NoDoze applies contextual reduction; and UNICORN models long-running provenance evolution \cite{milajerdi2019holmes,milajerdi2019poirot,hassan2019nodoze,han2020unicorn}. CyberHunter adopts their general insight that attack understanding is graph-structured, but broadens the graph to include collection quality, CTI objects, cases, hypotheses, analyst decisions, and defeasible relationships.
+
+Recent systems substantially raise the comparison bar. KAIROS and FLASH learn from evolving provenance graphs and produce attack-oriented outputs; R-CAID embeds root-cause information to resist mimicry and improve process-level decisions \cite{cheng2024kairos,rehman2024flash,goyal2024rcaid}. ORTHRUS focuses explicitly on the analyst effort required to interpret provenance-based detections, while a 2025 cross-system evaluation reports that inconsistent preprocessing, coarse labels, instability, weak baselines, and excessive model complexity can make apparently strong results operationally misleading \cite{jiang2025orthrus,bilot2025simpler}. These findings weaken any novelty claim based solely on graph reconstruction or analyst-oriented output. CyberHunter's narrower claim is a cross-source evidence and governance contract; it must still be compared with these systems on reconstruction quality, inspection burden, stability, and runtime.
+
+Attack graphs represent possible exploit or dependency paths and have been surveyed as a mature but heterogeneous family of models \cite{lallie2020attackgraphs}. Logical attack graphs support scalable vulnerability analysis, while Bayesian attack graphs associate path structure with uncertainty \cite{ou2006attackgraph,poolsappasit2012bayesian}. Network-security situation projection similarly uses multi-stage reasoning to estimate future states \cite{husak2019projection}. CyberHunter does not replace these models. It uses a typed evidence graph for investigation-time reconstruction, where observed events, inferred relationships, missing prerequisites, and alternative explanations must remain separable.
+
+Query languages address a complementary operational need. AIQL supports historical multi-event attack investigation, and SAQL supports real-time behavioural queries over system monitoring streams \cite{gao2018aiql,gao2018saql}. CyberHunter positions such query capabilities beneath a case-oriented layer: query outputs become cited evidence selections, graph expansions, or falsification checks rather than unaudited prose inputs.
+
+\subsection{Evidence fusion, ontologies, and analyst interaction}
+
+Dempster--Shafer theory provides a formal vocabulary for belief, plausibility, and uncommitted mass, while Bayesian methods encode conditional hypotheses and priors \cite{dempster1967probabilities,shafer1976evidence}. Neither family automatically solves source dependence, model calibration, or semantic mismatch. Undercoffer and colleagues demonstrate how ontologies can specify intrusion-detection concepts, emphasizing the value of explicit semantic relations \cite{undercoffer2003ontology}. CyberHunter combines a compact canonical schema with typed graph relations and makes the selected fusion rule conditional on the dependency and conflict diagnostics available for a case.
+
+Evaluation must also match operational decision costs. ROC analysis is useful but can conceal performance under severe class imbalance; precision--recall analysis is often more informative when positive events are rare \cite{fawcett2006roc,saito2015precision}. Probabilistic outputs require calibration assessment, for which the Brier score is a foundational proper scoring rule \cite{brier1950verification}. Analyst-facing evaluation additionally needs time, correctness, confidence, workload, and explanation-use measures. The framework therefore separates technical validity from human utility and avoids treating an interface preference survey as proof of improved detection.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig02_evidence_fusion_workflow.pdf}
+\caption{Evidence-fusion workflow. Validation, normalization, enrichment, and dependency grouping precede belief combination; malformed evidence and unresolved conflict follow explicit review paths.}
+\label{fig:fig02_evidence_fusion_workflow}
+\end{figure*}
+
+% ---- Begin inlined file: tables/literature.tex ----
+\begin{table*}[t]
+\centering
+\caption{Analytical comparison of representative prior work}
+\label{tab:literature}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Work family} & \textbf{Primary strength} & \textbf{Boundary relevant to CyberHunter} & \textbf{Framework response} \\
+\midrule
+STIX/TAXII and MISP & Structured CTI exchange & Local evidence quality and causal context are external & Version CTI as contextual evidence with lineage \\
+TTPDrill / EXTRACTOR & Narrative-to-structure extraction & Extraction and source dependence can be hidden & Link every derived object to report and method \\
+HOLMES / POIROT & Provenance-based attack reconstruction & Case, CTI, uncertainty, and analyst control are not unified & Typed multi-layer evidence graph \\
+NoDoze / UNICORN & Reduction and long-running provenance analysis & Operational explanation governance is separate & Ranked subgraphs with citations and alternatives \\
+KAIROS / FLASH / R-CAID / ORTHRUS \cite{cheng2024kairos,rehman2024flash,goyal2024rcaid,jiang2025orthrus} & Modern provenance detection, reconstruction, and root-cause output & Predominantly host-provenance scope; cross-source custody and CTI dependence are not primary & Compare reconstruction, inspection burden, stability, and runtime; do not claim graph novelty \\
+Attack / Bayesian graphs & Formal path and uncertainty models & Inputs often assume known semantics and dependence & Canonical contracts plus dependency groups \\
+Human--AI guidelines & Interaction and correction principles & Not security-evidence specific & Evidence citation, abstention, and approval gates \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/literature.tex ----
+% ---- End inlined file: sections/02_related_work.tex ----
+% ---- Begin inlined file: sections/03_research_gap.tex ----
+\section{Research Gap}
+
+The literature establishes strong components but leaves four integration discontinuities. First, CTI exchange objects and local telemetry typically enter different storage and trust paths. A feed indicator may carry producer confidence while a host observation carries collection integrity, yet operational correlation often collapses both into an undifferentiated match. Second, provenance and attack-graph systems reconstruct behavioural dependencies but commonly operate outside case notes, analyst hypotheses, and external-intelligence lineage. Third, fusion models assume evidence inputs whose semantic and statistical dependencies are known; operational pipelines frequently cannot state whether one observation was copied, derived, or independently collected. Fourth, analyst assistants may summarize retrieved material without preserving a machine-verifiable mapping from each sentence to immutable evidence.
+
+The resulting gap is not the absence of another detection algorithm. Across the representative systems reviewed here, we did not find one evaluated contract that carries evidence identity, version, source, collection quality, dependency, graph semantics, uncertainty contribution, and analyst disposition across the complete investigation lifecycle. This is a bounded literature claim, not proof that no commercial or unpublished platform provides comparable controls. The gap matters because later-stage reasoning cannot repair information discarded at ingestion. If the raw reference is lost, normalization cannot be audited; if derivation edges are omitted, fusion may double count; if inferred graph edges look identical to observed ones, reconstruction becomes unfalsifiable; and if attribution lacks an unknown outcome, ranking pressure can force an unjustified actor label.
+
+CyberHunter addresses this integration gap through contracts between modules rather than a monolithic model. The evidence ledger is authoritative for immutable observations and versions. The graph is a queryable analytical projection with typed, scored edges. CTI enrichment is linked, temporally bounded context. Fusion operates on dependency groups and reports conflict. Reconstruction returns ranked subgraphs with alternatives and missing-evidence requests. Attribution conditions on evidence quality and permits abstention. The analyst control plane records acceptance, rejection, edits, and defensive approval. This division provides testable boundaries for RQ1--RQ5 and enables component ablations during evaluation.
+
+% ---- Begin inlined file: tables/frameworks.tex ----
+\begin{table*}[t]
+\centering
+\caption{Framework-level comparison of representative system families; individual implementations may differ}
+\label{tab:frameworks}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Capability} & \textbf{CTI platforms} & \textbf{Provenance systems} & \textbf{SIEM/search} & \textbf{CyberHunter design} \\
+\midrule
+Immutable raw lineage & Implementation-dependent & Strong for system events & Implementation-dependent & Required across all sources \\
+Dependency-aware fusion & Implementation-dependent & Encoded in selected graph relations & Usually rule-specific & Explicit evidence groups \\
+Alternative reconstruction & Not primary & System-dependent & Manual pivots & Ranked, retained subgraphs \\
+Unknown-class attribution & Not primary & Not primary & Not primary & Required abstention outcome \\
+Analyst decision audit & Platform-specific & System-dependent & Often present & Bound to evidence versions \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/frameworks.tex ----
+% ---- End inlined file: sections/03_research_gap.tex ----
+% ---- Begin inlined file: sections/04_proposed_framework.tex ----
+\section{Proposed Framework}
+
+CyberHunter is organized around an evidence lifecycle: acquire, validate, normalize, enrich, group dependencies, correlate, reconstruct, estimate uncertainty, present hypotheses, and record analyst decisions. Each transition consumes and produces explicit objects. An observation is never overwritten; corrections create a new version linked to the superseded item. Derived indicators, entity extractions, relationships, scores, and narratives cite the evidence versions from which they were computed. This makes repeatability a property of the data model rather than a promise in an interface.
+
+For RQ1, the framework uses a minimal canonical evidence item containing an identifier, version, source, collection and event times, time-quality descriptor, integrity status, typed entities, action/outcome semantics, raw-payload reference, sensitivity label, and lineage edges. Source plugins preserve source-specific fields in an extension map rather than forcing lossy conversion. The canonical core supports cross-source joins, whereas the retained raw reference permits later parser correction and evidentiary review. CTI objects are represented as contextual evidence with producer markings, validity intervals, and derivation links.
+
+For RQ2, evidence fusion occurs after dependency grouping. Candidate observations are placed into groups according to shared raw identifiers, derivation paths, feed-copy relations, collection sensors, and near-duplicate content. Reliability, freshness, integrity, and relevance are estimated at the group level. Compatible groups update support for a hypothesis; conflicting groups allocate explicit conflict or trigger analyst adjudication. Fusion output includes the rule, input groups, assumptions, support and counterevidence, uncommitted uncertainty, and sensitivity to removing any single group.
+
+For RQ3, graph reasoning projects canonical evidence into entities and activities connected by observed, derived, and hypothesized edges. Reconstruction begins from an alert, IOC, entity, or analyst hypothesis; expands backwards and forwards; applies temporal and causal constraints; aligns behaviour with ATT\&CK and CTI; retains plausible alternatives; and ranks candidate subgraphs. An explanation is generated only from the selected subgraph and its citations. Missing prerequisites and conflicting paths are first-class outputs, which lets an analyst request targeted collection instead of accepting a forced timeline.
+
+For RQ4, attribution is framed as investigation prioritization under uncertainty. Actor hypotheses are compared using behavioural, infrastructure, temporal, and victimology features, adjusted for source quality, dependency, missingness, and counterevidence. The output is a calibrated distribution over named hypotheses plus unknown or insufficient evidence. This design prevents the model from interpreting a closed candidate list as certainty. It also separates technical similarity from the legal and political judgments required for public attribution.
+
+For RQ5, the operational workflow begins with a falsifiable question and ends with a recorded outcome. Analysts can accept, reject, edit, or defer recommendations; inspect provenance; compare alternative reconstructions; and record negative findings. Any defensive action remains behind authorization controls. The system retains the query, evidence versions, graph snapshot, model and rule versions, response, decision, and audit event so another analyst can reproduce the case state.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig07_attack_reconstruction.pdf}
+\caption{Attack-reconstruction workflow. Temporal and causal pruning, semantic alignment, and alternative retention yield ranked, evidence-cited explanations plus uncertainty views.}
+\label{fig:fig07_attack_reconstruction}
+\end{figure*}
+
+% ---- Begin inlined file: tables/modules.tex ----
+\begin{table*}[t]
+\centering
+\caption{CyberHunter modules, inputs, outputs, and assurance checks}
+\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module} & \textbf{Inputs} & \textbf{Outputs} & \textbf{Key assurance check} \\
+\midrule
+Ingestion & Source records & Validated or quarantined record & Parser and integrity diagnostics \\
+Normalization & Validated record & Canonical evidence version & Raw reference retained \\
+Enrichment & Evidence and context & Versioned context edges & Effective time recorded \\
+Fusion & Dependency groups & Support, conflict, uncertainty & No duplicated independent support \\
+Graph reasoning & Typed graph and seed & Ranked reconstruction & Alternatives and citations retained \\
+Attribution & Feature groups and quality & Calibrated ranking or unknown & Abstention and counterevidence \\
+Analyst control & Recommendations and evidence & Disposition and audit & No autonomous action \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/modules.tex ----
+% ---- End inlined file: sections/04_proposed_framework.tex ----
+% ---- Begin inlined file: sections/05_architecture.tex ----
+\section{CyberHunter Architecture}
+
+\subsection{Evidence plane}
+
+The evidence plane receives records through source-specific plugins. Validation checks schema conformance, required identifiers, payload size, time parseability, and integrity metadata before canonicalization. A rejected record is retained in a quarantine path with parser diagnostics; it does not silently disappear. Accepted items receive immutable identifiers and versions. PostgreSQL is used as the prototype evidence ledger because transactional constraints and normalized metadata suit version and case records; raw payloads may be stored externally so long as their content hash and retrieval reference remain stable.
+
+Normalization converts source fields into UTC event time, time-quality information, typed observables, entities, action/outcome semantics, and extensions. It does not infer causality. For example, a network record may establish that a sensor observed a connection tuple, not that a particular process caused the connection unless host evidence supports that relation. This distinction constrains later graph edge types and prevents semantic overreach.
+
+\subsection{Intelligence and enrichment plane}
+
+The CTI plane accepts structured STIX/TAXII data and controlled extraction from narrative reports. It validates producer markings and timestamps, maps behaviour to ATT\&CK where justified, and creates lifecycle-managed indicator objects. IOC generation records source report, extraction method, confidence, validity interval, and revocation or supersession state. Enrichment never mutates the observed record; it adds contextual objects and edges. This supports later re-evaluation when an indicator expires or a report is corrected.
+
+Context enrichment joins evidence with asset criticality, identity context, vulnerability state, geolocation where policy permits, and case scope. Each enrichment feature has a time basis. A present-day asset label cannot be retroactively applied to an old event without recording the effective-time assumption. These temporal semantics are necessary for reproducible risk estimation.
+
+\subsection{Analytics plane}
+
+Candidate correlation is deliberately separated from confidence assignment. Fast indexes generate candidates using shared observables, entities, temporal windows, and case constraints. Deterministic rules, graph motifs, and probabilistic factors then evaluate each candidate. A stored relationship names its type, rule or model version, supporting and contradicting evidence, time window, score, and explanation. Neo4j is the prototype graph projection; Elasticsearch supports retrieval; Redis supports caching and durable background-job coordination in the containerized development architecture.
+
+The evidence graph distinguishes entities, activities, evidence events, CTI, investigations, cases, and provenance qualifiers. Observed edges are created directly from parsed evidence; derived edges identify the transformation; hypothesis edges remain defeasible and visually distinct. Reconstruction queries can therefore exclude hypotheses when testing causal paths or include them when exploring alternatives. Graph snapshots or deterministic re-projection from versioned evidence are required for case reproducibility.
+
+\subsection{Assistant and governance plane}
+
+The assistant retrieves only evidence available to the requesting case and role, composes a bounded context, and produces an answer with evidence citations. It may summarize a ranked reconstruction, identify conflicts, or propose a next query. It may not assert unsupported facts, conceal missing inputs, or directly invoke containment. Prompt, retrieval set, model version, parameters, response, and analyst disposition are retained subject to data-governance policy and risk-management controls \cite{tabassi2023airmf}.
+
+The prototype deployment separates web, API, worker, and storage services behind a container network and environment-driven credentials. Production deployment still requires organization-specific identity integration, secret management, encryption, backup, tenant isolation, retention, monitoring, and threat modelling. The architecture diagram is therefore a repository-grounded deployment view, not a production accreditation claim.
+
+\subsection{Implementation boundary}
+
+Repository inspection confirms implemented foundations for plugin ingestion, immutable evidence versioning, evidence relationships, evidence-linked detection, graph synchronization, IOC extraction, ATT\&CK mapping, case-aware retrieval, evidence-cited assistant endpoints, background jobs, RBAC, revocable sessions, rate limiting, report generation, search fallback, and audit events. The project exposes these capabilities through versioned FastAPI endpoints and a React analyst console. A fresh invocation of the backend Pytest suite from its declared test directory completed 17 tests successfully in 32.45\,s on 24 July 2026. This evidence supports a limited statement that the exercised interfaces behaved as encoded in the local test environment. It does not validate robustness under adversarial inputs, scalability, graph-reconstruction accuracy, probability calibration, analyst benefit, or deployment security. Those remain evaluation targets.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig05_correlation_pipeline.pdf}
+\caption{Evidence-correlation pipeline. Candidate generation by keys, time, and scope is distinct from rule, motif, and probability-based relationship scoring.}
+\label{fig:fig05_correlation_pipeline}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig06_knowledge_graph_model.pdf}
+\caption{Knowledge-graph model. Evidence, operational entities, threat intelligence, investigations, cases, and provenance qualifiers use typed relations; dashed relations are defeasible hypotheses.}
+\label{fig:fig06_knowledge_graph_model}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig09_deployment_architecture.pdf}
+\caption{Prototype deployment architecture. The service topology reflects the inspected repository; production security hardening remains organization-specific.}
+\label{fig:fig09_deployment_architecture}
+\end{figure*}
+
+% ---- End inlined file: sections/05_architecture.tex ----
+% ---- Begin inlined file: sections/05a_threat_model.tex ----
+\section{Threat Model and Evidentiary Boundaries}
+
+\subsection{Assets, adversaries, and trust assumptions}
+
+The protected assets are raw evidence, evidence versions, lineage, case scope, graph projections, model and rule versions, analyst decisions, credentials, and audit records. CyberHunter considers five adversarial capabilities: an external intruder who can generate or suppress observable activity; a compromised or faulty sensor that can inject, replay, omit, or mis-time records; a malicious or copied CTI source that can poison contextual evidence; an insider who can misuse legitimate case access; and untrusted content that attempts to manipulate an assistant through prompt injection. A compromised database administrator, operating-system administrator, signing authority, or hardware root of trust is outside the prototype's protection boundary. Those actors require independent organizational and platform controls.
+
+The design does not assume that telemetry, CTI, clocks, labels, or model outputs are truthful. It assumes only that authenticated services can create append-only evidence versions, that authorization policy is enforced at each service boundary, and that cryptographic primitives and protected keys are not compromised. Source authenticity and content integrity are separate properties: an authenticated sensor can still emit false data. Similarly, an ATT\&CK mapping or CTI assertion is contextual evidence, not proof of actor identity.
+
+\subsection{Threats and required controls}
+
+% ---- Begin inlined file: tables/threat_model.tex ----
+\begin{table*}[t]
+\centering
+\caption{Threat model, required controls, and current claim boundary}
+\label{tab:threat_model}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Threat} & \textbf{Failure mode} & \textbf{Required control} & \textbf{Current boundary} \\
+\midrule
+Telemetry or CTI poisoning & False, replayed, copied, or stale support & Source and parser versions, digest, quarantine, dependency grouping, expiry, sensitivity analysis & Partly represented; adversarial evaluation pending \\
+Insider or service misuse & Cross-case disclosure or evidence mutation & Least privilege, case scoping, append-only versions, audit, separation of duties, signed export & Interface foundations only \\
+Graph or workload exhaustion & Unbounded expansion, storage, or context & Input quotas, traversal and candidate budgets, timeouts, back-pressure, per-tenant limits & Workload testing pending \\
+Assistant prompt injection & Untrusted evidence controls retrieval, tools, or prose & Treat retrieved text as data, isolate tools, resolve citations, enforce role and case scope, retain prompts and outputs & No robustness claim \\
+Model evasion and false flags & Forced actor label or misleading reconstruction & Counterevidence, explicit unknown, calibration, temporal holdout, adversarial scenarios & Proposed and unevaluated \\
+Unsafe response action & Score triggers containment or public attribution & Human approval, authorization gate, recorded disposition, no autonomous public attribution & Design constraint \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/threat_model.tex ----
+
+Poisoning and evasion tests must vary source compromise, duplicate lineage, clock skew, missing sensors, false-flag features, and adversarial report text. Denial-of-service tests must bound parser work, candidate expansion, graph traversal, retrieval size, and assistant context. Case and tenant isolation must be tested at the API, search, graph, export, and background-job layers rather than inferred from interface-level role checks. Controls listed as required in Table~\ref{tab:threat_model} are design obligations; they are not production accreditations.
+
+\subsection{Chain of custody and forensic scope}
+
+For each acquired object, a defensible export requires a stable evidence identifier and version, source and acquisition context, event and collection times with clock-quality metadata, raw-object reference, content digest, parser and transformation versions, lineage, access history, and an export manifest. Corrections must create a superseding version rather than overwrite the earlier record. Content-addressed storage, protected signing keys, trusted time, retention enforcement, and independent verification are deployment requirements where legal or disciplinary use is contemplated.
+
+These mechanisms improve traceability but do not by themselves establish legal admissibility, sensor truth, or forensic soundness. The current prototype demonstrates selected versioning and audit interfaces; it has not been evaluated as a forensic acquisition tool. CyberHunter must therefore describe outputs as investigation support unless a separately validated collection and custody process establishes stronger claims.
+% ---- End inlined file: sections/05a_threat_model.tex ----
+% ---- Begin inlined file: sections/06_mathematical_formalization.tex ----
+\section{Mathematical Formalization}
+
+Let the immutable evidence universe be \(E=\{e_1,\ldots,e_n\}\). An evidence item records identity, version, source, event and collection time, typed content, quality attributes, raw reference, and lineage:
+\begin{equation}
+e_i=(id_i,v_i,s_i,t_i^{event},t_i^{collect},x_i,q_i,\rho_i,\ell_i).
+\label{eq:evidence}
+\end{equation}
+The acyclic relation \(e_i\prec e_j\) states that \(e_j\) was derived from or supersedes \(e_i\). Evidence items are auditable records, not probability variables; analytical variables are computed from recorded versions.
+
+The analytical graph is
+\begin{equation}
+G=(V,A,\tau_V,\tau_A,\pi),\quad
+\pi:A_{\mathrm{derived}}\rightarrow 2^E ,
+\label{eq:graph}
+\end{equation}
+where \(V\) contains evidence, entity, activity, CTI, investigation, and hypothesis nodes; \(A\) contains directed edges; \(\tau_V\) and \(\tau_A\) assign types; and \(\pi\) resolves every derived edge to its evidence set. Observed, derived, and hypothesized relations occupy disjoint edge types. A reconstruction \(R\) is a connected, temporally admissible subgraph together with citations, alternatives, and missing prerequisites.
+
+Dependence is not assumed to form a clean partition. Define an undirected dependence graph \(H_D=(E,L_D)\), where an edge in \(L_D\) records a plausible shared raw object, derivation path, producer, sensor, or near-duplicate. A conservative grouping map \(g:E\rightarrow\mathcal{D}\) assigns connected components to groups \(D_j\). Hidden dependence may remain, so groups are treated as independent only when an explicit diagnostic supports that decision.
+
+For hypothesis \(h\), let \(r_j,q_j,i_j,f_j\in[0,1]\) denote group relevance, source reliability, integrity, and freshness. Let \(s_j\) and \(c_j\) be normalized support and counter-support with \(s_j+c_j\leq1\). The discount and mass assignment are
+\begin{equation}
+\begin{aligned}
+\alpha_j&=\operatorname{clip}(r_jq_ji_jf_j,0,1),\\
+m_j(\{h\})&=\alpha_js_j,\quad
+m_j(\{\neg h\})=\alpha_jc_j,\\
+m_j(\Theta_h)&=1-\alpha_j(s_j+c_j),
+\end{aligned}
+\label{eq:mass}
+\end{equation}
+where \(\Theta_h=\{h,\neg h\}\) retains uncommitted mass. Combination is written
+\begin{equation}
+M_h=\mathcal{F}\!\left(\{m_j\}_{D_j\in\mathcal{D}_{ind}}\right),
+\label{eq:fusion}
+\end{equation}
+with \(\mathcal{D}_{ind}\) limited to groups judged sufficiently independent. The selected rule, conflict \(K\), grouping diagnostics, and leave-one-group-out sensitivity are reported. High conflict is not normalized away automatically; it produces an abstention or analyst-review outcome \cite{dempster1967probabilities,shafer1976evidence}.
+
+Context enrichment is time indexed:
+\begin{equation}
+C:E\times T\rightarrow X.
+\label{eq:context}
+\end{equation}
+For evidence \(e\) and investigation time \(t\), \(C(e,t)\) returns only features whose effective intervals and sources are recorded. This prevents future knowledge from leaking into historical evaluation. For hypothesis space \(\mathcal{H}\) and impact-outcome space \(\mathcal{I}\), the conditional risk of action \(a\) is the expected loss
+\begin{equation}
+\operatorname{Risk}(a\mid E)=
+\sum_{h\in\mathcal{H}}P(h\mid E)
+\sum_{i\in\mathcal{I}}P(i\mid a,h,E)L(a,h,i),
+\label{eq:risk}
+\end{equation}
+and is meaningful only with defined hypotheses, impact outcomes, loss scale \(L\), calibration evidence, and a decision policy.
+
+For candidate actors \(\mathcal{A}\) plus unknown \(u\), an attribution model estimates
+\begin{equation}
+p(a\mid X,Q,D,M),\quad a\in\mathcal{A}\cup\{u\},
+\label{eq:attribution}
+\end{equation}
+where \(Q,D,M\) encode quality, dependence, and missingness. The selective decision rule is
+\begin{equation}
+\hat a=
+\begin{cases}
+\arg\max_{a\in\mathcal{A}}p(a\mid\cdot),&
+p_{\max}\geq\tau\ \land\ \widehat{err}(p_{\max})\leq\epsilon,\\
+u,&\text{otherwise}.
+\end{cases}
+\label{eq:selective}
+\end{equation}
+Threshold \(\tau\) and error tolerance \(\epsilon\) are frozen on validation data. Feature contribution is explanatory, not causal proof, and the model output cannot establish public attribution.
+
+Reconstruction ranking balances evidence coverage, temporal validity, causal consistency, behavioural alignment, complexity, and conflict:
+\begin{equation}
+\begin{aligned}
+S(R_k)={}&w_1\mathrm{Cov}+w_2\mathrm{Temp}+w_3\mathrm{Cause}\\
+         &+w_4\mathrm{Beh}-w_5\mathrm{Complex}-w_6\mathrm{Conflict}.
+\end{aligned}
+\label{eq:reconstruction}
+\end{equation}
+All component terms are normalized to \([0,1]\); \(w_i\geq0\) and \(\sum_iw_i=1\). Weights and pruning budgets are selected on training scenarios and frozen before holdout evaluation. Reporting each term prevents a scalar rank from being mistaken for an observed fact.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig11_attribution_workflow.pdf}
+\caption{Selective attribution support. Evidence quality, dependence, conflict, and missingness condition a calibrated model that may return a named hypothesis or insufficient evidence.}
+\label{fig:fig11_attribution_workflow}
+\end{figure*}
+% ---- End inlined file: sections/06_mathematical_formalization.tex ----
+% ---- Begin inlined file: sections/07_methodology.tex ----
+\section{Methodology}
+
+The research follows a design-science sequence: problem characterization, requirements derivation, artefact design, prototype implementation, functional verification, controlled analytical evaluation, and analyst-centred assessment. Requirements are grounded in incident-response, evidence-handling, CTI, graph-analysis, uncertainty, and human--AI literature rather than inferred from one product workflow. Each requirement maps to a module, an observable acceptance criterion, and at least one research question.
+
+Four directional hypotheses make the proposed benefits falsifiable. H1 predicts that dependency grouping reduces confidence inflation under duplicated or derived evidence relative to naive independent aggregation. H2 predicts that typed temporal reconstruction improves supported-edge F1 at a fixed candidate budget relative to chronological lists and unconstrained \(k\)-hop expansion. H3 predicts that calibrated unknown-class abstention reduces selective risk on open-set attribution scenarios relative to forced closed-set ranking. H4 predicts that evidence citations and alternative paths reduce unsupported analyst conclusions relative to the same interface without those features. A failure to reject any null hypothesis is reportable and limits the corresponding contribution.
+
+The first evaluation stage is contract testing. It verifies immutable versions, parser behavior, access control, evidence-linked outputs, interface contracts, and selected failure fallbacks. The current 17-test suite covers the functional groups reported in Table~\ref{tab:functional_verification}. It is a starting point rather than a complete security-verification campaign. Property-based and adversarial extensions must cover malformed times, repeated records, parser ambiguity, cyclic lineage attempts, expired or poisoned CTI, conflicting labels, missing graph nodes, prompt injection in retrieved evidence, and retrieval across case or tenant boundaries.
+
+The second stage evaluates analytical validity using public datasets and controlled scenarios. Dataset artefacts are hashed and described in manifests; transformations are scripted; and train, validation, and test partitions are split by scenario or time to reduce event leakage. Ground truth is represented as event and relation labels with provenance to scenario documentation. Because public datasets vary in realism and labeling granularity, conclusions are reported per dataset before any pooled estimate.
+
+The third stage evaluates the end-to-end system under workload. It measures ingestion throughput, evidence commit latency, graph projection lag, query latency, storage growth, recovery from worker failure, and reproducibility of case outputs. Load is defined by record size, source mixture, entity cardinality, graph density, and concurrent analyst queries, not events per second alone. Resource limits and software versions are frozen in the experiment manifest.
+
+The fourth stage is a counterbalanced analyst study. Participants solve matched investigation tasks with a baseline tool view and with CyberHunter evidence citations, graph alternatives, and uncertainty displays. Condition order is randomized; task difficulty is balanced; and analysts receive identical source data. Primary outcomes are correct supported conclusions and time to defensible disposition. Secondary outcomes include unnecessary pivots, missed counterevidence, calibrated self-confidence, workload, explanation use, and override quality. Institutional ethics approval and informed consent are prerequisites when required.
+
+All stages preserve seeds, configurations, code revision, container images, dataset licenses, exclusion decisions, failed runs, and analysis scripts. Hypotheses, primary metrics, and stopping rules should be preregistered or frozen before holdout execution. Confidence intervals and effect sizes accompany point estimates; null and adverse results remain reportable. This procedure makes the research package auditable even when expected benefits are not observed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig10_experimental_workflow.pdf}
+\caption{Reproducible experimental workflow. Frozen artefacts, scenario-based splits, baselines, ablations, calibration assessment, analyst study, and failure logs precede result publication.}
+\label{fig:fig10_experimental_workflow}
+\end{figure*}
+% ---- End inlined file: sections/07_methodology.tex ----
+% ---- Begin inlined file: sections/08_experimental_design.tex ----
+\section{Experimental Design}
+
+\subsection{Datasets and scenarios}
+
+CICIDS2017 provides labeled benign and attack traffic generated in a controlled environment and can support network-flow detection and correlation tests \cite{sharafaldin2018cicids}. UNSW-NB15 supplies a different mixture of normal and synthetic attack traffic with labeled flows \cite{moustafa2015unsw}. Both are aging, synthetic or controlled, and insufficient for host-level causal reconstruction. DARPA Transparent Computing engagement data provides system-level provenance traces and red-team scenarios \cite{darpa2019transparent}. None is treated as a complete SOC surrogate. Network datasets test cross-source normalization and correlation; Transparent Computing tests provenance reconstruction; controlled CyberHunter cases are required for CTI lineage, conflicting evidence, assistant robustness, and analyst decisions.
+
+A dataset manifest records source URL, license, checksum, retrieval date, original schema, transformations, excluded records, label mapping, and known limitations. Scenario/time splits prevent near-duplicate flows from appearing across partitions. Any synthetic augmentation is labeled and evaluated separately. The study does not infer attribution ground truth from malware family or IP ownership; attribution scenarios require documented, controlled candidate features and an explicit unknown class.
+
+\subsection{Baselines and ablations}
+
+Detection baselines comprise source-rule output, a correlation baseline using shared indicators and time windows, and a simple learned classifier appropriate to the selected feature set. Provenance experiments must include implementable contemporary baselines such as KAIROS, FLASH, or R-CAID when their artefacts and data conditions permit, plus a chronological event list and unconstrained \(k\)-hop expansion \cite{cheng2024kairos,rehman2024flash,goyal2024rcaid}. ORTHRUS motivates node-level inspection burden as an additional operational comparator \cite{jiang2025orthrus}. Fusion baselines include maximum source score, naive independent aggregation, and dependency-aware combination. Attribution baselines include uncalibrated multinomial ranking, calibrated ranking, and calibrated ranking with unknown-class abstention.
+
+Ablations remove one design property at a time: raw-lineage links, dependency grouping, freshness, conflict penalties, typed edges, temporal constraints, alternative-path retention, unknown-class abstention, evidence citations, and analyst feedback capture. The full system and ablations use identical splits and candidate-generation budgets. This isolates whether a claimed benefit follows from integration or merely from more retrieved data.
+
+\subsection{Metrics and statistical analysis}
+
+Detection is reported with precision, recall, F1, area under the precision--recall curve, and false positives per unit time; ROC-AUC is supplementary because rare positives can make it optimistic \cite{fawcett2006roc,saito2015precision}. Reconstruction is evaluated with edge and node precision/recall, path coverage, temporal-order accuracy, mean reciprocal rank of the documented scenario, unsupported-edge rate, and the number of nodes and edges an analyst must inspect at a fixed attack-node recall. Provenance completeness measures the fraction of derived claims whose complete source chain can be resolved. Repeated identical runs report instability, since recent cross-system analysis shows that preprocessing, labeling, thresholding, and variance can dominate claimed gains \cite{bilot2025simpler}.
+
+Attribution evaluation uses top-k accuracy only when a supported closed-set label exists, together with log loss, Brier score, expected calibration error, reliability diagrams, selective risk, and coverage at abstention thresholds \cite{brier1950verification}. Unknown-class cases measure whether the model appropriately declines a named actor. System metrics include latency percentiles, throughput, projection lag, storage growth, and recovery time. Analyst outcomes include correctness, time, workload, self-confidence calibration, and evidence-citation error.
+
+Paired analyst outcomes are analysed with a paired parametric or rank-based test selected after distribution checks, plus confidence intervals and an effect size. Mixed-effects models may account for participant and scenario when sample size supports them. Multiple secondary comparisons use a declared correction. Technical experiments are repeated across seeds or workload replicates; bootstrap intervals are used where analytic assumptions are weak. Simple and complexity-matched baselines receive comparable tuning budgets. The analysis plan, preprocessing, labels, thresholds, and exclusions are frozen before holdout testing.
+
+\subsection{Procedure and reproducibility}
+
+The executable sequence is: freeze code and images; verify checksums; provision isolated services; seed reference data; run contract tests; ingest each training partition; fit or select parameters; freeze thresholds; execute holdout scenarios; export immutable result records; run ablations; conduct workload tests; and, after technical stability, run the analyst study. Every run receives an identifier tied to code revision, configuration, dataset manifest, seeds, host resources, start/end time, and failure log.
+
+An independent checker should recompute a sample of evidence hashes, trace derived relationships to source versions, rerun metric scripts, and verify that manuscript tables are generated from the exported result records. Cells without an executed and checked run remain marked not reported. This prevents manual transcription and distinguishes absence of evidence from a zero-valued measurement.
+
+\subsection{Threats to validity}
+
+Internal validity may be threatened by label errors, scenario leakage, implementation asymmetry between baselines, and analyst learning effects. Mitigations include manifest audits, scenario/time splits, shared candidate budgets, counterbalancing, and blinded scoring where feasible. Construct validity is threatened if event similarity is treated as causal reconstruction or if closed-set attribution accuracy is treated as real-world attribution. Separate metric families and unknown-class cases address these risks.
+
+External validity is limited by public-dataset age, synthetic traffic, organizational telemetry differences, and participant background. Results must be bounded to the evaluated sources, workloads, and tasks. Conclusion validity is threatened by small analyst samples, multiple metrics, and unstable rare-event estimates; effect sizes, intervals, preregistered primary outcomes, and transparent null results reduce overclaiming. Reproducibility is threatened by dataset access and evolving dependencies; checksums, container tags, lock files, and archived transformations are required.
+
+% ---- Begin inlined file: tables/datasets.tex ----
+\begin{table*}[t]
+\centering
+\caption{Planned dataset roles and limitations}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dataset} & \textbf{Primary role} & \textbf{Useful labels} & \textbf{Principal limitation} \\
+\midrule
+CICIDS2017 & Network normalization/correlation & Benign and attack traffic/flows & Aging controlled environment; limited host causality \\
+UNSW-NB15 & Cross-dataset network validation & Flow classes and attack categories & Aging synthetic generation and schema differences \\
+DARPA Transparent Computing & Provenance reconstruction & Red-team scenario traces & Large, complex, engagement-specific data \\
+Controlled CyberHunter cases & CTI lineage, conflict, decisions & Known derivations and alternatives & Synthetic; must be reported separately \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/datasets.tex ----
+
+% ---- Begin inlined file: tables/metrics.tex ----
+\begin{table*}[t]
+\centering
+\caption{Evaluation metrics by claim family}
+\label{tab:metrics}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Claim family} & \textbf{Primary metrics} & \textbf{Guardrail metric} & \textbf{Unit} \\
+\midrule
+Detection/correlation & Precision, recall, F1, PR-AUC & False positives per time & Alert or event \\
+Reconstruction & Edge/node F1, path coverage, MRR & Unsupported-edge and inspection burden & Scenario \\
+Provenance & Resolvable lineage completeness & Broken-link count & Derived claim \\
+Attribution support & Brier, log loss, calibration error & Selective risk and unknown recall & Case \\
+Adversarial robustness & Performance and coverage degradation & Attack success and unsafe-action count & Threat scenario \\
+System & p50/p95/p99 latency, throughput & Failure recovery and loss & Run \\
+Analyst utility & Supported correctness and time & Citation error/workload & Participant-task \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/metrics.tex ----
+% ---- End inlined file: sections/08_experimental_design.tex ----
+% ---- Begin inlined file: sections/09_results_framework.tex ----
+\section{Project Functional Verification and Reporting Rules}
+
+The CyberHunter repository was tested from its backend project directory on 24 July 2026 with the declared test scope. Pytest collected 17 tests; all 17 passed in 32.45\,s. The run emitted one dependency deprecation warning concerning the TestClient HTTP library transition, but no test failed. Table~\ref{tab:functional_verification} maps every test group to the project behavior it exercised and to the strongest conclusion that the result can support.
+
+% ---- Begin inlined file: tables/functional_verification.tex ----
+\begin{table*}[t]
+\centering
+\caption{Fresh CyberHunter backend functional-verification result (24 July 2026)}
+\label{tab:functional_verification}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Verification group} & \textbf{Tests} & \textbf{Exercised project behavior} & \textbf{Claim boundary} \\
+\midrule
+Health and readiness & 2 & Liveness and dependency-aware readiness endpoints & Endpoint behavior only \\
+Authentication, sessions, RBAC, and users & 5 & Registration, login, profile, reset, lockout, session revocation, cross-user denial, and administration & Selected API authorization paths; not penetration testing \\
+Cases and immutable evidence & 1 & Case lifecycle, evidence creation and versioning, relationships, observations, investigations, and timeline & Functional state transitions; not forensic admissibility \\
+Ingestion and explainable detection & 2 & Suricata/Sysmon upload, normalization, evidence creation, linked observations, investigation findings, risk, timeline, correlations, and idempotent rerun & Deterministic behavior; not accuracy or calibration \\
+Graph and intelligence & 1 & Case graph synchronization, campaign endpoint, IOC extraction, plugins, ATT\&CK matrix, and assets & Endpoint and projection behavior; not causal reconstruction \\
+Assistant, enterprise, and search fallback & 2 & Evidence citations, explanations, paths, next steps, approval-gated recommendations, Attack DNA, reports, dashboard, and database fallback & Evidence linkage; not analyst benefit or attribution validity \\
+Release artefacts and sample parsers & 3 & Seed idempotence, versioned OpenAPI export, and bundled telemetry parsing & Repeatability of selected release operations \\
+OpenAPI documentation contract & 1 & Documentation coverage for application endpoints & Interface documentation, not semantic correctness \\
+\midrule
+\textbf{Total} & \textbf{17} & \multicolumn{2}{l}{\textbf{17 passed in 32.45\,s; one dependency deprecation warning}} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+% ---- End inlined file: tables/functional_verification.tex ----
+
+The functional result is evidence that the exercised project paths are implemented and behaved as encoded in the local test environment. In particular, it supports project-specific claims about immutable evidence APIs, evidence-linked detection artefacts, graph and intelligence endpoints, assistant citations, human-approval flags, access-control scenarios, search fallback, parser samples, and versioned interface documentation. It does not show that every security requirement is tested, that a real deployment resists an adversary, or that CyberHunter improves an analyst's decisions.
+
+No analytical-accuracy, scalability, calibration, adversarial-robustness, or human-subject results are reported. Such values may be added only from frozen result artefacts after the corresponding procedure has been executed and independently checked. An absent measurement is not a zero and must not be included in an aggregate.
+
+Technical reporting will first state dataset and split, code revision, configuration, candidate budget, and uncertainty interval. Detection results will separate per-source and pooled performance. Reconstruction results will report both coverage and unsupported-edge rate so a larger graph is not mistaken for a better explanation. Calibration results will pair discrimination metrics with reliability and abstention coverage. System performance will state hardware and concurrency. Analyst results will state participant experience, task order, missing data, primary outcome, effect size, and interval.
+
+The functional table is intentionally separate from future efficacy tables. Test counts must not be converted into security coverage percentages. The current result partially supports implementation feasibility for the evidence, graph, intelligence, assistant, and operational foundations, while full answers to RQ2 and RQ4 and performance-oriented answers to RQ1, RQ3, and RQ5 require the planned representation, fusion, reconstruction, attribution, adversarial, workload, and operational evaluations.
+% ---- End inlined file: sections/09_results_framework.tex ----
+% ---- Begin inlined file: sections/10_discussion.tex ----
+\section{Discussion}
+
+CyberHunter's primary design implication is that evidential discipline must precede advanced analytics. Graph search, language-model explanation, and probability estimation can improve an investigation only when their inputs preserve identity, time, integrity, and dependency. This shifts architectural effort toward contracts and provenance. The cost is additional storage, schema governance, and slower ingestion paths; the benefit to be tested is whether later conclusions become more defensible and reproducible.
+
+The framework answers RQ1 provisionally at the design level through a canonical evidence item plus extensible source fields and immutable raw references. The representation avoids a universal event ontology that would erase source semantics, but interoperability still depends on stable entity and action mappings. Evaluation should therefore measure information loss and parser disagreement, not merely schema acceptance.
+
+For RQ2, dependency grouping is more consequential than choosing a sophisticated fusion formula. If copied reports and derived alerts are counted independently, any later belief calculation is mis-specified. Grouping creates its own uncertainty because dependence may be hidden. CyberHunter responds by storing grouping reasons and including sensitivity analyses that remove or merge groups. A high-conflict outcome remains an analytically meaningful result rather than an error to suppress.
+
+For RQ3, ranked subgraphs offer a middle ground between flat timelines and opaque end-to-end models. Typed edges allow observed activity, derived associations, and analyst hypotheses to coexist without becoming equivalent. Alternative retention increases cognitive and computational load; pruning must therefore remain explainable and budgeted. Reconstruction quality cannot be inferred from graph size and must be judged against supported paths, missing prerequisites, and analyst utility.
+
+Recent provenance evaluations make this requirement stricter: high detection scores can coexist with unstable pipelines, coarse attack labels, large investigation graphs, and impractical analyst effort \cite{bilot2025simpler,jiang2025orthrus}. CyberHunter should be rejected as an improvement claim unless it controls preprocessing and tuning budgets, reports variance, and reduces inspection burden at comparable attack-node recall. Architectural breadth is not a substitute for those comparisons.
+
+For RQ4, the explicit unknown outcome changes attribution from forced classification to selective decision support. Calibration and abstention are necessary but insufficient: actor data are non-stationary, strategically deceptive, and affected by collection bias. The proposed feature model should be used to prioritize investigative alternatives. It cannot establish identity, intent, sponsorship, or legal responsibility without evidence and methods beyond the system boundary.
+
+For RQ5, operationalization depends on workflow fit, access control, latency, and the analyst's ability to contest the system. Evidence citations and audit records may improve review while increasing interaction cost. The analyst study must test whether those features reduce unsupported conclusions rather than assume that transparency is automatically useful. Negative findings, rejected hypotheses, and overrides should enter organizational learning without becoming unreviewed training labels.
+
+The architecture also separates claims by maturity. Implemented foundations demonstrate feasibility of the data and service boundaries. Proposed fusion, reconstruction ranking, calibration, and human evaluation remain hypotheses embodied in a design. Publication after implementation should promote claims only when their evidence appears in a versioned result artefact and traceability matrix. This constraint is intentional: a coherent framework can be a research contribution without presenting anticipated effects as observed results.
+% ---- End inlined file: sections/10_discussion.tex ----
+% ---- Begin inlined file: sections/11_limitations.tex ----
+\section{Limitations}
+
+The present work is a journal report on an implemented, functionally tested CyberHunter project, not a completed efficacy study. The repository has 17 passing backend tests, but the planned public-dataset, workload, calibration, ablation, adversarial, and analyst experiments have not been executed. Consequently, the manuscript makes no claim that CyberHunter improves precision, reduces investigation time, reconstructs attacks more accurately, attributes actors correctly, or scales to production volumes.
+
+Canonicalization cannot remove semantic ambiguity. Sensors observe different layers, clocks drift, source schemas evolve, payloads may be incomplete, and adversaries can manipulate telemetry. A raw reference and quality fields make these limitations visible but do not correct them. Dependency grouping may miss covert copying or incorrectly merge independent observations. Fusion outputs must therefore include sensitivity to grouping decisions.
+
+Graph reconstruction is bounded by collection coverage and modelled edge types. An absent edge can mean no activity, no sensor, a parser failure, or aggressive pruning. ATT\&CK alignment provides a useful behavioural vocabulary but does not prove that a specific adversary performed an action. Similarly, CTI can be stale, circular, politically contested, or intentionally deceptive. The framework records these conditions but cannot guarantee intelligence truth.
+
+Probabilistic attribution is especially limited by sparse labels, shifting actor practices, shared tools, false flags, and closed-set bias. Even calibrated historical probabilities may not transfer to a new campaign. The unknown class and abstention thresholds reduce forced labels but do not make public attribution safe. Legal, intelligence, geopolitical, and policy review remain outside CyberHunter.
+
+The deployment view is a prototype topology. Production security properties---including tenant isolation, secrets, key rotation, backup, disaster recovery, software-supply-chain controls, privacy impact, and continuous authorization---require separate assurance. The proposed analyst study may also have limited statistical power and external validity if participants or tasks are not representative. All eventual results must state those bounds.
+
+The evidence model improves auditability but has not been validated for legal chain of custody or forensic acquisition. Content hashes cannot prove that a compromised sensor reported truthfully, and append-only application logic cannot resist a privileged infrastructure administrator without separately protected storage, signing, and time sources. Retrieved evidence can also contain adversarial instructions aimed at an assistant. Prompt isolation, citation enforcement, case scoping, and disabled autonomous actions reduce exposure but remain unevaluated controls.
+% ---- End inlined file: sections/11_limitations.tex ----
+% ---- Begin inlined file: sections/12_future_work.tex ----
+\section{Future Work}
+
+Immediate work is to complete the dependency-group service, conflict-aware fusion API, deterministic graph-snapshot mechanism, ranked reconstruction implementation, and calibrated attribution baseline with unknown-class abstention. Each component should first receive contract, property, adversarial, and failure-recovery tests. The result schema and automated manuscript-table generator should be implemented before holdout experiments begin.
+
+The empirical programme should then execute dataset adapters for CICIDS2017, UNSW-NB15, and Transparent Computing; publish manifests and label mappings; reproduce baselines; and run ablations. A separate scenario suite should introduce duplicated intelligence, clock uncertainty, contradictory evidence, missing sensors, and adversarial CTI so fusion behavior can be examined directly. Workload studies should vary source mixture and graph density, not only event rate.
+
+After technical stability, a preregistered analyst study can examine supported conclusion accuracy, time, counterevidence use, and trust calibration. Longer-term research should investigate privacy-preserving cross-organization evidence exchange, temporal graph models, causal discovery with explicit assumptions, robustness to evidence poisoning, model and prompt version governance, and machine-checkable claim-to-evidence citations. Cross-SOC replication is necessary before general operational recommendations are made.
+% ---- End inlined file: sections/12_future_work.tex ----
+% ---- Begin inlined file: sections/13_conclusion.tex ----
+\section{Conclusion}
+
+CyberHunter implements an evidence-centric path from heterogeneous security records to reviewable investigation artefacts. The project connects plugin ingestion, fingerprinted and versioned evidence, observations, investigations, cases, graph and intelligence projections, evidence-cited assistance, and analyst-governed defensive recommendations through versioned APIs and durable audit records. Its contribution is a repository-grounded integration and claim-to-evidence discipline, not a new fusion theory, graph-learning method, or demonstrated improvement over contemporary provenance systems.
+
+The fresh functional run establishes that all 17 exercised backend tests passed in 32.45\,s and verifies selected authentication, authorization, evidence, ingestion, detection, graph, intelligence, assistant, search-fallback, parser, seed, health, and OpenAPI behaviors. This makes the manuscript a project-specific design, implementation, and functional-verification paper. The broader performance questions remain open until the stated baseline, ablation, calibration, adversarial, workload, and analyst evaluations are executed. CyberHunter should therefore be read as an implemented and auditable investigation platform whose analytical efficacy is still to be established, not as a validated autonomous threat-hunting or attribution system.
+% ---- End inlined file: sections/13_conclusion.tex ----
+\appendices
+% ---- Begin inlined file: appendix/claims_and_limitations.tex ----
+\section{Claims and Limitations}
+The current package supports architecture and prototype-foundation claims only. Detection, reconstruction, attribution, scalability, and analyst-benefit claims remain unreported until the frozen protocol is executed. A claim may be promoted only when a versioned result artefact is independently checked and linked in the traceability matrix.
+% ---- End inlined file: appendix/claims_and_limitations.tex ----
+% ---- Begin inlined file: appendix/evaluation_protocol.tex ----
+\section{Evaluation Protocol Summary}
+Freeze code, containers, configuration, seeds, and dataset manifests; use scenario- or time-based splits; execute declared baselines and ablations; export immutable raw results and failure logs; independently regenerate tables; and report intervals, null results, exclusions, and validity threats.
+% ---- End inlined file: appendix/evaluation_protocol.tex ----
+% ---- Begin inlined file: appendix/implementation_evidence.tex ----
+\section{Implementation Evidence}
+Repository inspection identified authentication and RBAC, ingestion, immutable evidence versioning, evidence-linked detections, graph synchronization, IOC extraction, ATT\&CK mapping, retrieval, assistant, background-job, audit, deployment, and versioned-interface foundations. On 24 July 2026, 17 backend tests passed in 32.45\,s under the declared backend test scope. This is reproducible functional verification of exercised interfaces, not efficacy evidence.
+% ---- End inlined file: appendix/implementation_evidence.tex ----
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\title{CyberHunter: An Auditable Evidence-Centric Platform for AI-Assisted Threat Hunting---Design, Implementation, and Functional Verification}
+\author{Darshan Raut and Jayshri Dhande%
+\thanks{The authors are with the Department of Artificial Intelligence and Data Science, Faculty of Engineering and Technology, Datta Meghe Institute of Higher Education \& Research (DU), Sawangi (Meghe), Wardha 442001, Maharashtra, India. Corresponding author: Darshan Raut (e-mail: daraut4118@gmail.com).}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Security investigations combine telemetry, alerts, threat intelligence, case notes, and analyst hypotheses whose provenance is often fragmented across tools. This paper presents the design, implementation, and functional verification of CyberHunter, an evidence-centric investigation platform built as a FastAPI and React application with PostgreSQL as the authoritative ledger and Redis, Neo4j, and Elasticsearch as operational or derived services. The implemented project provides plugin-based ingestion for Sysmon, Zeek, Suricata, Windows event, and generic JSON/CSV records; immutable evidence versioning; evidence-linked observations and investigations; deterministic triage; graph projection; IOC extraction and ATT\&CK mapping; case-aware retrieval; audit events; and an assistant whose recommendations cite evidence and require human approval. A fresh local verification on 24 July 2026 executed 17 backend tests, all of which passed in 32.45\,s. The tests cover health, authentication and session controls, RBAC, case and evidence APIs, ingestion, evidence-linked detection, graph and intelligence endpoints, assistant citations, enterprise search fallback, parser samples, seed idempotence, and the versioned OpenAPI contract. These results establish functional behavior of the exercised interfaces, not detection accuracy, calibrated attribution, scalability, adversarial robustness, or analyst benefit. The journal contribution is therefore a repository-grounded platform architecture, an auditable claim-to-evidence design, a cybersecurity threat model, and a falsifiable protocol for the remaining analytical and human evaluation.
+\end{abstract}
+\begin{IEEEkeywords}
+security investigation platform, AI-assisted threat hunting, cyber evidence, data provenance, cyber threat intelligence, knowledge graphs, functional verification, human-in-the-loop security
+\end{IEEEkeywords}
+\input{sections/01_introduction.tex}
+\input{sections/02_related_work.tex}
+\input{sections/03_research_gap.tex}
+\input{sections/04_proposed_framework.tex}
+\input{sections/05_architecture.tex}
+\input{sections/05a_threat_model.tex}
+\input{sections/06_mathematical_formalization.tex}
+\input{sections/07_methodology.tex}
+\input{sections/08_experimental_design.tex}
+\input{sections/09_results_framework.tex}
+\input{sections/10_discussion.tex}
+\input{sections/11_limitations.tex}
+\input{sections/12_future_work.tex}
+\input{sections/13_conclusion.tex}
+\appendices
+\input{appendix/claims_and_limitations.tex}
+\input{appendix/evaluation_protocol.tex}
+\input{appendix/implementation_evidence.tex}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

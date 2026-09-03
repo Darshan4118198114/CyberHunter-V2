@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4F6D85"/></marker></defs>
+<rect width="1200" height="700" fill="#F7FAFC"/>
+<text x="50" y="52" font-family="Arial" font-size="26" font-weight="700" fill="#16324F">Threat intelligence and IOC generation pipeline</text>
+<text x="50" y="79" font-family="Arial" font-size="14" fill="#52677B">Structured and unstructured intelligence enter a controlled enrichment path</text>
+<line x1="215" y1="165.0" x2="270" y2="235.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="204.5" y="180.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="242.5" y="193.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">structured</text>
+<line x1="215" y1="295.0" x2="270" y2="235.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="204.5" y="245.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="242.5" y="258.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">unstructured</text>
+<line x1="430" y1="235.0" x2="485" y2="235.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="419.5" y="215.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="457.5" y="228.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">canonical text</text>
+<line x1="645" y1="235.0" x2="700" y2="165.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="634.5" y="180.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="672.5" y="193.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">behavior</text>
+<line x1="645" y1="235.0" x2="700" y2="295.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="634.5" y="245.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="672.5" y="258.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">indicator</text>
+<line x1="870" y1="165.0" x2="930" y2="235.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="862.0" y="180.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="900.0" y="193.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">techniques</text>
+<line x1="870" y1="295.0" x2="930" y2="235.0" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="862.0" y="245.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="900.0" y="258.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">confidence</text>
+<line x1="1025.0" y1="275" x2="1025.0" y2="365" stroke="#4F6D85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="987.0" y="300.0" width="76" height="18" rx="8" fill="#F7FAFC"/>
+<text x="1025.0" y="313.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#52677B">lifecycle</text>
+<rect x="55" y="130" width="160" height="70" rx="13" fill="#DDEBFA" stroke="#244E70" stroke-width="1.6"/>
+<text x="135.0" y="161.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">STIX/TAXII and</text>
+<text x="135.0" y="179.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">trusted feeds</text>
+<rect x="55" y="260" width="160" height="70" rx="13" fill="#EAF0F4" stroke="#244E70" stroke-width="1.6"/>
+<text x="135.0" y="291.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Analyst and</text>
+<text x="135.0" y="309.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">incident reports</text>
+<rect x="270" y="195" width="160" height="80" rx="13" fill="#DDF4F2" stroke="#244E70" stroke-width="1.6"/>
+<text x="350.0" y="231.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Parse, validate,</text>
+<text x="350.0" y="249.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and label source</text>
+<rect x="485" y="195" width="160" height="80" rx="13" fill="#ECE5FA" stroke="#244E70" stroke-width="1.6"/>
+<text x="565.0" y="222.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Extract IOCs,</text>
+<text x="565.0" y="240.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">entities, and</text>
+<text x="565.0" y="258.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">TTPs</text>
+<rect x="700" y="130" width="170" height="70" rx="13" fill="#FFF1D6" stroke="#244E70" stroke-width="1.6"/>
+<text x="785.0" y="161.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Map ATT&amp;CK</text>
+<text x="785.0" y="179.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">techniques</text>
+<rect x="700" y="260" width="170" height="70" rx="13" fill="#E2F2E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="785.0" y="291.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Score reliability</text>
+<text x="785.0" y="309.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and freshness</text>
+<rect x="930" y="195" width="190" height="80" rx="13" fill="#D9E2EC" stroke="#244E70" stroke-width="1.6"/>
+<text x="1025.0" y="231.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Versioned IOC objects</text>
+<text x="1025.0" y="249.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">and evidence links</text>
+<rect x="930" y="365" width="190" height="70" rx="13" fill="#F9E3E8" stroke="#244E70" stroke-width="1.6"/>
+<text x="1025.0" y="396.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">Expire, revoke, or</text>
+<text x="1025.0" y="414.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="600" fill="#16324F">supersede</text>
+<text x="50" y="675" font-family="Arial" font-size="11" fill="#52677B">Indicator generation is evidence-linked and lifecycle-managed; it is not an irreversible blacklist action.</text>
+</svg>

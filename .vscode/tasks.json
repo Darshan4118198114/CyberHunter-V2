@@ -1,0 +1,95 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CYBERHUNTER: Run Platform",
+      "type": "shell",
+      "command": "docker compose up --build -d",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Stop Platform",
+      "type": "shell",
+      "command": "docker compose down",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Restart Platform",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "CYBERHUNTER: Stop Platform",
+        "CYBERHUNTER: Run Platform"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Show Containers",
+      "type": "shell",
+      "command": "docker compose ps",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Seed Development Data",
+      "type": "shell",
+      "command": "docker compose --profile seed run --rm seed",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Backend Tests",
+      "type": "shell",
+      "command": "docker compose exec -T api pytest",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Export OpenAPI",
+      "type": "shell",
+      "command": "docker compose exec -T api cyberhunter-export-openapi",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CYBERHUNTER: Frontend Build",
+      "type": "shell",
+      "command": "docker compose build web",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

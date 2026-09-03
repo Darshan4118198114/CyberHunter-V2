@@ -1,0 +1,13 @@
+\section{Project Functional Verification and Reporting Rules}
+
+The CyberHunter repository was tested from its backend project directory on 24 July 2026 with the declared test scope. Pytest collected 17 tests; all 17 passed in 32.45\,s. The run emitted one dependency deprecation warning concerning the TestClient HTTP library transition, but no test failed. Table~\ref{tab:functional_verification} maps every test group to the project behavior it exercised and to the strongest conclusion that the result can support.
+
+\input{tables/functional_verification.tex}
+
+The functional result is evidence that the exercised project paths are implemented and behaved as encoded in the local test environment. In particular, it supports project-specific claims about immutable evidence APIs, evidence-linked detection artefacts, graph and intelligence endpoints, assistant citations, human-approval flags, access-control scenarios, search fallback, parser samples, and versioned interface documentation. It does not show that every security requirement is tested, that a real deployment resists an adversary, or that CyberHunter improves an analyst's decisions.
+
+No analytical-accuracy, scalability, calibration, adversarial-robustness, or human-subject results are reported. Such values may be added only from frozen result artefacts after the corresponding procedure has been executed and independently checked. An absent measurement is not a zero and must not be included in an aggregate.
+
+Technical reporting will first state dataset and split, code revision, configuration, candidate budget, and uncertainty interval. Detection results will separate per-source and pooled performance. Reconstruction results will report both coverage and unsupported-edge rate so a larger graph is not mistaken for a better explanation. Calibration results will pair discrimination metrics with reliability and abstention coverage. System performance will state hardware and concurrency. Analyst results will state participant experience, task order, missing data, primary outcome, effect size, and interval.
+
+The functional table is intentionally separate from future efficacy tables. Test counts must not be converted into security coverage percentages. The current result partially supports implementation feasibility for the evidence, graph, intelligence, assistant, and operational foundations, while full answers to RQ2 and RQ4 and performance-oriented answers to RQ1, RQ3, and RQ5 require the planned representation, fusion, reconstruction, attribution, adversarial, workload, and operational evaluations.

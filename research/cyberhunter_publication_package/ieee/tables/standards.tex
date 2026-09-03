@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Threat-intelligence and operational standards mapping}
+\label{tab:standards}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Standard / guidance} & \textbf{CyberHunter use} & \textbf{Preserved metadata} & \textbf{Control} \\
+\midrule
+STIX 2.1 & CTI object representation & IDs, markings, validity, relationships & Imported as contextual evidence \\
+TAXII 2.1 & Collection exchange & Collection and transport context & Source and retrieval audit \\
+MITRE ATT\&CK & Behaviour vocabulary & Technique mapping and version & Mapping remains inferential \\
+RFC 9424 & IOC lifecycle reasoning & Freshness, expected utility, revocation & No irreversible blacklist action \\
+NIST SP 800-61r3 & Incident workflow alignment & Case decisions and improvement & Human authorization retained \\
+\bottomrule
+\end{tabularx}
+\end{table*}

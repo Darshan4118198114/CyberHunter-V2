@@ -1,0 +1,22 @@
+\section{Proposed Framework}
+
+CyberHunter is organized around an evidence lifecycle: acquire, validate, normalize, enrich, group dependencies, correlate, reconstruct, estimate uncertainty, present hypotheses, and record analyst decisions. Each transition consumes and produces explicit objects. An observation is never overwritten; corrections create a new version linked to the superseded item. Derived indicators, entity extractions, relationships, scores, and narratives cite the evidence versions from which they were computed. This makes repeatability a property of the data model rather than a promise in an interface.
+
+For RQ1, the framework uses a minimal canonical evidence item containing an identifier, version, source, collection and event times, time-quality descriptor, integrity status, typed entities, action/outcome semantics, raw-payload reference, sensitivity label, and lineage edges. Source plugins preserve source-specific fields in an extension map rather than forcing lossy conversion. The canonical core supports cross-source joins, whereas the retained raw reference permits later parser correction and evidentiary review. CTI objects are represented as contextual evidence with producer markings, validity intervals, and derivation links.
+
+For RQ2, evidence fusion occurs after dependency grouping. Candidate observations are placed into groups according to shared raw identifiers, derivation paths, feed-copy relations, collection sensors, and near-duplicate content. Reliability, freshness, integrity, and relevance are estimated at the group level. Compatible groups update support for a hypothesis; conflicting groups allocate explicit conflict or trigger analyst adjudication. Fusion output includes the rule, input groups, assumptions, support and counterevidence, uncommitted uncertainty, and sensitivity to removing any single group.
+
+For RQ3, graph reasoning projects canonical evidence into entities and activities connected by observed, derived, and hypothesized edges. Reconstruction begins from an alert, IOC, entity, or analyst hypothesis; expands backwards and forwards; applies temporal and causal constraints; aligns behaviour with ATT\&CK and CTI; retains plausible alternatives; and ranks candidate subgraphs. An explanation is generated only from the selected subgraph and its citations. Missing prerequisites and conflicting paths are first-class outputs, which lets an analyst request targeted collection instead of accepting a forced timeline.
+
+For RQ4, attribution is framed as investigation prioritization under uncertainty. Actor hypotheses are compared using behavioural, infrastructure, temporal, and victimology features, adjusted for source quality, dependency, missingness, and counterevidence. The output is a calibrated distribution over named hypotheses plus unknown or insufficient evidence. This design prevents the model from interpreting a closed candidate list as certainty. It also separates technical similarity from the legal and political judgments required for public attribution.
+
+For RQ5, the operational workflow begins with a falsifiable question and ends with a recorded outcome. Analysts can accept, reject, edit, or defer recommendations; inspect provenance; compare alternative reconstructions; and record negative findings. Any defensive action remains behind authorization controls. The system retains the query, evidence versions, graph snapshot, model and rule versions, response, decision, and audit event so another analyst can reproduce the case state.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig07_attack_reconstruction.pdf}
+\caption{Attack-reconstruction workflow. Temporal and causal pruning, semantic alignment, and alternative retention yield ranked, evidence-cited explanations plus uncertainty views.}
+\label{fig:fig07_attack_reconstruction}
+\end{figure*}
+
+\input{tables/modules.tex}

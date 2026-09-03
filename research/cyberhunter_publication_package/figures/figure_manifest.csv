@@ -1,0 +1,13 @@
+slug,title,coverage
+fig01_overall_architecture,"CyberHunter evidence-centric architecture","overall architecture; framework modules"
+fig02_evidence_fusion_workflow,"Cyber evidence fusion workflow","evidence acquisition; enrichment; fusion"
+fig03_threat_intelligence_pipeline,"Threat intelligence and IOC generation pipeline","threat intelligence pipeline; IOC generation"
+fig04_normalization_workflow,"Evidence normalization workflow","evidence normalization workflow"
+fig05_correlation_pipeline,"Evidence correlation pipeline","evidence correlation pipeline"
+fig06_knowledge_graph_model,"CyberHunter knowledge graph model","knowledge graph model"
+fig07_attack_reconstruction,"Attack reconstruction workflow","attack reconstruction; graph reasoning"
+fig08_hunting_lifecycle,"Evidence-centric threat hunting lifecycle","threat hunting lifecycle; analyst decision workflow"
+fig09_deployment_architecture,"System deployment architecture","system deployment architecture"
+fig10_experimental_workflow,"Reproducible experimental workflow","experimental workflow; research methodology"
+fig11_attribution_workflow,"Probabilistic attribution support","threat attribution workflow"
+fig12_execution_pipeline,"System execution and analyst decision pipeline","system execution pipeline"

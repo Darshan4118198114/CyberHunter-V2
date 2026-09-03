@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Fresh CyberHunter backend functional-verification result (24 July 2026)}
+\label{tab:functional_verification}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Verification group} & \textbf{Tests} & \textbf{Exercised project behavior} & \textbf{Claim boundary} \\
+\midrule
+Health and readiness & 2 & Liveness and dependency-aware readiness endpoints & Endpoint behavior only \\
+Authentication, sessions, RBAC, and users & 5 & Registration, login, profile, reset, lockout, session revocation, cross-user denial, and administration & Selected API authorization paths; not penetration testing \\
+Cases and immutable evidence & 1 & Case lifecycle, evidence creation and versioning, relationships, observations, investigations, and timeline & Functional state transitions; not forensic admissibility \\
+Ingestion and explainable detection & 2 & Suricata/Sysmon upload, normalization, evidence creation, linked observations, investigation findings, risk, timeline, correlations, and idempotent rerun & Deterministic behavior; not accuracy or calibration \\
+Graph and intelligence & 1 & Case graph synchronization, campaign endpoint, IOC extraction, plugins, ATT\&CK matrix, and assets & Endpoint and projection behavior; not causal reconstruction \\
+Assistant, enterprise, and search fallback & 2 & Evidence citations, explanations, paths, next steps, approval-gated recommendations, Attack DNA, reports, dashboard, and database fallback & Evidence linkage; not analyst benefit or attribution validity \\
+Release artefacts and sample parsers & 3 & Seed idempotence, versioned OpenAPI export, and bundled telemetry parsing & Repeatability of selected release operations \\
+OpenAPI documentation contract & 1 & Documentation coverage for application endpoints & Interface documentation, not semantic correctness \\
+\midrule
+\textbf{Total} & \textbf{17} & \multicolumn{2}{l}{\textbf{17 passed in 32.45\,s; one dependency deprecation warning}} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

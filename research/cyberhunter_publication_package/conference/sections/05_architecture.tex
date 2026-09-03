@@ -1,0 +1,28 @@
+\section{CyberHunter Architecture}
+
+\subsection{Evidence plane}
+
+The evidence plane receives records through source-specific plugins. Validation checks schema conformance, required identifiers, payload size, time parseability, and integrity metadata before canonicalization. A rejected record is retained in a quarantine path with parser diagnostics; it does not silently disappear. Accepted items receive immutable identifiers and versions. PostgreSQL is used as the prototype evidence ledger because transactional constraints and normalized metadata suit version and case records; raw payloads may be stored externally so long as their content hash and retrieval reference remain stable.
+
+\subsection{Intelligence and enrichment plane}
+
+The CTI plane accepts structured STIX/TAXII data and controlled extraction from narrative reports. It validates producer markings and timestamps, maps behaviour to ATT\&CK where justified, and creates lifecycle-managed indicator objects. IOC generation records source report, extraction method, confidence, validity interval, and revocation or supersession state. Enrichment never mutates the observed record; it adds contextual objects and edges. This supports later re-evaluation when an indicator expires or a report is corrected.
+
+\subsection{Analytics plane}
+
+Candidate correlation is deliberately separated from confidence assignment. Fast indexes generate candidates using shared observables, entities, temporal windows, and case constraints. Deterministic rules, graph motifs, and probabilistic factors then evaluate each candidate. A stored relationship names its type, rule or model version, supporting and contradicting evidence, time window, score, and explanation. Neo4j is the prototype graph projection; Elasticsearch supports retrieval; Redis supports caching and durable background-job coordination in the containerized development architecture.
+
+\subsection{Assistant and governance plane}
+
+The assistant retrieves only evidence available to the requesting case and role, composes a bounded context, and produces an answer with evidence citations. It may summarize a ranked reconstruction, identify conflicts, or propose a next query. It may not assert unsupported facts, conceal missing inputs, or directly invoke containment. Prompt, retrieval set, model version, parameters, response, and analyst disposition are retained subject to data-governance policy and risk-management controls \cite{tabassi2023airmf}.
+
+\subsection{Implementation boundary}
+
+Repository inspection confirms implemented foundations for plugin ingestion, evidence versioning, evidence-linked detections, graph synchronization, IOC extraction, case-aware retrieval, assistant endpoints, background jobs, and audit events. Sixteen repository tests passed under the corrected project-root invocation on 14 July 2026. This evidence supports a limited statement that the tested interfaces behaved as encoded in that environment. It does not validate robustness under adversarial inputs, scalability, graph-reconstruction accuracy, probability calibration, user benefit, or deployment security. Those remain evaluation targets.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig06_knowledge_graph_model.pdf}
+\caption{Knowledge-graph model. Evidence, operational entities, threat intelligence, investigations, cases, and provenance qualifiers use typed relations; dashed relations are defeasible hypotheses.}
+\label{fig:fig06_knowledge_graph_model}
+\end{figure*}

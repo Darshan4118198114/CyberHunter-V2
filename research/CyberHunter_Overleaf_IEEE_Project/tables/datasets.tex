@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Planned dataset roles and limitations}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dataset} & \textbf{Primary role} & \textbf{Useful labels} & \textbf{Principal limitation} \\
+\midrule
+CICIDS2017 & Network normalization/correlation & Benign and attack traffic/flows & Aging controlled environment; limited host causality \\
+UNSW-NB15 & Cross-dataset network validation & Flow classes and attack categories & Aging synthetic generation and schema differences \\
+DARPA Transparent Computing & Provenance reconstruction & Red-team scenario traces & Large, complex, engagement-specific data \\
+Controlled CyberHunter cases & CTI lineage, conflict, decisions & Known derivations and alternatives & Synthetic; must be reported separately \\
+\bottomrule
+\end{tabularx}
+\end{table*}

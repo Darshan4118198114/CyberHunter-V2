@@ -1,0 +1,46 @@
+\section{Mathematical Formalization}
+
+Let the immutable evidence universe be E = \{e\(_1\),\ldots{},e\(_n\)\}. Each evidence item is a tuple containing identity, version, source, event and collection time, typed content, quality attributes, raw reference, and lineage. The lineage relation \(\prec\) is acyclic: e\(_i\) \(\prec\) e\(_j\) means that e\(_j\) was derived from or supersedes e\(_i\). Evidence versions are not probabilistic variables by themselves; they are auditable records from which analytical variables are constructed.
+
+The analytical graph is G = (V, A, \(\tau\)\(_V\), \(\tau\)\(_A\), \(\pi\)), where V contains evidence, entity, activity, CTI, investigation, and hypothesis nodes; A contains directed typed edges; \(\tau\)\(_V\) and \(\tau\)\(_A\) map nodes and edges to types; and \(\pi\) maps each derived node or edge to its provenance set in E. Observed and inferred relations occupy disjoint edge subtypes. A reconstruction R is a connected, temporally consistent subgraph of G together with its evidence citations and missing prerequisites.
+
+To limit dependence inflation, define a grouping function d:E\(\rightarrow\)D that assigns evidence to dependency groups using lineage, shared collection, duplication, or derivation indicators. For hypothesis h and group D\(_j\), a support mass m\(_j\) is computed from relevance r\(_j\), source reliability q\(_j\), integrity i\(_j\), freshness f\(_j\), and a conflict-aware feature transform. Items within one group may refine the group assessment but do not multiply independent support. Classical mass combination is permitted only after this independence check; when high conflict persists, CyberHunter reports conflict and routes the case for adjudication rather than normalizing it away \cite{dempster1967probabilities,shafer1976evidence}.
+
+Context enrichment is a time-indexed mapping C:E\(\times\)T\(\rightarrow\)X. For evidence e at investigation time t, C(e,t) returns features whose effective intervals and sources are recorded. This prevents future knowledge from leaking into historical evaluation. A risk estimate for asset a and hypothesis h is defined as expected loss rather than a universal severity score: Risk(a,h|E) = P(h|E) \(\times\) P(impact|a,h,E) \(\times\) L(a,h), with each probability accompanied by calibration evidence and an abstention policy.
+
+For a candidate actor set A* augmented with unknown u, attribution support computes P(a|X,Q,D,M) for a\(\in\)A*\(\cup\)\{u\}, where X is the feature matrix, Q contains reliability and freshness, D contains dependency and conflict information, and M contains missingness indicators. A model may be multinomial logistic regression, calibrated gradient boosting, or a Bayesian factor model, but selection must be determined experimentally. The decision layer returns ranked hypotheses only if calibration and coverage conditions hold; otherwise u is preferred. Feature contribution is explanatory, not causal proof.
+
+\begin{equation}
+e_i=(id_i,v_i,s_i,t_i^{event},t_i^{collect},x_i,q_i,\rho_i,\ell_i)
+\label{eq:evidence}
+\end{equation}
+
+\begin{equation}
+G=(V,A,\tau_V,\tau_A,\pi),\quad \pi:A_{derived}\rightarrow 2^E
+\label{eq:graph}
+\end{equation}
+
+\begin{equation}
+M_h=\mathcal{F}\left(\{m_j(h;r_j,q_j,i_j,f_j)\}_{D_j\in D}\right)
+\label{eq:fusion}
+\end{equation}
+
+\begin{equation}
+C:E\times T\rightarrow X
+\label{eq:context}
+\end{equation}
+
+\begin{equation}
+\operatorname{Risk}(a,h\mid E)=P(h\mid E)P(I\mid a,h,E)L(a,h)
+\label{eq:risk}
+\end{equation}
+
+\begin{equation}
+P(a\mid X,Q,D,M),\quad a\in\mathcal{A}\cup\{u\}
+\label{eq:attribution}
+\end{equation}
+
+\begin{equation}
+S(R_k)=w_1\mathrm{Cov}+w_2\mathrm{Temp}+w_3\mathrm{Cause}+w_4\mathrm{Beh}-w_5\mathrm{Complex}-w_6\mathrm{Conflict}
+\label{eq:reconstruction}
+\end{equation}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Evaluation metrics by claim family}
+\label{tab:metrics}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Claim family} & \textbf{Primary metrics} & \textbf{Guardrail metric} & \textbf{Unit} \\
+\midrule
+Detection/correlation & Precision, recall, F1, PR-AUC & False positives per time & Alert or event \\
+Reconstruction & Edge/node F1, path coverage, MRR & Unsupported-edge and inspection burden & Scenario \\
+Provenance & Resolvable lineage completeness & Broken-link count & Derived claim \\
+Attribution support & Brier, log loss, calibration error & Selective risk and unknown recall & Case \\
+Adversarial robustness & Performance and coverage degradation & Attack success and unsafe-action count & Threat scenario \\
+System & p50/p95/p99 latency, throughput & Failure recovery and loss & Run \\
+Analyst utility & Supported correctness and time & Citation error/workload & Participant-task \\
+\bottomrule
+\end{tabularx}
+\end{table*}

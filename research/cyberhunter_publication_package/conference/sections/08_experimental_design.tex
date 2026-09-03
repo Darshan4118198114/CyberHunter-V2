@@ -1,0 +1,25 @@
+\section{Experimental Design}
+
+\subsection{Datasets and scenarios}
+
+CICIDS2017 provides labeled benign and attack traffic generated in a controlled environment and is suitable for network-flow detection and correlation studies \cite{sharafaldin2018cicids}. UNSW-NB15 supplies a distinct mixture of normal and synthetic attack traffic with labeled flows \cite{moustafa2015unsw}. DARPA Transparent Computing engagement data provides system-level provenance traces and red-team scenarios suitable for causal reconstruction experiments \cite{darpa2019transparent}. None is treated as a complete SOC surrogate. CICIDS2017 and UNSW-NB15 emphasize network behavior; Transparent Computing emphasizes provenance; local synthetic cases are required to exercise CTI lineage, analyst decisions, and conflicting evidence.
+
+\subsection{Baselines and ablations}
+
+Detection baselines comprise source-rule output, a correlation baseline using shared indicators and time windows, and a learned classifier appropriate to the selected feature set. Reconstruction baselines comprise chronological event lists, unconstrained k-hop expansion, and a provenance or dependency-graph method implementable from published descriptions. Fusion baselines include maximum source score, naive independent aggregation, and a dependency-aware method. Attribution baselines include uncalibrated multinomial ranking, calibrated ranking, and calibrated ranking with unknown-class abstention.
+
+\subsection{Metrics and statistical analysis}
+
+Detection is reported with precision, recall, F1, area under the precision--recall curve, and false positives per unit time; ROC-AUC is supplementary because rare positives can make it optimistic \cite{fawcett2006roc,saito2015precision}. Reconstruction is evaluated with edge and node precision/recall, path coverage, temporal-order accuracy, mean reciprocal rank of the documented scenario, and unsupported-edge rate. Provenance completeness measures the fraction of derived claims whose complete source chain can be resolved.
+
+\subsection{Procedure and reproducibility}
+
+The executable sequence is: freeze code and images; verify checksums; provision isolated services; seed reference data; run contract tests; ingest each training partition; fit or select parameters; freeze thresholds; execute holdout scenarios; export immutable result records; run ablations; conduct workload tests; and, after technical stability, run the analyst study. Every run receives an identifier tied to code revision, configuration, dataset manifest, seeds, host resources, start/end time, and failure log.
+
+\subsection{Threats to validity}
+
+Internal validity may be threatened by label errors, scenario leakage, implementation asymmetry between baselines, and analyst learning effects. Mitigations include manifest audits, scenario/time splits, shared candidate budgets, counterbalancing, and blinded scoring where feasible. Construct validity is threatened if event similarity is treated as causal reconstruction or if closed-set attribution accuracy is treated as real-world attribution. Separate metric families and unknown-class cases address these risks.
+
+\input{tables/datasets.tex}
+
+\input{tables/metrics.tex}
