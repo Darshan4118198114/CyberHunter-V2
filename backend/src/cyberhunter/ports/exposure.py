@@ -11,6 +11,7 @@ Classifies socket bindings into precise operational reachability tiers:
 from __future__ import annotations
 
 import ipaddress
+
 from cyberhunter.domain.enums import ExposureLevel
 
 

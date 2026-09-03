@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime, timedelta
-from typing import Any
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -19,12 +18,9 @@ from cyberhunter.core.errors import DomainError
 from cyberhunter.domain.enums import (
     BaselineStatus,
     ExposureLevel,
-    PortAlertType,
-    PortEventType,
     PortProtocol,
     PortState,
     RiskLevel,
-    Severity,
 )
 from cyberhunter.infrastructure.models import (
     Host,
@@ -43,7 +39,7 @@ from cyberhunter.ports.collector import (
 )
 from cyberhunter.ports.exposure import classify_exposure
 from cyberhunter.ports.risk import RiskEngine
-from cyberhunter.ports.service_mapper import ProcessServiceMapper
+from cyberhunter.ports.service_mapper import ProcessServiceMapper, ServiceIdentity
 from cyberhunter.schemas.ports import (
     PortBaselineCreate,
     PortOverviewMetrics,
@@ -285,7 +281,7 @@ class PortService:
         baseline_rules = self._load_baseline_rules(host)
 
         # Identify all services
-        service_map = {}
+        service_map: dict[tuple[PortProtocol, str, int], ServiceIdentity] = {}
         for sock in sockets:
             svc = self.service_mapper.identify_service(
                 protocol=sock.protocol,
@@ -308,14 +304,14 @@ class PortService:
         # Initial Auto-Baseline: If host has zero prior baselines and setting enabled, seed them
         if not baseline_rules and self.settings.port_monitor_auto_baseline_initial_scan and not previous_observations:
             for sock in sockets:
-                svc = service_map.get((sock.protocol, sock.address, sock.port))
+                svc_lookup = service_map.get((sock.protocol, sock.address, sock.port))
                 auto_rule = PortBaseline(
                     host_id=host.id,
                     protocol=sock.protocol,
                     port=sock.port,
                     address_pattern=sock.address,
                     process_name_pattern=sock.process_name if sock.process_name != "UNKNOWN" else "*",
-                    service_name=svc.service_name if svc else "UNKNOWN",
+                    service_name=svc_lookup.service_name if svc_lookup else "UNKNOWN",
                     is_allowed=True,
                     description="Automatically approved during initial host enrollment",
                     created_by_id=actor.id if actor else None,

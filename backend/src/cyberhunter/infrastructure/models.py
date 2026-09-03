@@ -42,7 +42,6 @@ from cyberhunter.domain.enums import (
 )
 
 
-
 class Base(DeclarativeBase):
     pass
 

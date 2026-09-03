@@ -7,16 +7,13 @@ cooldowns and state deduplication to prevent notification flooding.
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from uuid import UUID
 
 from cyberhunter.domain.enums import (
-    BaselineStatus,
-    ExposureLevel,
     PortAlertType,
     PortEventType,
     PortProtocol,
-    RiskLevel,
     Severity,
 )
 from cyberhunter.ports.baseline import PortChangeEvent

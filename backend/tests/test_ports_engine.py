@@ -4,15 +4,12 @@ from cyberhunter.domain.enums import (
     BaselineStatus,
     ExposureLevel,
     PortAlertType,
-    PortEventType,
     PortProtocol,
     PortState,
     RiskLevel,
     ServiceConfidence,
-    Severity,
 )
 from cyberhunter.ports.alerts import AlertDeduplicator
-from cyberhunter.ports.baseline import BaselineEngine, BaselineRule
 from cyberhunter.ports.collector import (
     DiscoveredSocket,
     _deduplicate_sockets,

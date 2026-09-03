@@ -12,12 +12,12 @@ import fnmatch
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
-from uuid import UUID
 
 from cyberhunter.domain.enums import (
     BaselineStatus,
     PortEventType,
     PortProtocol,
+    ServiceConfidence,
     Severity,
 )
 from cyberhunter.ports.collector import DiscoveredSocket
@@ -117,7 +117,7 @@ class BaselineEngine:
         for key, sock in current_by_key.items():
             service = service_map.get((sock.protocol, sock.address, sock.port)) or ServiceIdentity(
                 service_name=sock.process_name,
-                confidence=sock.process_name != "UNKNOWN",
+                confidence=ServiceConfidence.probable if sock.process_name != "UNKNOWN" else ServiceConfidence.unknown,
             )
             baseline_status = self.evaluate_socket(sock, service, baselines)
 

@@ -54,7 +54,7 @@ def get_local_ip_addresses() -> list[str]:
             sockaddr = info[4]
             ip = sockaddr[0]
             if ip:
-                addresses.add(ip)
+                addresses.add(str(ip))
     except Exception:
         pass
     return sorted(addresses)
@@ -191,7 +191,6 @@ class LinuxPortMonitor(BasePortMonitor):
         ipv4: bool = True,
         ipv6: bool = True,
     ) -> list[DiscoveredSocket]:
-        results: list[DiscoveredSocket] = []
         # Try ss first (standard on modern Linux)
         ss_results = self._discover_via_ss(tcp, udp, ipv4, ipv6)
         if ss_results:
@@ -286,7 +285,7 @@ class LinuxPortMonitor(BasePortMonitor):
             if not os.path.exists(filepath):
                 continue
             try:
-                with open(filepath, "r", encoding="utf-8") as f:
+                with open(filepath, encoding="utf-8") as f:
                     lines = f.readlines()[1:]
                 for line in lines:
                     parts = line.strip().split()
@@ -570,7 +569,7 @@ def _find_pid_by_inode(inode: str) -> tuple[int | None, str]:
                         comm_file = os.path.join("/proc", pid_entry, "comm")
                         proc_name = "UNKNOWN"
                         if os.path.exists(comm_file):
-                            with open(comm_file, "r", encoding="utf-8") as cf:
+                            with open(comm_file, encoding="utf-8") as cf:
                                 proc_name = cf.read().strip()
                         return pid, proc_name
             except (PermissionError, FileNotFoundError, OSError):

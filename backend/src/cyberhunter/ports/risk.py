@@ -7,6 +7,7 @@ human-readable rationales for every risk factor.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
 from cyberhunter.domain.enums import (
     BaselineStatus,
     ExposureLevel,

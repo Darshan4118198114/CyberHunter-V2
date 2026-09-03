@@ -4,7 +4,8 @@ import time
 from uuid import UUID
 
 from redis import Redis
-from redis.exceptions import ConnectionError as RedisConnectionError, RedisError, TimeoutError as RedisTimeoutError
+from redis.exceptions import ConnectionError as RedisConnectionError
+from redis.exceptions import TimeoutError as RedisTimeoutError
 
 from cyberhunter.core.config import get_settings
 from cyberhunter.core.logging import configure_logging

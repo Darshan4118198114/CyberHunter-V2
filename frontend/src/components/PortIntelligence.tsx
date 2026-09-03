@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
   CheckCircle2,
-  Cpu,
   Globe,
   Lock,
   Plus,
@@ -34,9 +33,6 @@ import { SeverityBadge } from "./Badge";
 import type {
   BaselineStatus,
   ExposureLevel,
-  PortAlertRecord,
-  PortBaselineRecord,
-  PortEventRecord,
   PortObservationRecord,
   PortProtocol,
   RiskLevel

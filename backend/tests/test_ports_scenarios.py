@@ -3,12 +3,10 @@
 from sqlalchemy.orm import Session
 
 from cyberhunter.domain.enums import (
-    BaselineStatus,
     PortEventType,
     PortProtocol,
     PortState,
     RiskLevel,
-    Severity,
 )
 from cyberhunter.ports.collector import DiscoveredSocket, HostInfo
 from cyberhunter.services.port_service import PortService

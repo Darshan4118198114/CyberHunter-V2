@@ -3,7 +3,7 @@
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from cyberhunter.domain.enums import PortProtocol, UserRole
+from cyberhunter.domain.enums import UserRole
 from cyberhunter.services.user_service import UserService
 
 from .conftest import auth_headers
