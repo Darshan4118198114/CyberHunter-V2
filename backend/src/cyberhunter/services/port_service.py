@@ -444,6 +444,41 @@ class PortService:
 
         self.db.commit()
 
+        # Bridge newly generated port alerts into live SecurityEvent pipeline (fault-isolated)
+        if generated_alerts:
+            try:
+                from cyberhunter.domain.enums import DataEnvironment, TelemetrySource
+                from cyberhunter.schemas.soc import LiveTelemetryEventItem
+                from cyberhunter.services.security_event_service import SecurityEventService
+
+                live_items = [
+                    LiveTelemetryEventItem(
+                        source_type=TelemetrySource.endpoint_telemetry,
+                        detection_source="port-intelligence-engine",
+                        environment=DataEnvironment.live,
+                        dest_ip=a.event.address if a.event else None,
+                        dest_port=a.event.port if a.event else None,
+                        protocol=a.event.protocol.value if a.event else None,
+                        hostname=host.hostname,
+                        process_name=a.event.process_name if a.event else None,
+                        summary=f"{a.title}: {a.description}"[:500],
+                        event_type=a.alert_type.value,
+                        raw={
+                            "alert_type": a.alert_type.value,
+                            "severity": a.severity.value,
+                            "port": a.event.port if a.event else None,
+                            "process": a.event.process_name if a.event else None,
+                        },
+                    )
+                    for a in generated_alerts
+                ]
+                SecurityEventService(self.db).ingest_events(
+                    live_items, environment=DataEnvironment.live, actor=actor
+                )
+                self.db.commit()
+            except Exception:
+                logger.exception("port_alert_security_event_bridge_failed")
+
         # Query all current active ports for return
         active_ports = list(
             self.db.scalars(

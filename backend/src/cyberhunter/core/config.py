@@ -57,6 +57,21 @@ class Settings(BaseSettings):
     port_monitor_alerting: bool = True
     port_monitor_alert_cooldown_seconds: int = Field(default=3600, ge=10, le=604800)
     port_monitor_auto_baseline_initial_scan: bool = True
+    auto_detect_on_ingestion: bool = True
+    abuseipdb_api_key: SecretStr | None = None
+    virustotal_api_key: SecretStr | None = None
+    otx_api_key: SecretStr | None = None
+    misp_url: str | None = None
+    misp_api_key: SecretStr | None = None
+    opencti_url: str | None = None
+    opencti_api_key: SecretStr | None = None
+    ti_cache_ttl_seconds: int = Field(default=3600, ge=60, le=604800)
+    ti_request_timeout_seconds: float = Field(default=5.0, ge=1.0, le=30.0)
+    firewall_webhook_url: str | None = None
+    firewall_api_token: SecretStr | None = None
+    edr_webhook_url: str | None = None
+    edr_api_token: SecretStr | None = None
+    notification_webhook_url: str | None = None
 
 
     @field_validator("cors_origins", mode="before")

@@ -2,18 +2,28 @@ import { FormEvent, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Activity,
   Bot,
   Briefcase,
+  Clock,
+  Crosshair,
   Database,
-  GitBranch,
+  FileCheck2,
   FilePlus2,
+  GitBranch,
+  GitFork,
+  Globe,
   Grid3X3,
-  Settings2,
+  LayoutDashboard,
+  Lock,
   Network,
   Radio,
-  UploadCloud,
+  Scale,
   Search,
+  Settings2,
   Shield,
+  ShieldAlert,
+  UploadCloud,
   UserCog
 } from "lucide-react";
 
@@ -70,6 +80,14 @@ import {
 import { SeverityBadge, StatusBadge } from "../components/Badge";
 import { InvestigationInsights } from "../components/InvestigationInsights";
 import { PortIntelligence } from "../components/PortIntelligence";
+import { CommandCentreView } from "../components/soc/CommandCentreView";
+import { ForensicsWorkspaceView } from "../components/soc/ForensicsWorkspaceView";
+import { IncidentsAndResponseView } from "../components/soc/IncidentsAndResponseView";
+import { LiveAttackMonitorView } from "../components/soc/LiveAttackMonitorView";
+import { ThreatHuntingView } from "../components/soc/ThreatHuntingView";
+import { ThreatIntelCentreView } from "../components/soc/ThreatIntelCentreView";
+import { TimelineGraphAttributionView } from "../components/soc/TimelineGraphAttributionView";
+import type { StreamStatusState } from "../hooks/useSocStream";
 import { useAuthStore } from "../store/auth";
 import type {
   CaseRecord,
@@ -98,13 +116,27 @@ const telemetrySources: TelemetrySource[] = [
   "zeek",
   "suricata",
   "windows_event_log",
+  "linux_auth",
+  "firewall",
+  "dns",
+  "endpoint_telemetry",
   "generic_json",
   "generic_csv"
 ];
-const telemetryFormats: TelemetryFormat[] = ["json", "jsonl", "csv", "zeek_tsv"];
+const telemetryFormats: TelemetryFormat[] = ["json", "jsonl", "csv", "zeek_tsv", "syslog"];
 const iocTypes: IOCType[] = ["ip", "hash", "url", "email", "registry", "service", "domain"];
 
 type View =
+  | "command-centre"
+  | "live-attacks"
+  | "intel"
+  | "hunting"
+  | "timeline"
+  | "attack-graph"
+  | "attribution"
+  | "incidents"
+  | "response"
+  | "forensics"
   | "cases"
   | "evidence"
   | "ingestion"
@@ -118,61 +150,112 @@ type View =
   | "admin";
 
 const viewDetails: Record<View, { title: string; description: string }> = {
+  "command-centre": {
+    title: "SOC Command Centre",
+    description:
+      "Real-time security posture, active incidents, proactive threat chains, and collector pipeline health."
+  },
+  "live-attacks": {
+    title: "Live Attack Monitoring",
+    description:
+      "Continuously updated security event telemetry with classification, MITRE ATT&CK mapping, risk breakdown, and drill-down."
+  },
+  intel: {
+    title: "Threat Intelligence & MITRE ATT&CK",
+    description:
+      "Multi-provider IOC reputation enrichment (AbuseIPDB, VirusTotal, OTX, MISP, OpenCTI), freshness tracking, and ATT&CK coverage."
+  },
+  hunting: {
+    title: "Threat Hunting Workspace",
+    description:
+      "Structured multi-field hunting across IPs, domains, hashes, users, hosts, processes, and reusable saved queries."
+  },
+  timeline: {
+    title: "Attack Timeline",
+    description:
+      "Chronological incident reconstruction across network, authentication, endpoint, port, and defensive response streams."
+  },
+  "attack-graph": {
+    title: "Interactive Attack Graph",
+    description:
+      "Evidence-derived relationship graph linking source/destination IPs, hosts, users, processes, domains, and MITRE techniques."
+  },
+  attribution: {
+    title: "Probabilistic Attribution Engine",
+    description:
+      "Evidence-based threat cluster probability assessment with supporting/contradictory evidence and explicit uncertainty."
+  },
+  incidents: {
+    title: "Incident Management",
+    description:
+      "Enterprise incident lifecycle tracking with severity, assignment, correlated events, analyst notes, and resolution."
+  },
+  response: {
+    title: "Automated Response Centre",
+    description:
+      "Approval-gated defensive containment, firewall/EDR webhook execution, rollback, audit trail, and emergency stop."
+  },
+  forensics: {
+    title: "Forensic Evidence Workspace",
+    description:
+      "Cryptographic SHA-256 integrity verification, chain-of-custody provenance, audit access counts, and exportable reports."
+  },
   cases: {
-    title: "Investigation cases",
+    title: "Investigation Cases",
     description: "Create, assign, review, and close evidence-backed investigations."
   },
   evidence: {
-    title: "Evidence ledger",
+    title: "Evidence Ledger",
     description: "Search immutable records, inspect lineage, create versions, and connect related evidence."
   },
   ingestion: {
-    title: "Telemetry ingestion",
+    title: "Telemetry Ingestion",
     description: "Validate and process supported collector data through the durable ingestion pipeline."
   },
   ports: {
     title: "Port Intelligence Engine",
     description: "Continuous host attack surface monitoring, reachability, process mapping, and risk scoring."
   },
-
   workspace: {
-    title: "Detection workspace",
-    description: "Run explainable detection, review risk, correlate evidence, and reconstruct the timeline."
+    title: "Case Detection Insights",
+    description: "Run explainable detection, review risk, correlate evidence, and reconstruct the case timeline."
   },
   assistant: {
-    title: "Investigation assistant",
+    title: "Investigation Assistant",
     description: "Generate evidence-cited summaries, paths, defensive recommendations, and reports."
   },
   graph: {
-    title: "Threat hunting graph",
-    description: "Explore case entities and relationships, synchronize knowledge, and group campaigns."
+    title: "Case Knowledge Graph",
+    description: "Explore case entities and relationships, synchronize Neo4j knowledge, and group campaigns."
   },
   intelligence: {
-    title: "Threat intelligence",
-    description: "Extract indicators, map MITRE ATT&CK coverage, and identify affected assets."
+    title: "Case IOC & MITRE Matrix",
+    description: "Extract case indicators, map MITRE ATT&CK coverage, and identify affected assets."
   },
   enterprise: {
-    title: "Enterprise operations",
+    title: "Enterprise Operations",
     description: "Inspect role metrics, advanced search, plugins, indexing, and safe runtime configuration."
   },
   profile: {
-    title: "Analyst profile",
+    title: "Analyst Profile",
     description: "Manage your identity and review active authenticated sessions."
   },
   admin: {
-    title: "Access administration",
+    title: "Access Administration",
     description: "Create users, assign roles, and restore locked analyst accounts."
   }
 };
 
-export function DashboardPage() {
+export function DashboardPage({ stream }: { stream: StreamStatusState }) {
   const user = useAuthStore((state) => state.user);
   const setUser = useAuthStore((state) => state.setUser);
-  const [view, setView] = useState<View>("cases");
+  const [view, setView] = useState<View>("command-centre");
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const [selectedEvidenceId, setSelectedEvidenceId] = useState<string | null>(null);
+  const [selectedIncidentId, setSelectedIncidentId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const canWrite = Boolean(user && user.role !== "viewer");
+  const isResponder = Boolean(user && (user.role === "admin" || user.role === "analyst"));
 
   const casesQuery = useQuery({ queryKey: ["cases"], queryFn: listCases });
   const usersQuery = useQuery({
@@ -215,56 +298,128 @@ export function DashboardPage() {
   }
 
   return (
-    <div className="cyber-dashboard-layout">
-      <aside className="cyber-sidebar" aria-label="Workspace modules">
-        <p className="cyber-sidebar-heading">Investigation modules</p>
-        <nav className="cyber-nav" aria-label="Primary workspace navigation">
-          <NavButton active={view === "cases"} label="Cases" icon={<Briefcase size={16} />} onClick={() => setView("cases")} />
-          <NavButton active={view === "evidence"} label="Evidence" icon={<Search size={16} />} onClick={() => setView("evidence")} />
-          <NavButton active={view === "ingestion"} label="Ingestion" icon={<UploadCloud size={16} />} onClick={() => setView("ingestion")} />
-          <NavButton active={view === "ports"} label="Ports" icon={<Radio size={16} />} onClick={() => setView("ports")} />
-          <NavButton active={view === "workspace"} label="Workspace" icon={<GitBranch size={16} />} onClick={() => setView("workspace")} />
-          <NavButton active={view === "assistant"} label="Assistant" icon={<Bot size={16} />} onClick={() => setView("assistant")} />
-          <NavButton active={view === "graph"} label="Graph" icon={<Database size={16} />} onClick={() => setView("graph")} />
-          <NavButton active={view === "intelligence"} label="Intel" icon={<Grid3X3 size={16} />} onClick={() => setView("intelligence")} />
-          <NavButton active={view === "enterprise"} label="Enterprise" icon={<Settings2 size={16} />} onClick={() => setView("enterprise")} />
-          <NavButton active={view === "profile"} label="Profile" icon={<Shield size={16} />} onClick={() => setView("profile")} />
+    <div className="soc-layout">
+      <aside className="soc-sidebar" aria-label="SOC navigation modules">
+        <p className="soc-nav-group-label">SOC Operations</p>
+        <nav className="space-y-0.5" aria-label="SOC primary navigation">
+          <NavButton active={view === "command-centre"} label="Command Centre" icon={<LayoutDashboard size={15} />} onClick={() => setView("command-centre")} />
+          <NavButton active={view === "live-attacks"} label="Live Attacks" icon={<Activity size={15} />} onClick={() => setView("live-attacks")} />
+          <NavButton active={view === "incidents"} label="Incidents" icon={<ShieldAlert size={15} />} onClick={() => setView("incidents")} />
+          <NavButton active={view === "response"} label="Response Centre" icon={<Lock size={15} />} onClick={() => setView("response")} />
+        </nav>
+
+        <p className="soc-nav-group-label mt-2">Hunt &amp; Intelligence</p>
+        <nav className="space-y-0.5" aria-label="Hunting and intelligence navigation">
+          <NavButton active={view === "hunting"} label="Threat Hunting" icon={<Crosshair size={15} />} onClick={() => setView("hunting")} />
+          <NavButton active={view === "intel"} label="Intel & MITRE" icon={<Globe size={15} />} onClick={() => setView("intel")} />
+          <NavButton active={view === "timeline"} label="Attack Timeline" icon={<Clock size={15} />} onClick={() => setView("timeline")} />
+          <NavButton active={view === "attack-graph"} label="Attack Graph" icon={<GitFork size={15} />} onClick={() => setView("attack-graph")} />
+          <NavButton active={view === "attribution"} label="Attribution" icon={<Scale size={15} />} onClick={() => setView("attribution")} />
+        </nav>
+
+        <p className="soc-nav-group-label mt-2">Forensics &amp; Cases</p>
+        <nav className="space-y-0.5" aria-label="Forensics and case management navigation">
+          <NavButton active={view === "forensics"} label="Forensics" icon={<FileCheck2 size={15} />} onClick={() => setView("forensics")} />
+          <NavButton active={view === "ports"} label="Port Monitor" icon={<Radio size={15} />} onClick={() => setView("ports")} />
+          <NavButton active={view === "ingestion"} label="Telemetry Ingest" icon={<UploadCloud size={15} />} onClick={() => setView("ingestion")} />
+          <NavButton active={view === "cases"} label="Cases" icon={<Briefcase size={15} />} onClick={() => setView("cases")} />
+          <NavButton active={view === "evidence"} label="Evidence Ledger" icon={<Search size={15} />} onClick={() => setView("evidence")} />
+          <NavButton active={view === "workspace"} label="Case Insights" icon={<GitBranch size={15} />} onClick={() => setView("workspace")} />
+          <NavButton active={view === "assistant"} label="Assistant" icon={<Bot size={15} />} onClick={() => setView("assistant")} />
+          <NavButton active={view === "graph"} label="Case Graph" icon={<Database size={15} />} onClick={() => setView("graph")} />
+          <NavButton active={view === "intelligence"} label="Case IOCs" icon={<Grid3X3 size={15} />} onClick={() => setView("intelligence")} />
+        </nav>
+
+        <p className="soc-nav-group-label mt-2">System</p>
+        <nav className="space-y-0.5" aria-label="Platform administration navigation">
+          <NavButton active={view === "enterprise"} label="Enterprise Ops" icon={<Settings2 size={15} />} onClick={() => setView("enterprise")} />
+          <NavButton active={view === "profile"} label="Profile" icon={<Shield size={15} />} onClick={() => setView("profile")} />
           {user?.role === "admin" ? (
-            <NavButton active={view === "admin"} label="Admin" icon={<UserCog size={16} />} onClick={() => setView("admin")} />
+            <NavButton active={view === "admin"} label="Access Admin" icon={<UserCog size={15} />} onClick={() => setView("admin")} />
           ) : null}
         </nav>
-        <div className="cyber-sidebar-context">
-          <p className="cyber-eyebrow">Active investigation</p>
-          <strong>{activeCase?.title ?? "No case selected"}</strong>
-          <span>{casesQuery.data?.length ?? 0} cases available</span>
+
+        <div className="mt-3 rounded border border-line bg-panel p-2.5 text-xs">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Active Case Scope</p>
+          <p className="mt-1 truncate font-semibold text-slate-100">{activeCase?.title ?? "None selected"}</p>
+          <p className="mt-0.5 text-[11px] text-slate-400">{casesQuery.data?.length ?? 0} total cases</p>
         </div>
       </aside>
 
-      <section className="cyber-workspace-content space-y-5" aria-labelledby="workspace-view-title">
-        <header className="cyber-view-heading">
-          <p className="cyber-eyebrow">Analyst workspace / {view}</p>
-          <h2 id="workspace-view-title" className="cyber-view-title">{viewDetails[view].title}</h2>
-          <p className="cyber-view-description">{viewDetails[view].description}</p>
+      <section className="min-w-0 space-y-4" aria-labelledby="workspace-view-title">
+        <header className="soc-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-cyan-400">
+              SOC Module / {view}
+            </p>
+            <h2 id="workspace-view-title" className="text-base font-bold text-slate-100">
+              {viewDetails[view].title}
+            </h2>
+            <p className="text-xs text-slate-400">{viewDetails[view].description}</p>
+          </div>
         </header>
 
       {message ? (
-        <p
-          className="rounded border border-line bg-white px-4 py-3 text-sm text-zinc-700"
+        <div
+          className="flex items-center justify-between rounded border border-cyan-800/60 bg-cyan-950/30 px-4 py-2.5 text-xs text-cyan-100"
           role="status"
         >
-          {message}
+          <span>{message}</span>
+          <button type="button" onClick={() => setMessage(null)} className="ml-3 text-cyan-300 hover:text-white">
+            Dismiss
+          </button>
+        </div>
+      ) : null}
+
+      {casesQuery.isError ? (
+        <p className="rounded border border-red-700/60 bg-red-950/50 px-4 py-3 text-xs text-red-300" role="alert">
+          {errorMessage(casesQuery.error)}
         </p>
       ) : null}
 
-      {casesQuery.isLoading ? (
-        <p className="rounded border border-line bg-white px-4 py-3 text-sm text-zinc-600">
-          Loading investigation data...
-        </p>
+      {view === "command-centre" ? (
+        <CommandCentreView
+          stream={stream}
+          onNavigate={(v) => setView(v as View)}
+          onSelectIncident={(id) => setSelectedIncidentId(id)}
+        />
       ) : null}
-      {casesQuery.isError ? (
-        <p className="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-alert" role="alert">
-          {errorMessage(casesQuery.error)}
-        </p>
+
+      {view === "live-attacks" ? (
+        <LiveAttackMonitorView
+          canWrite={canWrite}
+          onNotify={setMessage}
+          onError={reportError}
+        />
+      ) : null}
+
+      {view === "intel" ? <ThreatIntelCentreView onError={reportError} /> : null}
+
+      {view === "hunting" ? (
+        <ThreatHuntingView canWrite={canWrite} onNotify={setMessage} onError={reportError} />
+      ) : null}
+
+      {view === "timeline" || view === "attack-graph" || view === "attribution" ? (
+        <TimelineGraphAttributionView
+          mode={view === "attack-graph" ? "graph" : view}
+          activeCaseId={activeCase?.id ?? null}
+        />
+      ) : null}
+
+      {view === "incidents" || view === "response" ? (
+        <IncidentsAndResponseView
+          mode={view}
+          selectedIncidentId={selectedIncidentId}
+          onSelectIncident={setSelectedIncidentId}
+          canWrite={canWrite}
+          isResponder={isResponder}
+          onNotify={setMessage}
+          onError={reportError}
+        />
+      ) : null}
+
+      {view === "forensics" ? (
+        <ForensicsWorkspaceView activeCaseId={activeCase?.id ?? null} onError={reportError} />
       ) : null}
 
       {view === "cases" ? (
@@ -346,8 +501,8 @@ export function DashboardPage() {
       ) : null}
 
       {["workspace", "assistant", "graph", "intelligence"].includes(view) && !activeCase ? (
-        <p className="rounded border border-line bg-white p-6 text-sm text-zinc-600">
-          Create or select a case before opening this workspace.
+        <p className="rounded border border-line bg-surface p-6 text-xs text-slate-400">
+          Create or select a case in the Cases module before opening this case-scoped view.
         </p>
       ) : null}
       </section>
@@ -370,11 +525,13 @@ function NavButton({
     <button
       type="button"
       onClick={onClick}
-      className={`cyber-nav-button ${active ? "cyber-nav-button-active" : ""}`}
+      className={`soc-nav-btn ${active ? "soc-nav-btn-active" : ""}`}
       aria-pressed={active}
     >
-      {icon}
-      {label}
+      <span className="flex items-center gap-2">
+        {icon}
+        <span>{label}</span>
+      </span>
     </button>
   );
 }

@@ -4,11 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#f1f7f8",
-        panel: "#121c24",
-        line: "#24313b",
-        signal: "#2fe6b8",
-        alert: "#ff7885"
+        ink: "#e2e8f0",
+        muted: "#8b9bb4",
+        panel: "#141a24",
+        surface: "#0e131b",
+        "surface-alt": "#18202c",
+        line: "#232e3f",
+        signal: "#06b6d4",
+        accent: "#3b82f6",
+        alert: "#ef4444"
       }
     }
   },

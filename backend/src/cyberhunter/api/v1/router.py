@@ -14,6 +14,8 @@ from cyberhunter.api.v1.endpoints import (
     intelligence,
     ports,
     search,
+    soc,
+    stream,
     users,
 )
 
@@ -32,4 +34,6 @@ api_router.include_router(assistant.router, prefix="/assistant", tags=["assistan
 api_router.include_router(search.router, prefix="/search", tags=["search"])
 api_router.include_router(enterprise.router, prefix="/enterprise", tags=["enterprise"])
 api_router.include_router(ports.router, prefix="/ports", tags=["ports"])
+api_router.include_router(soc.router, prefix="/soc", tags=["soc"])
+api_router.include_router(stream.router, prefix="/stream", tags=["stream"])
 

@@ -7,9 +7,12 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from cyberhunter.core.config import get_settings
 from cyberhunter.core.errors import DomainError
+from cyberhunter.core.realtime import event_bus
 from cyberhunter.domain.enums import (
     CaseStatus,
+    DataEnvironment,
     EvidenceKind,
     EvidenceStatus,
     IngestionStatus,
@@ -18,9 +21,17 @@ from cyberhunter.domain.enums import (
     TelemetrySource,
 )
 from cyberhunter.infrastructure.database import SessionLocal
-from cyberhunter.infrastructure.models import Case, Evidence, TelemetryIngestion, User
+from cyberhunter.infrastructure.models import (
+    Case,
+    Evidence,
+    TelemetryIngestion,
+    TelemetrySourceHealth,
+    User,
+)
 from cyberhunter.ingestion.contracts import NormalizedTelemetry
 from cyberhunter.ingestion.registry import parser_registry
+from cyberhunter.schemas.soc import LiveTelemetryEventItem
+from cyberhunter.services.security_event_service import SecurityEventService
 
 logger = logging.getLogger(__name__)
 
@@ -103,6 +114,7 @@ class IngestionService:
         errors: list[dict[str, str | int]] = []
         accepted = 0
         fingerprints: set[str] = set()
+        normalized_items: list[tuple[NormalizedTelemetry, Evidence]] = []
         for raw in raw_records:
             try:
                 normalized = parser.normalize(raw)
@@ -117,7 +129,8 @@ class IngestionService:
                     )
                     continue
                 fingerprints.add(fingerprint)
-                self._create_evidence(ingestion, normalized, raw.line_number, fingerprint)
+                evidence = self._create_evidence(ingestion, normalized, raw.line_number, fingerprint)
+                normalized_items.append((normalized, evidence))
                 accepted += 1
             except Exception:
                 logger.exception(
@@ -140,7 +153,72 @@ class IngestionService:
         ingestion.status = IngestionStatus.completed if accepted else IngestionStatus.failed
         ingestion.payload = None
         self.db.flush()
+
+        # Downstream proactive detection & real-time telemetry emission (fault-isolated)
+        if accepted and get_settings().auto_detect_on_ingestion:
+            try:
+                live_items = [
+                    self._to_live_event(ingestion, norm) for norm, _ in normalized_items
+                ]
+                created_events, _, _, latency_ms = SecurityEventService(self.db).ingest_events(
+                    live_items,
+                    case_id=ingestion.case_id,
+                    environment=DataEnvironment.live,
+                )
+                for (_, ev), sec_ev in zip(normalized_items, created_events, strict=False):
+                    sec_ev.evidence_id = ev.id
+                event_bus.publish(
+                    "ingestion.completed",
+                    {
+                        "ingestion_id": str(ingestion.id),
+                        "source_type": ingestion.source_type.value,
+                        "accepted_records": accepted,
+                        "security_events_created": len(created_events),
+                        "latency_ms": latency_ms,
+                    },
+                )
+            except Exception:
+                logger.exception(
+                    "downstream_detection_pipeline_failed",
+                    extra={"ingestion_id": str(ingestion.id)},
+                )
+                health = self.db.get(TelemetrySourceHealth, ingestion.source_type.value)
+                if health is not None:
+                    health.error_count += 1
+                    health.status = "degraded"
+                    health.last_error = "Downstream detection pipeline error"
         return ingestion
+
+    def _to_live_event(
+        self, ingestion: TelemetryIngestion, normalized: NormalizedTelemetry
+    ) -> LiveTelemetryEventItem:
+        obs = normalized.observables
+        src_port = int(obs["src_port"]) if str(obs.get("src_port", "")).isdigit() else None
+        dest_port = int(obs["dest_port"]) if str(obs.get("dest_port", "")).isdigit() else None
+        bytes_out = int(obs["bytes_out"]) if str(obs.get("bytes_out", "")).isdigit() else (
+            int(obs["bytes"]) if str(obs.get("bytes", "")).isdigit() else None
+        )
+        return LiveTelemetryEventItem(
+            source_type=ingestion.source_type,
+            detection_source=f"{ingestion.source_type.value}-ingestion",
+            environment=DataEnvironment.live,
+            timestamp=normalized.timestamp,
+            src_ip=obs.get("src_ip") or None,
+            dest_ip=obs.get("dest_ip") or None,
+            src_port=src_port,
+            dest_port=dest_port,
+            protocol=obs.get("protocol") or None,
+            hostname=obs.get("host") or None,
+            username=obs.get("user") or None,
+            process_name=obs.get("process") or None,
+            command_line=obs.get("command_line") or None,
+            domain=obs.get("domain") or None,
+            file_hash=obs.get("file_hash") or None,
+            bytes_out=bytes_out,
+            summary=normalized.summary,
+            event_type=normalized.event_type,
+            raw=normalized.raw,
+        )
 
     def _create_evidence(
         self,

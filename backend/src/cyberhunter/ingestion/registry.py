@@ -2,6 +2,10 @@ from cyberhunter.domain.enums import TelemetrySource
 from cyberhunter.ingestion.contracts import TelemetryParser
 from cyberhunter.ingestion.plugins.generic import GenericCsvParser, GenericJsonParser
 from cyberhunter.ingestion.plugins.security import (
+    DnsTelemetryParser,
+    EndpointTelemetryParser,
+    FirewallLogParser,
+    LinuxAuthLogParser,
     SuricataParser,
     SysmonParser,
     WindowsEventLogParser,
@@ -17,6 +21,10 @@ class ParserRegistry:
             ZeekParser(),
             SuricataParser(),
             WindowsEventLogParser(),
+            LinuxAuthLogParser(),
+            FirewallLogParser(),
+            DnsTelemetryParser(),
+            EndpointTelemetryParser(),
             GenericJsonParser(),
             GenericCsvParser(),
         ):

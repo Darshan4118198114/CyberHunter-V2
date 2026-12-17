@@ -1,11 +1,14 @@
+from datetime import UTC, datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from cyberhunter.api.deps import current_user, db_dependency, require_roles
+from cyberhunter.api.deps import current_user, db_dependency, require_roles, settings_dependency
+from cyberhunter.core.config import Settings
 from cyberhunter.domain.enums import IOCType, UserRole
-from cyberhunter.infrastructure.models import IOC, User
+from cyberhunter.infrastructure.models import IOC, ThreatIntelRecord, User
 from cyberhunter.intelligence.plugins import threat_intel_registry
 from cyberhunter.schemas.intelligence import (
     AffectedAssetRead,
@@ -15,6 +18,12 @@ from cyberhunter.schemas.intelligence import (
     MitreMatrixCell,
     MitreTechniqueRead,
     ThreatIntelPluginRead,
+)
+from cyberhunter.schemas.soc import (
+    MitreCoverageReport,
+    ThreatIntelEnrichmentResult,
+    ThreatIntelLookupRequest,
+    ThreatIntelPluginStatus,
 )
 from cyberhunter.services.audit_service import AuditService
 from cyberhunter.services.intelligence_service import IntelligenceService
@@ -147,3 +156,104 @@ def list_intel_plugins(_: User = Depends(current_user)) -> list[ThreatIntelPlugi
         )
         for plugin in threat_intel_registry.list()
     ]
+
+
+@router.get(
+    "/plugins/status",
+    response_model=list[ThreatIntelPluginStatus],
+    summary="List threat intelligence adapter status",
+    description="Reports configuration status and source reliability for AbuseIPDB, VirusTotal, OTX, MISP, OpenCTI, and local heuristics.",
+)
+def list_intel_plugin_status(
+    settings: Settings = Depends(settings_dependency),
+    _: User = Depends(current_user),
+) -> list[ThreatIntelPluginStatus]:
+    return [
+        ThreatIntelPluginStatus(
+            name=plugin.name,
+            provider_type=plugin.provider_type.value,
+            description=plugin.description,
+            configured=plugin.is_configured(settings),
+            source_reliability=plugin.source_reliability,
+        )
+        for plugin in threat_intel_registry.list()
+    ]
+
+
+@router.post(
+    "/lookup",
+    response_model=ThreatIntelEnrichmentResult,
+    summary="Check indicator reputation across threat intelligence providers",
+    description="Enriches an IP, domain, URL, file hash, or email using configured threat intelligence sources with caching and freshness metadata.",
+)
+def lookup_indicator(
+    payload: ThreatIntelLookupRequest,
+    request: Request,
+    db: Session = Depends(db_dependency),
+    actor: User = Depends(current_user),
+) -> ThreatIntelEnrichmentResult:
+    result = IntelligenceService(db).check_reputation(
+        payload.ioc_type,
+        payload.value,
+        force_refresh=payload.force_refresh,
+    )
+    AuditService(db).record(
+        actor_id=actor.id,
+        action="intelligence.indicator_looked_up",
+        resource_type="ioc",
+        resource_id=result.normalized_value,
+        request_id=getattr(request.state, "request_id", None),
+        ip_address=request.client.host if request.client else None,
+        metadata={"ioc_type": payload.ioc_type.value, "verdict": result.aggregated_verdict.value},
+    )
+    db.commit()
+    return result
+
+
+@router.get(
+    "/records",
+    summary="List cached threat intelligence enrichment records",
+    description="Returns persisted threat intelligence lookups with expiration and freshness status.",
+)
+def list_intel_records(
+    limit: int = Query(default=100, ge=1, le=500),
+    db: Session = Depends(db_dependency),
+    _: User = Depends(current_user),
+) -> list[dict]:
+    now = datetime.now(UTC)
+    records = list(
+        db.scalars(
+            select(ThreatIntelRecord)
+            .order_by(ThreatIntelRecord.fetched_at.desc())
+            .limit(limit)
+        )
+    )
+    return [
+        {
+            "id": str(rec.id),
+            "ioc_type": rec.ioc_type.value,
+            "normalized_value": rec.normalized_value,
+            "provider": rec.provider,
+            "verdict": rec.verdict.value,
+            "confidence": rec.confidence,
+            "source_reliability": rec.source_reliability,
+            "attributes": rec.attributes,
+            "fetched_at": rec.fetched_at.isoformat(),
+            "expires_at": rec.expires_at.isoformat(),
+            "is_fresh": (rec.expires_at.replace(tzinfo=UTC) if rec.expires_at.tzinfo is None else rec.expires_at) > now,
+        }
+        for rec in records
+    ]
+
+
+@router.get(
+    "/mitre/coverage",
+    response_model=MitreCoverageReport,
+    summary="Analyze MITRE ATT&CK coverage and detection gaps",
+    description="Computes technique coverage from active detection rules, mapped observations, and live security events.",
+)
+def mitre_coverage(
+    db: Session = Depends(db_dependency),
+    _: User = Depends(current_user),
+) -> MitreCoverageReport:
+    return IntelligenceService(db).mitre_coverage_report()

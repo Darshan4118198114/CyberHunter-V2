@@ -71,6 +71,10 @@ class TelemetrySource(StrEnum):
     zeek = "zeek"
     suricata = "suricata"
     windows_event_log = "windows_event_log"
+    linux_auth = "linux_auth"
+    firewall = "firewall"
+    dns = "dns"
+    endpoint_telemetry = "endpoint_telemetry"
     generic_json = "generic_json"
     generic_csv = "generic_csv"
 
@@ -80,6 +84,7 @@ class TelemetryFormat(StrEnum):
     jsonl = "jsonl"
     csv = "csv"
     zeek_tsv = "zeek_tsv"
+    syslog = "syslog"
 
 
 class IngestionStatus(StrEnum):
@@ -197,4 +202,79 @@ class ServiceConfidence(StrEnum):
     confirmed = "confirmed"
     probable = "probable"
     unknown = "unknown"
+
+
+class DataEnvironment(StrEnum):
+    live = "live"
+    historical = "historical"
+    simulated = "simulated"
+    test = "test"
+
+
+class EventClassification(StrEnum):
+    observed_event = "observed_event"
+    suspicious_activity = "suspicious_activity"
+    potential_attack = "potential_attack"
+    confirmed_incident = "confirmed_incident"
+
+
+class AttackCategory(StrEnum):
+    brute_force = "brute_force"
+    port_scan = "port_scan"
+    network_recon = "network_recon"
+    malware_activity = "malware_activity"
+    suspicious_process = "suspicious_process"
+    c2_indicator = "c2_indicator"
+    dns_tunneling = "dns_tunneling"
+    lateral_movement = "lateral_movement"
+    privilege_escalation = "privilege_escalation"
+    suspicious_auth = "suspicious_auth"
+    data_exfiltration = "data_exfiltration"
+    ransomware = "ransomware"
+    web_attack = "web_attack"
+    phishing = "phishing"
+    port_anomaly = "port_anomaly"
+    behavioral_anomaly = "behavioral_anomaly"
+    other = "other"
+
+
+class IncidentStatus(StrEnum):
+    new = "new"
+    investigating = "investigating"
+    contained = "contained"
+    resolved = "resolved"
+    false_positive = "false_positive"
+
+
+class ResponseActionStatus(StrEnum):
+    pending_approval = "pending_approval"
+    approved = "approved"
+    rejected = "rejected"
+    executing = "executing"
+    executed = "executed"
+    failed = "failed"
+    rolled_back = "rolled_back"
+    cancelled = "cancelled"
+
+
+class ResponseActionType(StrEnum):
+    block_ip = "block_ip"
+    block_domain = "block_domain"
+    disable_session = "disable_session"
+    isolate_endpoint = "isolate_endpoint"
+    create_firewall_rule = "create_firewall_rule"
+    trigger_notification = "trigger_notification"
+    collect_forensics = "collect_forensics"
+    escalate_incident = "escalate_incident"
+    quarantine_file = "quarantine_file"
+    disable_account = "disable_account"
+
+
+class ThreatIntelVerdict(StrEnum):
+    benign = "benign"
+    suspicious = "suspicious"
+    malicious = "malicious"
+    unknown = "unknown"
+    unavailable = "unavailable"
+
 

@@ -18,13 +18,17 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy.types import Uuid
 
 from cyberhunter.domain.enums import (
+    AttackCategory,
     BaselineStatus,
     CaseStatus,
+    DataEnvironment,
     DetectionType,
+    EventClassification,
     EvidenceKind,
     EvidenceRelationshipType,
     EvidenceStatus,
     ExposureLevel,
+    IncidentStatus,
     IngestionStatus,
     InvestigationStatus,
     IOCType,
@@ -33,11 +37,14 @@ from cyberhunter.domain.enums import (
     PortEventType,
     PortProtocol,
     PortState,
+    ResponseActionStatus,
+    ResponseActionType,
     RiskLevel,
     ServiceConfidence,
     Severity,
     TelemetryFormat,
     TelemetrySource,
+    ThreatIntelVerdict,
     UserRole,
 )
 
@@ -603,4 +610,244 @@ class PortAlert(Base):
     host: Mapped[Host] = relationship(back_populates="alerts")
     event: Mapped[PortEvent | None] = relationship()
     acknowledged_by: Mapped[User | None] = relationship()
+
+
+class Incident(Base, TimestampMixin):
+    __tablename__ = "incidents"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    incident_key: Mapped[str] = mapped_column(String(40), unique=True, index=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(240), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    severity: Mapped[Severity] = mapped_column(Enum(Severity), index=True, nullable=False)
+    status: Mapped[IncidentStatus] = mapped_column(
+        Enum(IncidentStatus), index=True, nullable=False, default=IncidentStatus.new
+    )
+    environment: Mapped[DataEnvironment] = mapped_column(
+        Enum(DataEnvironment), index=True, nullable=False, default=DataEnvironment.live
+    )
+    case_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("cases.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    first_observed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    last_observed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    affected_assets: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False, default=list)
+    related_alert_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    evidence_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    mitre_techniques: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    risk_score: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    confidence: Mapped[int] = mapped_column(Integer, nullable=False, default=50)
+    assigned_to_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    investigation_notes: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSON, nullable=False, default=list
+    )
+    response_actions_summary: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSON, nullable=False, default=list
+    )
+    resolution_details: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+
+    case: Mapped[Case | None] = relationship()
+    assigned_to: Mapped[User | None] = relationship(foreign_keys=[assigned_to_id])
+    created_by: Mapped[User | None] = relationship(foreign_keys=[created_by_id])
+
+
+class SecurityEvent(Base):
+    __tablename__ = "security_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    event_fingerprint: Mapped[str] = mapped_column(
+        String(64), unique=True, index=True, nullable=False
+    )
+    case_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("cases.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    incident_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("incidents.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    evidence_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("evidence.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    environment: Mapped[DataEnvironment] = mapped_column(
+        Enum(DataEnvironment), index=True, nullable=False, default=DataEnvironment.live
+    )
+    classification: Mapped[EventClassification] = mapped_column(
+        Enum(EventClassification),
+        index=True,
+        nullable=False,
+        default=EventClassification.observed_event,
+    )
+    attack_category: Mapped[AttackCategory] = mapped_column(
+        Enum(AttackCategory), index=True, nullable=False, default=AttackCategory.other
+    )
+    source_type: Mapped[TelemetrySource] = mapped_column(
+        Enum(TelemetrySource), index=True, nullable=False, default=TelemetrySource.generic_json
+    )
+    detection_source: Mapped[str] = mapped_column(String(160), nullable=False)
+    timestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), index=True, server_default=func.now(), nullable=False
+    )
+    src_ip: Mapped[str | None] = mapped_column(String(128), index=True, nullable=True)
+    dest_ip: Mapped[str | None] = mapped_column(String(128), index=True, nullable=True)
+    src_port: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    dest_port: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    protocol: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    hostname: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
+    username: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
+    process_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    domain: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
+    file_hash: Mapped[str | None] = mapped_column(String(128), index=True, nullable=True)
+    mitre_technique_id: Mapped[str | None] = mapped_column(String(32), index=True, nullable=True)
+    mitre_tactic: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    severity: Mapped[Severity] = mapped_column(Enum(Severity), index=True, nullable=False)
+    confidence: Mapped[int] = mapped_column(Integer, nullable=False, default=50)
+    risk_score: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    risk_explanation: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSON, nullable=False, default=list
+    )
+    evidence_summary: Mapped[str] = mapped_column(Text, nullable=False)
+    raw_payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    normalized_observables: Mapped[dict[str, Any]] = mapped_column(
+        JSON, nullable=False, default=dict
+    )
+    response_status: Mapped[str] = mapped_column(String(48), nullable=False, default="unreviewed")
+    rule_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    case: Mapped[Case | None] = relationship()
+    incident: Mapped[Incident | None] = relationship()
+    evidence: Mapped[Evidence | None] = relationship()
+
+
+class ResponseAction(Base):
+    __tablename__ = "response_actions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    incident_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("incidents.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    case_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("cases.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    security_event_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("security_events.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    )
+    action_type: Mapped[ResponseActionType] = mapped_column(
+        Enum(ResponseActionType), index=True, nullable=False
+    )
+    target: Mapped[str] = mapped_column(String(320), nullable=False)
+    parameters: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    rationale: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[ResponseActionStatus] = mapped_column(
+        Enum(ResponseActionStatus),
+        index=True,
+        nullable=False,
+        default=ResponseActionStatus.pending_approval,
+    )
+    requires_approval: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    integration_adapter: Mapped[str] = mapped_column(String(120), nullable=False, default="local-policy")
+    execution_mode: Mapped[str] = mapped_column(String(64), nullable=False, default="pending")
+    execution_result: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    rollback_payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    requested_by_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
+    approved_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    executed_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    requested_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    executed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    rolled_back_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    incident: Mapped[Incident | None] = relationship()
+    case: Mapped[Case | None] = relationship()
+    security_event: Mapped[SecurityEvent | None] = relationship()
+    requested_by: Mapped[User] = relationship(foreign_keys=[requested_by_id])
+    approved_by: Mapped[User | None] = relationship(foreign_keys=[approved_by_id])
+    executed_by: Mapped[User | None] = relationship(foreign_keys=[executed_by_id])
+
+
+class ResponseControlState(Base):
+    __tablename__ = "response_control_state"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, default=1)
+    emergency_stop_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class SavedHuntQuery(Base, TimestampMixin):
+    __tablename__ = "saved_hunt_queries"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    query_params: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    is_shared: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_by_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+
+    created_by: Mapped[User] = relationship()
+
+
+class ThreatIntelRecord(Base):
+    __tablename__ = "threat_intel_records"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    ioc_type: Mapped[IOCType] = mapped_column(Enum(IOCType), index=True, nullable=False)
+    normalized_value: Mapped[str] = mapped_column(String(600), index=True, nullable=False)
+    provider: Mapped[str] = mapped_column(String(100), index=True, nullable=False)
+    verdict: Mapped[ThreatIntelVerdict] = mapped_column(
+        Enum(ThreatIntelVerdict), nullable=False, default=ThreatIntelVerdict.unknown
+    )
+    confidence: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    source_reliability: Mapped[int] = mapped_column(Integer, nullable=False, default=50)
+    attributes: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    raw_response: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    fetched_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class TelemetrySourceHealth(Base):
+    __tablename__ = "telemetry_source_health"
+
+    source_name: Mapped[str] = mapped_column(String(100), primary_key=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="healthy")
+    last_ingestion_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    events_ingested: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    error_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
 

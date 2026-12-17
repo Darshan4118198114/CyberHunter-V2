@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { getMe } from "./api/cyberhunter";
 import { Shell } from "./components/Shell";
+import { useSocStream } from "./hooks/useSocStream";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { useAuthStore } from "./store/auth";
@@ -11,6 +12,7 @@ export function App() {
   const token = useAuthStore((state) => state.token);
   const setUser = useAuthStore((state) => state.setUser);
   const clearSession = useAuthStore((state) => state.clearSession);
+  const stream = useSocStream();
 
   const meQuery = useQuery({
     queryKey: ["me"],
@@ -35,8 +37,8 @@ export function App() {
   }
 
   return (
-    <Shell>
-      <DashboardPage />
+    <Shell stream={stream}>
+      <DashboardPage stream={stream} />
     </Shell>
   );
 }

@@ -51,7 +51,28 @@ import type {
   PortOverviewMetrics,
   PortProtocol,
   PortScanResult,
-  RiskLevel
+  RiskLevel,
+  AttackCategory,
+  CommandCentrePosture,
+  DataEnvironment,
+  EventClassification,
+  ForensicIntegrityRecord,
+  HuntResult,
+  IncidentDetail,
+  IncidentRecord,
+  IncidentStatus,
+  MitreCoverageReport,
+  ProbabilisticAttribution,
+  ProactiveThreatAssessment,
+  ResponseActionRecord,
+  ResponseActionType,
+  ResponseControlState,
+  SavedHuntQueryRecord,
+  SecurityEventRecord,
+  SocTimelineItem,
+  ThreatIntelCacheRecord,
+  ThreatIntelEnrichmentResult,
+  ThreatIntelPluginStatus
 } from "../types/cyberhunter";
 
 
@@ -639,6 +660,307 @@ export async function listPortAlerts(params?: {
 
 export async function acknowledgePortAlert(alertId: string): Promise<PortAlertRecord> {
   const response = await api.patch<PortAlertRecord>(`/ports/alerts/${alertId}/acknowledge`);
+  return response.data;
+}
+
+// ---------------------------------------------------------------------------
+// Enterprise SOC Operations, Live Monitoring, Intel, Hunting, Incidents & Response
+// ---------------------------------------------------------------------------
+
+export async function getCommandCentrePosture(): Promise<CommandCentrePosture> {
+  const response = await api.get<CommandCentrePosture>("/soc/posture");
+  return response.data;
+}
+
+export async function getProactiveAssessment(windowHours = 24): Promise<ProactiveThreatAssessment> {
+  const response = await api.get<ProactiveThreatAssessment>("/soc/proactive/assessment", {
+    params: { window_hours: windowHours }
+  });
+  return response.data;
+}
+
+export async function listSecurityEvents(params?: {
+  classification?: EventClassification;
+  attackCategory?: AttackCategory;
+  severity?: Severity;
+  environment?: DataEnvironment;
+  sourceType?: TelemetrySource;
+  query?: string;
+  limit?: number;
+}): Promise<SecurityEventRecord[]> {
+  const response = await api.get<SecurityEventRecord[]>("/soc/events", {
+    params: {
+      classification: params?.classification,
+      attack_category: params?.attackCategory,
+      severity: params?.severity,
+      environment: params?.environment,
+      source_type: params?.sourceType,
+      query: params?.query || undefined,
+      limit: params?.limit ?? 150
+    }
+  });
+  return response.data;
+}
+
+export async function ingestSecurityEvents(payload: {
+  case_id?: string | null;
+  environment: DataEnvironment;
+  events: Array<{
+    source_type: TelemetrySource;
+    detection_source?: string;
+    environment?: DataEnvironment;
+    src_ip?: string;
+    dest_ip?: string;
+    src_port?: number;
+    dest_port?: number;
+    protocol?: string;
+    hostname?: string;
+    username?: string;
+    process_name?: string;
+    command_line?: string;
+    domain?: string;
+    file_hash?: string;
+    bytes_out?: number;
+    summary: string;
+    event_type?: string;
+    raw?: Record<string, unknown>;
+  }>;
+}): Promise<{
+  ingested_count: number;
+  deduplicated_count: number;
+  incidents_created_or_updated: string[];
+  events: SecurityEventRecord[];
+  latency_ms: number;
+}> {
+  const response = await api.post("/soc/events/ingest", payload);
+  return response.data;
+}
+
+export async function listThreatIntelPluginStatus(): Promise<ThreatIntelPluginStatus[]> {
+  const response = await api.get<ThreatIntelPluginStatus[]>("/intelligence/plugins/status");
+  return response.data;
+}
+
+export async function lookupThreatIntel(payload: {
+  ioc_type: IOCType;
+  value: string;
+  force_refresh?: boolean;
+}): Promise<ThreatIntelEnrichmentResult> {
+  const response = await api.post<ThreatIntelEnrichmentResult>("/intelligence/lookup", payload);
+  return response.data;
+}
+
+export async function listThreatIntelRecords(limit = 100): Promise<ThreatIntelCacheRecord[]> {
+  const response = await api.get<ThreatIntelCacheRecord[]>("/intelligence/records", {
+    params: { limit }
+  });
+  return response.data;
+}
+
+export async function getMitreCoverage(): Promise<MitreCoverageReport> {
+  const response = await api.get<MitreCoverageReport>("/intelligence/mitre/coverage");
+  return response.data;
+}
+
+export async function runThreatHunt(payload: {
+  query?: string;
+  ip?: string;
+  domain?: string;
+  file_hash?: string;
+  username?: string;
+  hostname?: string;
+  process_name?: string;
+  event_id?: string;
+  severity?: Severity;
+  environment?: DataEnvironment;
+  date_from?: string;
+  date_to?: string;
+  limit?: number;
+}): Promise<HuntResult> {
+  const response = await api.post<HuntResult>("/soc/hunt", payload);
+  return response.data;
+}
+
+export async function listSavedHuntQueries(): Promise<SavedHuntQueryRecord[]> {
+  const response = await api.get<SavedHuntQueryRecord[]>("/soc/hunt/saved");
+  return response.data;
+}
+
+export async function createSavedHuntQuery(payload: {
+  name: string;
+  description: string;
+  query_params: Record<string, unknown>;
+  is_shared?: boolean;
+}): Promise<SavedHuntQueryRecord> {
+  const response = await api.post<SavedHuntQueryRecord>("/soc/hunt/saved", payload);
+  return response.data;
+}
+
+export async function deleteSavedHuntQuery(queryId: string): Promise<void> {
+  await api.delete(`/soc/hunt/saved/${queryId}`);
+}
+
+export async function getSocTimeline(params?: {
+  incidentId?: string;
+  caseId?: string;
+  limit?: number;
+}): Promise<SocTimelineItem[]> {
+  const response = await api.get<SocTimelineItem[]>("/soc/timeline", {
+    params: {
+      incident_id: params?.incidentId,
+      case_id: params?.caseId,
+      limit: params?.limit ?? 150
+    }
+  });
+  return response.data;
+}
+
+export async function getAttackGraph(params?: {
+  incidentId?: string;
+  caseId?: string;
+  limit?: number;
+}): Promise<GraphResult> {
+  const response = await api.get<GraphResult>("/soc/attack-graph", {
+    params: {
+      incident_id: params?.incidentId,
+      case_id: params?.caseId,
+      limit: params?.limit ?? 80
+    }
+  });
+  return response.data;
+}
+
+export async function getProbabilisticAttribution(params: {
+  incidentId?: string;
+  caseId?: string;
+}): Promise<ProbabilisticAttribution> {
+  const response = await api.get<ProbabilisticAttribution>("/soc/attribution", {
+    params: {
+      incident_id: params.incidentId,
+      case_id: params.caseId
+    }
+  });
+  return response.data;
+}
+
+export async function listIncidents(params?: {
+  status?: IncidentStatus;
+  severity?: Severity;
+}): Promise<IncidentRecord[]> {
+  const response = await api.get<IncidentRecord[]>("/soc/incidents", { params });
+  return response.data;
+}
+
+export async function getIncidentDetail(incidentId: string): Promise<IncidentDetail> {
+  const response = await api.get<IncidentDetail>(`/soc/incidents/${incidentId}`);
+  return response.data;
+}
+
+export async function createIncident(payload: {
+  title: string;
+  description: string;
+  severity: Severity;
+  environment?: DataEnvironment;
+  case_id?: string | null;
+}): Promise<IncidentRecord> {
+  const response = await api.post<IncidentRecord>("/soc/incidents", payload);
+  return response.data;
+}
+
+export async function updateIncident(
+  incidentId: string,
+  payload: {
+    status?: IncidentStatus;
+    severity?: Severity;
+    assigned_to_id?: string | null;
+    resolution_details?: string | null;
+  }
+): Promise<IncidentRecord> {
+  const response = await api.patch<IncidentRecord>(`/soc/incidents/${incidentId}`, payload);
+  return response.data;
+}
+
+export async function addIncidentNote(incidentId: string, note: string): Promise<IncidentRecord> {
+  const response = await api.post<IncidentRecord>(`/soc/incidents/${incidentId}/notes`, { note });
+  return response.data;
+}
+
+export async function listResponseActions(incidentId?: string): Promise<ResponseActionRecord[]> {
+  const response = await api.get<ResponseActionRecord[]>("/soc/responses", {
+    params: { incident_id: incidentId }
+  });
+  return response.data;
+}
+
+export async function getResponseControl(): Promise<ResponseControlState> {
+  const response = await api.get<ResponseControlState>("/soc/responses/control");
+  return response.data;
+}
+
+export async function toggleEmergencyStop(
+  active: boolean,
+  reason: string
+): Promise<ResponseControlState> {
+  const response = await api.post<ResponseControlState>("/soc/responses/emergency-stop", {
+    active,
+    reason
+  });
+  return response.data;
+}
+
+export async function requestResponseAction(payload: {
+  incident_id?: string | null;
+  case_id?: string | null;
+  security_event_id?: string | null;
+  action_type: ResponseActionType;
+  target: string;
+  rationale: string;
+  execute_immediately?: boolean;
+}): Promise<ResponseActionRecord> {
+  const response = await api.post<ResponseActionRecord>("/soc/responses/request", payload);
+  return response.data;
+}
+
+export async function decideResponseAction(
+  actionId: string,
+  payload: { approve: boolean; note?: string; execute_now?: boolean }
+): Promise<ResponseActionRecord> {
+  const response = await api.post<ResponseActionRecord>(`/soc/responses/${actionId}/decide`, payload);
+  return response.data;
+}
+
+export async function executeResponseAction(actionId: string): Promise<ResponseActionRecord> {
+  const response = await api.post<ResponseActionRecord>(`/soc/responses/${actionId}/execute`);
+  return response.data;
+}
+
+export async function rollbackResponseAction(
+  actionId: string,
+  reason: string
+): Promise<ResponseActionRecord> {
+  const response = await api.post<ResponseActionRecord>(`/soc/responses/${actionId}/rollback`, {
+    reason
+  });
+  return response.data;
+}
+
+export async function listForensicEvidence(limit = 100): Promise<ForensicIntegrityRecord[]> {
+  const response = await api.get<ForensicIntegrityRecord[]>("/soc/forensics/evidence", {
+    params: { limit }
+  });
+  return response.data;
+}
+
+export async function getStreamStatus(): Promise<{
+  connected: boolean;
+  bus: {
+    active_subscribers: number;
+    published_events: number;
+    last_ingestion_at: string | null;
+    last_latency_ms: number | null;
+  };
+}> {
+  const response = await api.get("/stream/status");
   return response.data;
 }
 

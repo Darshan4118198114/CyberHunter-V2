@@ -13,15 +13,25 @@ class Cache:
         self.ttl_seconds = ttl_seconds
 
     def get_json(self, key: str) -> dict | list | None:
-        value = self.redis.get(key)
-        if value is None:
+        try:
+            value = self.redis.get(key)
+            if value is None:
+                return None
+            if isinstance(value, bytes):
+                value = value.decode("utf-8")
+            return json.loads(value)
+        except Exception:
             return None
-        if isinstance(value, bytes):
-            value = value.decode("utf-8")
-        return json.loads(value)
 
     def set_json(self, key: str, value: dict | list, ttl_seconds: int | None = None) -> None:
-        self.redis.setex(key, ttl_seconds or self.ttl_seconds, json.dumps(value, default=str))
+        try:
+            self.redis.setex(
+                key,
+                ttl_seconds or self.ttl_seconds,
+                json.dumps(value, default=str),
+            )
+        except Exception:
+            return None
 
     def remember_json(
         self,

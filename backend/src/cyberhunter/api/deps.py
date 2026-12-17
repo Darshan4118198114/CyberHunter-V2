@@ -31,7 +31,8 @@ def current_user(
         claims = decode_access_token(settings, token)
         user_id = UUID(claims["sub"])
         session_id = UUID(claims["sid"])
-        password_version = int(claims["pwd"])
+        raw_pwd = claims.get("pwd")
+        password_version = int(raw_pwd) if raw_pwd is not None else None
     except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -16,9 +16,13 @@ export type TelemetrySource =
   | "zeek"
   | "suricata"
   | "windows_event_log"
+  | "linux_auth"
+  | "firewall"
+  | "dns"
+  | "endpoint_telemetry"
   | "generic_json"
   | "generic_csv";
-export type TelemetryFormat = "json" | "jsonl" | "csv" | "zeek_tsv";
+export type TelemetryFormat = "json" | "jsonl" | "csv" | "zeek_tsv" | "syslog";
 export type IngestionStatus = "queued" | "processing" | "completed" | "failed";
 export type RiskLevel = "low" | "medium" | "high" | "critical";
 export type IOCType = "ip" | "hash" | "url" | "email" | "registry" | "service" | "domain";
@@ -624,5 +628,370 @@ export interface PortScanResult {
   closed_ports_detected: number;
   alerts_generated: number;
   ports: PortObservationRecord[];
+}
+
+// ---------------------------------------------------------------------------
+// Enterprise SOC Types
+// ---------------------------------------------------------------------------
+
+export type DataEnvironment = "live" | "historical" | "simulated" | "test";
+export type EventClassification =
+  | "observed_event"
+  | "suspicious_activity"
+  | "potential_attack"
+  | "confirmed_incident";
+export type AttackCategory =
+  | "brute_force"
+  | "port_scan"
+  | "network_recon"
+  | "malware_activity"
+  | "suspicious_process"
+  | "c2_indicator"
+  | "dns_tunneling"
+  | "lateral_movement"
+  | "privilege_escalation"
+  | "suspicious_auth"
+  | "data_exfiltration"
+  | "ransomware"
+  | "web_attack"
+  | "phishing"
+  | "port_anomaly"
+  | "behavioral_anomaly"
+  | "other";
+export type IncidentStatus = "new" | "investigating" | "contained" | "resolved" | "false_positive";
+export type ResponseActionStatus =
+  | "pending_approval"
+  | "approved"
+  | "rejected"
+  | "executing"
+  | "executed"
+  | "failed"
+  | "rolled_back"
+  | "cancelled";
+export type ResponseActionType =
+  | "block_ip"
+  | "block_domain"
+  | "disable_session"
+  | "isolate_endpoint"
+  | "create_firewall_rule"
+  | "trigger_notification"
+  | "collect_forensics"
+  | "escalate_incident"
+  | "quarantine_file"
+  | "disable_account";
+export type ThreatIntelVerdict = "benign" | "suspicious" | "malicious" | "unknown" | "unavailable";
+
+export interface RiskFactorBreakdown {
+  factor: string;
+  weight: number;
+  detail: string;
+  reliability: number;
+}
+
+export interface SecurityEventRecord {
+  id: string;
+  event_fingerprint: string;
+  case_id: string | null;
+  incident_id: string | null;
+  evidence_id: string | null;
+  environment: DataEnvironment;
+  classification: EventClassification;
+  attack_category: AttackCategory;
+  source_type: TelemetrySource;
+  detection_source: string;
+  timestamp: string;
+  src_ip: string | null;
+  dest_ip: string | null;
+  src_port: number | null;
+  dest_port: number | null;
+  protocol: string | null;
+  hostname: string | null;
+  username: string | null;
+  process_name: string | null;
+  domain: string | null;
+  file_hash: string | null;
+  mitre_technique_id: string | null;
+  mitre_tactic: string | null;
+  severity: Severity;
+  confidence: number;
+  risk_score: number;
+  risk_explanation: RiskFactorBreakdown[];
+  evidence_summary: string;
+  raw_payload: Record<string, unknown>;
+  normalized_observables: Record<string, unknown>;
+  response_status: string;
+  rule_id: string | null;
+  created_at: string;
+}
+
+export interface IncidentRecord {
+  id: string;
+  incident_key: string;
+  title: string;
+  description: string;
+  severity: Severity;
+  status: IncidentStatus;
+  environment: DataEnvironment;
+  case_id: string | null;
+  first_observed_at: string;
+  last_observed_at: string;
+  affected_assets: Array<Record<string, unknown>>;
+  related_alert_ids: string[];
+  evidence_ids: string[];
+  mitre_techniques: string[];
+  risk_score: number;
+  confidence: number;
+  assigned_to_id: string | null;
+  investigation_notes: Array<{
+    author_id: string;
+    author_name: string;
+    note: string;
+    created_at: string;
+  }>;
+  response_actions_summary: Array<Record<string, unknown>>;
+  resolution_details: string | null;
+  resolved_at: string | null;
+  created_by_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IncidentDetail extends IncidentRecord {
+  security_events: SecurityEventRecord[];
+  response_actions: ResponseActionRecord[];
+}
+
+export interface ResponseActionRecord {
+  id: string;
+  incident_id: string | null;
+  case_id: string | null;
+  security_event_id: string | null;
+  action_type: ResponseActionType;
+  target: string;
+  parameters: Record<string, unknown>;
+  rationale: string;
+  status: ResponseActionStatus;
+  requires_approval: boolean;
+  integration_adapter: string;
+  execution_mode: string;
+  execution_result: Record<string, unknown>;
+  rollback_payload: Record<string, unknown>;
+  requested_by_id: string;
+  approved_by_id: string | null;
+  executed_by_id: string | null;
+  requested_at: string;
+  approved_at: string | null;
+  executed_at: string | null;
+  rolled_back_at: string | null;
+  error_message: string | null;
+}
+
+export interface ResponseControlState {
+  emergency_stop_active: boolean;
+  reason: string | null;
+  updated_at: string;
+  integrations_configured: Record<string, boolean>;
+}
+
+export interface TelemetrySourceHealth {
+  source_name: string;
+  status: string;
+  last_ingestion_at: string | null;
+  last_latency_ms: number | null;
+  events_ingested: number;
+  error_count: number;
+  last_error: string | null;
+}
+
+export interface CommandCentrePosture {
+  generated_at: string;
+  security_posture: string;
+  posture_score: number;
+  active_incidents: number;
+  critical_alerts: number;
+  high_alerts: number;
+  monitored_endpoints: number;
+  total_security_events: number;
+  blocked_connections: number;
+  unresolved_investigations: number;
+  pending_response_approvals: number;
+  emergency_stop_active: boolean;
+  environment_breakdown: Record<string, number>;
+  classification_breakdown: Record<string, number>;
+  attack_category_breakdown: Record<string, number>;
+  severity_breakdown: Record<string, number>;
+  detection_engine_health: string;
+  source_health: TelemetrySourceHealth[];
+  recent_incidents: IncidentRecord[];
+  recent_threat_intel_updates: Array<{
+    ioc_type: string;
+    value: string;
+    provider: string;
+    verdict: string;
+    confidence: number;
+    fetched_at: string;
+  }>;
+}
+
+export interface ThreatIntelPluginStatus {
+  name: string;
+  provider_type: string;
+  description: string;
+  configured: boolean;
+  source_reliability: number;
+}
+
+export interface ThreatIntelProviderResult {
+  provider: string;
+  provider_type: string;
+  verdict: ThreatIntelVerdict;
+  confidence: number;
+  source_reliability: number;
+  status: string;
+  attributes: Record<string, unknown>;
+  fetched_at: string;
+  expires_at: string;
+  is_fresh: boolean;
+}
+
+export interface ThreatIntelEnrichmentResult {
+  ioc_type: IOCType;
+  normalized_value: string;
+  aggregated_verdict: ThreatIntelVerdict;
+  aggregated_confidence: number;
+  source_reliability: number;
+  provider_results: ThreatIntelProviderResult[];
+}
+
+export interface ThreatIntelCacheRecord {
+  id: string;
+  ioc_type: IOCType;
+  normalized_value: string;
+  provider: string;
+  verdict: ThreatIntelVerdict;
+  confidence: number;
+  source_reliability: number;
+  attributes: Record<string, unknown>;
+  fetched_at: string;
+  expires_at: string;
+  is_fresh: boolean;
+}
+
+export interface MitreCoverageItem {
+  technique_id: string;
+  name: string;
+  tactic: string;
+  description: string;
+  detection_rules: string[];
+  event_hits: number;
+  observation_hits: number;
+  covered: boolean;
+}
+
+export interface MitreCoverageReport {
+  total_techniques: number;
+  covered_techniques: number;
+  coverage_percentage: number;
+  detection_gaps: string[];
+  items: MitreCoverageItem[];
+}
+
+export interface HuntResult {
+  total_matches: number;
+  security_events: SecurityEventRecord[];
+  related_iocs: Array<Record<string, unknown>>;
+  related_incidents: Array<Record<string, unknown>>;
+  correlated_entities: Array<{ entity_type: string; value: string; event_count: number }>;
+}
+
+export interface SavedHuntQueryRecord {
+  id: string;
+  name: string;
+  description: string;
+  query_params: Record<string, unknown>;
+  is_shared: boolean;
+  created_by_id: string;
+  created_at: string;
+}
+
+export interface SocTimelineItem {
+  id: string;
+  stream: string;
+  occurred_at: string;
+  title: string;
+  detail: string;
+  severity: string;
+  classification: string;
+  mitre_technique_id: string | null;
+  source: string;
+  environment: string;
+}
+
+export interface ThreatClusterCandidate {
+  cluster_id: string;
+  cluster_name: string;
+  probability: number;
+  confidence_level: string;
+  supporting_evidence: string[];
+  contradictory_evidence: string[];
+  ttp_overlaps: string[];
+  ioc_overlaps: string[];
+  temporal_alignment: string;
+  source_reliability: number;
+}
+
+export interface ProbabilisticAttribution {
+  scope_type: string;
+  scope_id: string;
+  methodology: string;
+  uncertainty_notice: string;
+  candidates: ThreatClusterCandidate[];
+  alternative_explanations: string[];
+  generated_at: string;
+}
+
+export interface DevelopingThreatChain {
+  chain_id: string;
+  target_entity: string;
+  stages_observed: string[];
+  mitre_techniques: string[];
+  cumulative_risk_score: number;
+  risk_level: RiskLevel;
+  confidence: number;
+  explanation: string;
+  supporting_event_ids: string[];
+  recommended_actions: Array<{
+    action_type: ResponseActionType;
+    target: string;
+    rationale: string;
+    requires_approval: boolean;
+  }>;
+}
+
+export interface ProactiveThreatAssessment {
+  generated_at: string;
+  overall_posture: string;
+  active_chains: DevelopingThreatChain[];
+  anomalies: Array<{
+    anomaly_type: string;
+    entity: string;
+    detail: string;
+    severity: string;
+  }>;
+  preventive_recommendations: Array<Record<string, unknown>>;
+}
+
+export interface ForensicIntegrityRecord {
+  evidence_id: string;
+  case_id: string;
+  summary: string;
+  source: string;
+  stored_sha256: string | null;
+  computed_sha256: string;
+  integrity_status: string;
+  observed_at: string | null;
+  created_at: string;
+  producer_agent: string | null;
+  access_audit_count: number;
 }
 
